@@ -79,7 +79,7 @@ android {
 
     namespace "com.soulconnect"
     defaultConfig {
-        applicationId "com.soulconnect"
+        applicationId "com.soulconect"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
