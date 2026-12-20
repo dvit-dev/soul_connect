@@ -1045,10 +1045,7 @@ function usePortalCustomerPage() {
                 .toLowerCase()
                 .trim();
 
-              const renderVerifier = (
-                roleLabel: string,
-                emailStr?: string,
-              ) => {
+              const renderVerifier = (roleLabel: string, emailStr?: string) => {
                 const cleaned = (emailStr || "").trim();
                 const isSelf =
                   Boolean(loggedInUserEmail) &&
@@ -1114,8 +1111,7 @@ function usePortalCustomerPage() {
                     <div className="flex flex-col gap-0.5">
                       {isManagerVerified &&
                         renderVerifier("Manager", managerEmail)}
-                      {isAssistVerified &&
-                        renderVerifier("Assit", assistEmail)}
+                      {isAssistVerified && renderVerifier("Assit", assistEmail)}
                     </div>
                   )}
                 </div>

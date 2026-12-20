@@ -180,7 +180,10 @@ const Dashboard = () => {
           {/* Card 1: Total Profiles */}
           <div className="group bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate" title="Total Profiles">
+              <span
+                className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate"
+                title="Total Profiles"
+              >
                 Total Profiles
               </span>
               <div className="p-2.5 rounded-xl bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform shrink-0">
@@ -203,7 +206,10 @@ const Dashboard = () => {
           {/* Card 2: Approved Profiles */}
           <div className="group bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate" title="Verified & Approved">
+              <span
+                className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate"
+                title="Verified & Approved"
+              >
                 Verified & Approved
               </span>
               <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 group-hover:scale-110 transition-transform shrink-0">
@@ -226,7 +232,10 @@ const Dashboard = () => {
           {/* Card 3: Pending Approvals */}
           <div className="group bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate" title="Pending Approval">
+              <span
+                className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate"
+                title="Pending Approval"
+              >
                 Pending Approval
               </span>
               <div className="p-2.5 rounded-xl bg-amber-50 text-amber-600 group-hover:scale-110 transition-transform shrink-0">
@@ -241,13 +250,18 @@ const Dashboard = () => {
                 Action Req.
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-2 truncate">Awaiting admin review</p>
+            <p className="text-xs text-slate-500 mt-2 truncate">
+              Awaiting admin review
+            </p>
           </div>
 
           {/* Card 4: Staff & Managers */}
           <div className="group bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate" title="Active Managers">
+              <span
+                className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate"
+                title="Active Managers"
+              >
                 Active Managers
               </span>
               <div className="p-2.5 rounded-xl bg-purple-50 text-purple-600 group-hover:scale-110 transition-transform shrink-0">
@@ -270,7 +284,10 @@ const Dashboard = () => {
           {/* Card 5: Total Transactions */}
           <div className="group bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate" title="Total Transactions">
+              <span
+                className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate"
+                title="Total Transactions"
+              >
                 Total Transactions
               </span>
               <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:scale-110 transition-transform shrink-0">
@@ -293,7 +310,10 @@ const Dashboard = () => {
           {/* Card 6: Revenue Earnings */}
           <div className="group bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate" title="Revenue Earnings">
+              <span
+                className="text-xs font-bold text-slate-500 uppercase tracking-wider truncate"
+                title="Revenue Earnings"
+              >
                 Revenue Earnings
               </span>
               <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 group-hover:scale-110 transition-transform shrink-0">
