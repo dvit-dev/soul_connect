@@ -1,26 +1,26 @@
 {
-  "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE",
-  "reactNativePath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native",
+  "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP",
+  "reactNativePath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native",
   "reactNativeVersion": "0.83",
   "dependencies": {
     "@react-native-async-storage/async-storage": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-async-storage/async-storage",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-async-storage/async-storage",
       "name": "@react-native-async-storage/async-storage",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-async-storage/async-storage/AsyncStorage.podspec",
-          "version": "3.1.1",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-async-storage/async-storage/AsyncStorage.podspec",
+          "version": "3.2.1",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-async-storage/async-storage/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-async-storage/async-storage/android",
           "packageImportPath": "import org.asyncstorage.AsyncStoragePackage;",
           "packageInstance": "new AsyncStoragePackage()",
           "buildTypes": [],
           "libraryName": "AsyncStorageSpec",
           "componentDescriptors": [],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-async-storage/async-storage/android/build/generated/source/codegen/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -29,23 +29,23 @@
       }
     },
     "@react-native-community/datetimepicker": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-community/datetimepicker",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-community/datetimepicker",
       "name": "@react-native-community/datetimepicker",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-community/datetimepicker/RNDateTimePicker.podspec",
-          "version": "9.2.2",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-community/datetimepicker/RNDateTimePicker.podspec",
+          "version": "9.3.1",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-community/datetimepicker/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-community/datetimepicker/android",
           "packageImportPath": "import com.reactcommunity.rndatetimepicker.RNDateTimePickerPackage;",
           "packageInstance": "new RNDateTimePickerPackage()",
           "buildTypes": [],
           "libraryName": "RNDateTimePickerCGen",
           "componentDescriptors": [],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-community/datetimepicker/android/build/generated/source/codegen/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-community/datetimepicker/android/build/generated/source/codegen/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -54,23 +54,23 @@
       }
     },
     "@react-native-documents/picker": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-documents/picker",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-documents/picker",
       "name": "@react-native-documents/picker",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-documents/picker/react-native-document-picker.podspec",
-          "version": "12.0.3",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-documents/picker/react-native-document-picker.podspec",
+          "version": "12.1.0",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-documents/picker/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-documents/picker/android",
           "packageImportPath": "import com.reactnativedocumentpicker.RNDocumentPickerPackage;",
           "packageInstance": "new RNDocumentPickerPackage()",
           "buildTypes": [],
           "libraryName": "rndocumentpickerCGen",
           "componentDescriptors": [],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/@react-native-documents/picker/android/build/generated/source/codegen/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/@react-native-documents/picker/android/build/generated/source/codegen/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -79,17 +79,17 @@
       }
     },
     "react-native-gesture-handler": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-gesture-handler",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-gesture-handler",
       "name": "react-native-gesture-handler",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-gesture-handler/RNGestureHandler.podspec",
-          "version": "3.4.0",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-gesture-handler/RNGestureHandler.podspec",
+          "version": "3.5.1",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-gesture-handler/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-gesture-handler/android",
           "packageImportPath": "import com.swmansion.gesturehandler.RNGestureHandlerPackage;",
           "packageInstance": "new RNGestureHandlerPackage()",
           "buildTypes": [],
@@ -99,7 +99,7 @@
             "RNGestureHandlerDetectorComponentDescriptor",
             "RNGestureHandlerRootViewComponentDescriptor"
           ],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-gesture-handler/android/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-gesture-handler/android/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -108,23 +108,23 @@
       }
     },
     "react-native-image-picker": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-image-picker",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-image-picker",
       "name": "react-native-image-picker",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-image-picker/react-native-image-picker.podspec",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-image-picker/react-native-image-picker.podspec",
           "version": "8.3.0",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-image-picker/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-image-picker/android",
           "packageImportPath": "import com.imagepicker.ImagePickerPackage;",
           "packageInstance": "new ImagePickerPackage()",
           "buildTypes": [],
           "libraryName": "RNImagePickerSpec",
           "componentDescriptors": [],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-image-picker/android/build/generated/source/codegen/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-image-picker/android/build/generated/source/codegen/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -133,17 +133,17 @@
       }
     },
     "react-native-safe-area-context": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-safe-area-context",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-safe-area-context",
       "name": "react-native-safe-area-context",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-safe-area-context/react-native-safe-area-context.podspec",
-          "version": "5.11.0",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-safe-area-context/react-native-safe-area-context.podspec",
+          "version": "5.11.1",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-safe-area-context/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-safe-area-context/android",
           "packageImportPath": "import com.th3rdwave.safeareacontext.SafeAreaContextPackage;",
           "packageInstance": "new SafeAreaContextPackage()",
           "buildTypes": [],
@@ -152,7 +152,7 @@
             "RNCSafeAreaProviderComponentDescriptor",
             "RNCSafeAreaViewComponentDescriptor"
           ],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-safe-area-context/android/src/main/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-safe-area-context/android/src/main/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -161,17 +161,17 @@
       }
     },
     "react-native-screens": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-screens",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-screens",
       "name": "react-native-screens",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-screens/RNScreens.podspec",
-          "version": "4.30.1",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-screens/RNScreens.podspec",
+          "version": "4.31.0",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-screens/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-screens/android",
           "packageImportPath": "import com.swmansion.rnscreens.RNScreensPackage;",
           "packageInstance": "new RNScreensPackage()",
           "buildTypes": [],
@@ -195,7 +195,7 @@
             "RNSStackHeaderSubviewComponentDescriptor",
             "RNSFormSheetHostComponentDescriptor"
           ],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-screens/android/src/main/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-screens/android/src/main/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -204,17 +204,17 @@
       }
     },
     "react-native-svg": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-svg",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-svg",
       "name": "react-native-svg",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-svg/RNSVG.podspec",
-          "version": "15.16.0",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-svg/RNSVG.podspec",
+          "version": "15.16.2",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-svg/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-svg/android",
           "packageImportPath": "import com.horcrux.svg.SvgPackage;",
           "packageInstance": "new SvgPackage()",
           "buildTypes": [],
@@ -250,7 +250,7 @@
             "RNSVGTSpanComponentDescriptor",
             "RNSVGUseComponentDescriptor"
           ],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-svg/android/src/main/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-svg/android/src/main/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -259,17 +259,17 @@
       }
     },
     "react-native-webview": {
-      "root": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-webview",
+      "root": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-webview",
       "name": "react-native-webview",
       "platforms": {
         "ios": {
-          "podspecPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-webview/react-native-webview.podspec",
+          "podspecPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-webview/react-native-webview.podspec",
           "version": "14.0.1",
           "configurations": [],
           "scriptPhases": []
         },
         "android": {
-          "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-webview/android",
+          "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-webview/android",
           "packageImportPath": "import com.reactnativecommunity.webview.RNCWebViewPackage;",
           "packageInstance": "new RNCWebViewPackage()",
           "buildTypes": [],
@@ -277,7 +277,7 @@
           "componentDescriptors": [
             "RNCWebViewComponentDescriptor"
           ],
-          "cmakeListsPath": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/node_modules/react-native-webview/android/build/generated/source/codegen/jni/CMakeLists.txt",
+          "cmakeListsPath": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/node_modules/react-native-webview/android/build/generated/source/codegen/jni/CMakeLists.txt",
           "cxxModuleCMakeListsModuleName": null,
           "cxxModuleCMakeListsPath": null,
           "cxxModuleHeaderName": null,
@@ -448,7 +448,7 @@
         {
           "name": "--path <path>",
           "description": "Path to the React Native project root.",
-          "default": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE"
+          "default": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP"
         },
         {
           "name": "--platform <string>",
@@ -504,8 +504,7 @@
         },
         {
           "name": "--terminal <string>",
-          "description": "Launches the Metro Bundler in a new window using the specified terminal path.",
-          "default": "vscode"
+          "description": "Launches the Metro Bundler in a new window using the specified terminal path."
         },
         {
           "name": "--binary-path <string>",
@@ -672,8 +671,7 @@
         },
         {
           "name": "--terminal <string>",
-          "description": "Launches the Metro Bundler in a new window using the specified terminal path.",
-          "default": "vscode"
+          "description": "Launches the Metro Bundler in a new window using the specified terminal path."
         },
         {
           "name": "--appId <string>",
@@ -748,7 +746,7 @@
   "assets": [],
   "project": {
     "ios": {
-      "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/ios",
+      "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/ios",
       "xcodeProject": {
         "name": "SoulConnect.xcworkspace",
         "path": ".",
@@ -757,10 +755,10 @@
       "assets": []
     },
     "android": {
-      "sourceDir": "/Users/prabakarann/React/Personal/soul_connect/SoulConnect_MOBILE/android",
+      "sourceDir": "/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE_Native_APP/android",
       "appName": "app",
       "packageName": "com.soulconnect",
-      "applicationId": "com.soulconnect",
+      "applicationId": "com.soulconect",
       "mainActivity": ".MainActivity",
       "assets": []
     }

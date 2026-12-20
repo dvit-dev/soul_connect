@@ -33,11 +33,30 @@ function strengthOf(password: string): {score: 0 | 1 | 2 | 3; label: string} {
 
 const STRENGTH_COLORS = [colors.borderSoft, colors.danger, colors.amber, colors.sage];
 
+function extractResetToken(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return '';
+  }
+  const match = /[?&]token=([^&\s]+)/i.exec(trimmed);
+  if (match?.[1]) {
+    try {
+      return decodeURIComponent(match[1]).trim();
+    } catch {
+      return match[1].trim();
+    }
+  }
+  return trimmed;
+}
+
 export function ResetPasswordScreen({navigation, route}: Props) {
-  const token = route.params?.token || '';
+  const initialToken = extractResetToken(route.params?.token || '');
+  const [token, setToken] = useState(initialToken);
+  const [manualToken, setManualToken] = useState(initialToken);
+  const [tokenError, setTokenError] = useState('');
   const [email, setEmail] = useState(route.params?.email || '');
-  const [check, setCheck] = useState<{state: 'checking' | 'valid' | 'invalid' | 'offline'; message?: string}>(
-    token ? {state: 'checking'} : {state: 'invalid', message: 'This reset link is missing or incomplete.'},
+  const [check, setCheck] = useState<{state: 'enter' | 'checking' | 'valid' | 'invalid' | 'offline'; message?: string}>(
+    initialToken ? {state: 'checking'} : {state: 'enter'},
   );
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -51,12 +70,16 @@ export function ResetPasswordScreen({navigation, route}: Props) {
   const goToLogin = () => navigation.reset({index: 0, routes: [{name: 'Home'}, {name: 'Login'}]});
   const requestNewLink = () => navigation.replace('ForgotPassword', {email});
 
-  const runCheck = useCallback(async () => {
-    if (!token) {
+  const runCheck = useCallback(async (targetToken?: string) => {
+    const candidate = extractResetToken(targetToken ?? token);
+    if (!candidate) {
+      setTokenError('Paste the reset token or link from your email');
       return;
     }
+    setTokenError('');
+    setToken(candidate);
     setCheck({state: 'checking'});
-    const result = await verifyResetToken(token);
+    const result = await verifyResetToken(candidate);
     if (result.network) {
       setCheck({state: 'offline', message: result.message});
     } else if (result.valid) {
@@ -70,8 +93,10 @@ export function ResetPasswordScreen({navigation, route}: Props) {
   }, [token]);
 
   useEffect(() => {
-    runCheck();
-  }, [runCheck]);
+    if (initialToken) {
+      runCheck(initialToken);
+    }
+  }, [initialToken, runCheck]);
 
   const onSubmit = async () => {
     const next: {password?: string; confirm?: string} = {};
@@ -98,6 +123,32 @@ export function ResetPasswordScreen({navigation, route}: Props) {
     setDone(true);
   };
 
+  if (check.state === 'enter') {
+    return (
+      <AuthScreen
+        title="Verify reset token"
+        subtitle="Paste the reset token or full link from your password reset email."
+        onBack={goToLogin}
+        backLabel="Sign in"
+        footer={<AuthLink muted="Need a new link?" label="Forgot password" onPress={requestNewLink} />}>
+        <AuthField
+          first
+          label="Reset token or link"
+          value={manualToken}
+          onChangeText={value => {
+            setManualToken(value);
+            setTokenError('');
+          }}
+          error={tokenError}
+          placeholder="Paste token or https://soulconect.com/reset_password?token=..."
+          returnKeyType="go"
+          onSubmitEditing={() => runCheck(manualToken)}
+        />
+        <AuthButton label="Verify reset token" onPress={() => runCheck(manualToken)} />
+      </AuthScreen>
+    );
+  }
+
   if (check.state === 'checking') {
     return (
       <AuthScreen title="Checking your link" subtitle="One moment…" onBack={goToLogin} backLabel="Sign in">
@@ -109,7 +160,7 @@ export function ResetPasswordScreen({navigation, route}: Props) {
   if (check.state === 'offline') {
     return (
       <AuthScreen title="You're offline" subtitle={check.message} onBack={goToLogin} backLabel="Sign in">
-        <AuthButton label="Try again" onPress={runCheck} />
+        <AuthButton label="Try again" onPress={() => runCheck()} />
       </AuthScreen>
     );
   }
@@ -122,6 +173,7 @@ export function ResetPasswordScreen({navigation, route}: Props) {
         onBack={goToLogin}
         backLabel="Sign in">
         <AuthButton label="Request a new link" onPress={requestNewLink} />
+        <AuthButton variant="outline" label="Try another token" onPress={() => setCheck({state: 'enter'})} />
       </AuthScreen>
     );
   }

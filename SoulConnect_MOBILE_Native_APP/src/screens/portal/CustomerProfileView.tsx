@@ -72,10 +72,21 @@ interface CustomerProfileViewProps {
   loading?: boolean;
   error?: string | null;
   onSaved: () => Promise<void> | void;
+  onChangePassword?: () => void;
+  onManageSessions?: () => void;
   onLogout: () => void;
 }
 
-export function CustomerProfileView({profile, token, loading, error, onSaved, onLogout}: CustomerProfileViewProps) {
+export function CustomerProfileView({
+  profile,
+  token,
+  loading,
+  error,
+  onSaved,
+  onChangePassword,
+  onManageSessions,
+  onLogout,
+}: CustomerProfileViewProps) {
   const insets = useSafeAreaInsets();
   const {width} = useWindowDimensions();
   const wide = width >= 900;
@@ -271,6 +282,21 @@ export function CustomerProfileView({profile, token, loading, error, onSaved, on
         <Tip done={draft.photos.length > 0} label={draft.photos.length ? 'Photos uploaded' : 'Upload photos to attract matches'} />
         <Tip done={Boolean(draft.about_self)} label={draft.about_self ? 'About you is written' : 'Write a short introduction'} />
       </View>
+      {onChangePassword || onManageSessions ? (
+        <View style={styles.complete}>
+          <Text style={styles.factsTitle}>Security & sessions</Text>
+          {onChangePassword ? (
+            <Pressable onPress={onChangePassword} style={styles.secondaryBtn}>
+              <Text style={styles.secondaryText}>Change / update password</Text>
+            </Pressable>
+          ) : null}
+          {onManageSessions ? (
+            <Pressable onPress={onManageSessions} style={styles.secondaryBtn}>
+              <Text style={styles.secondaryText}>Active login sessions</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 

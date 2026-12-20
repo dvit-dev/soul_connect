@@ -100,6 +100,14 @@ export async function savePublicCustomer(data: Record<string, unknown>) {
   });
 }
 
+export async function checkVerificationExists(payload: {
+  email?: string;
+  type: 'email' | 'phone';
+  phone_number?: string;
+}): Promise<ApiResult<{success?: boolean; exists?: boolean; field?: string; message?: string}>> {
+  return request('/api/public/verification/check-exists', {method: 'POST', body: payload});
+}
+
 export async function sendOtp(payload: {
   email?: string;
   type: 'email' | 'phone';
@@ -225,13 +233,45 @@ function messageOf(result: ApiResult<any>, fallback: string): string {
   return typeof msg === 'string' && msg.trim() ? msg : fallback;
 }
 
+export interface AuthSessionInfo {
+  active: boolean;
+  session?: {
+    expiresAt?: number;
+    expiresInSeconds?: number | null;
+    issuedAt?: number;
+    sessionState?: string;
+  };
+  user?: {
+    keycloakId?: string;
+    username?: string;
+    email?: string;
+    name?: string;
+    firstName?: string;
+    lastName?: string;
+    roles?: string[];
+    primaryRole?: string;
+    customerId?: string;
+  };
+  customer?: any;
+}
+
+export interface ActiveSessionItem {
+  id: string;
+  username?: string;
+  userId?: string;
+  ipAddress?: string;
+  start?: number;
+  lastAccess?: number;
+  clients?: Record<string, string>;
+}
+
 /** POST /api/auth/login — email or username + password. */
 export async function loginWithPassword(username: string, password: string): Promise<AuthTokens> {
   const result = await request<any>('/api/auth/login', {
     method: 'POST',
-    body: {username, password, scope: 'openid profile email'},
+    body: {username, password, scope: 'openid profile email offline_access'},
   });
-  const tokens = result.data?.data?.tokens as AuthTokens | undefined;
+  const tokens = (result.data?.data?.tokens || result.data?.tokens) as AuthTokens | undefined;
   if (!result.ok || result.data?.success === false || !tokens?.access_token) {
     throw new Error(messageOf(result, 'Sign-in failed. Please try again.'));
   }
@@ -251,14 +291,128 @@ export async function refreshAuthToken(refreshToken: string): Promise<AuthTokens
   return tokens;
 }
 
-/** POST /api/auth/logout — revokes this device's session on the server. */
-export async function logoutSession(accessToken: string | null, refreshToken: string | null): Promise<boolean> {
+/** POST /api/auth/logout — revokes this device's (or all) sessions on the server. */
+export async function logoutSession(
+  accessToken: string | null,
+  refreshToken: string | null,
+  options?: {keycloakId?: string; allSessions?: boolean},
+): Promise<boolean> {
+  const body: Record<string, unknown> = {};
+  if (refreshToken) {
+    body.refreshToken = refreshToken;
+  }
+  if (options?.keycloakId) {
+    body.keycloakId = options.keycloakId;
+  }
+  if (options?.allSessions !== undefined) {
+    body.allSessions = options.allSessions;
+  }
   const result = await request<any>('/api/auth/logout', {
     method: 'POST',
     token: accessToken,
-    body: refreshToken ? {refreshToken} : {},
+    body,
   });
   return result.ok && result.data?.success !== false;
+}
+
+/** POST /api/auth/update-password — authenticated user password change. */
+export async function updatePassword(
+  token: string,
+  payload: {
+    currentPassword: string;
+    newPassword: string;
+    logoutOtherSessions?: boolean;
+  },
+): Promise<{ok: boolean; message: string}> {
+  const result = await request<any>('/api/auth/update-password', {
+    method: 'POST',
+    token,
+    body: {
+      currentPassword: payload.currentPassword,
+      newPassword: payload.newPassword,
+      logoutOtherSessions: payload.logoutOtherSessions ?? true,
+    },
+  });
+  const ok = result.ok && result.data?.success !== false;
+  return {
+    ok,
+    message: messageOf(
+      result,
+      ok ? 'Password updated successfully.' : 'Could not update password.',
+    ),
+  };
+}
+
+/** GET /api/auth/session — checks current Bearer token session status and user info. */
+export async function fetchAuthSession(
+  token: string,
+): Promise<{ok: boolean; session?: AuthSessionInfo; message?: string}> {
+  const result = await request<any>('/api/auth/session', {
+    method: 'GET',
+    token,
+  });
+  const ok = result.ok && result.data?.success !== false && result.data?.active !== false;
+  return {
+    ok,
+    session: result.data as AuthSessionInfo,
+    message: ok ? undefined : messageOf(result, 'Session is invalid or expired.'),
+  };
+}
+
+/** GET /api/auth/userinfo — Keycloak OpenID Connect UserInfo proxy. */
+export async function fetchOidcUserInfo(
+  token: string,
+): Promise<{ok: boolean; data?: Record<string, any>; message?: string}> {
+  const result = await request<any>('/api/auth/userinfo', {
+    method: 'GET',
+    token,
+  });
+  const ok = result.ok && result.data?.success !== false;
+  return {
+    ok,
+    data: result.data?.data || result.data,
+    message: ok ? undefined : messageOf(result, 'Could not fetch user info.'),
+  };
+}
+
+/** GET /api/auth/sessions — lists active Keycloak sessions for the user. */
+export async function fetchActiveSessions(
+  token: string,
+  keycloakId?: string,
+): Promise<{ok: boolean; sessions: ActiveSessionItem[]; sessionCount: number; message?: string}> {
+  const query = keycloakId ? `?keycloakId=${encodeURIComponent(keycloakId)}` : '';
+  const result = await request<any>(`/api/auth/sessions${query}`, {
+    method: 'GET',
+    token,
+  });
+  const ok = result.ok && result.data?.success !== false;
+  const sessions = Array.isArray(result.data?.sessions) ? result.data.sessions : [];
+  return {
+    ok,
+    sessions,
+    sessionCount: Number(result.data?.sessionCount ?? sessions.length),
+    message: ok ? undefined : messageOf(result, 'Could not fetch active sessions.'),
+  };
+}
+
+/** POST /api/auth/sessions/revoke — revokes all Keycloak sessions for the user. */
+export async function revokeAllUserSessions(
+  token: string,
+  keycloakId: string,
+): Promise<{ok: boolean; message: string}> {
+  const result = await request<any>('/api/auth/sessions/revoke', {
+    method: 'POST',
+    token,
+    body: {keycloakId},
+  });
+  const ok = result.ok && result.data?.success !== false;
+  return {
+    ok,
+    message: messageOf(
+      result,
+      ok ? 'All sessions revoked.' : 'Could not revoke active sessions.',
+    ),
+  };
 }
 
 /** POST /api/auth/forgot-password — emails a reset link. */

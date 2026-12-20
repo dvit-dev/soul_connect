@@ -1,10 +1,11 @@
 import React from 'react';
 import {ScrollView, StyleSheet, Text} from 'react-native';
+import {CompositeScreenProps} from '@react-navigation/native';
 import {createNativeStackNavigator, NativeStackScreenProps} from '@react-navigation/native-stack';
 import {Button} from '../../components/ui/Button';
 import {useAuth} from '../../context/AuthContext';
 import {resetToHome} from '../../navigation/resetToHome';
-import {StaffStackParamList} from '../../navigation/types';
+import {RootStackParamList, StaffStackParamList} from '../../navigation/types';
 import {displayName} from '../../services/api';
 import {confirmLogout} from '../../services/confirmLogout';
 import {colors} from '../../theme/colors';
@@ -15,7 +16,12 @@ import {RecordListScreen} from './RecordListScreen';
 
 const Stack = createNativeStackNavigator<StaffStackParamList>();
 
-function StaffMenuScreen({navigation}: NativeStackScreenProps<StaffStackParamList, 'StaffMenu'>) {
+type StaffMenuProps = CompositeScreenProps<
+  NativeStackScreenProps<StaffStackParamList, 'StaffMenu'>,
+  NativeStackScreenProps<RootStackParamList>
+>;
+
+function StaffMenuScreen({navigation}: StaffMenuProps) {
   const {profile, role, signOut} = useAuth();
   const manager = role === 'manager_g' || profile?.role === 'manager_g';
   const r = useResponsive();
@@ -31,6 +37,16 @@ function StaffMenuScreen({navigation}: NativeStackScreenProps<StaffStackParamLis
       {manager ? (
         <MenuRow label="Payment accounts" detail="Settlement accounts" onPress={() => navigation.navigate('PaymentAccounts')} />
       ) : null}
+      <MenuRow
+        label="Change password"
+        detail="Verify current password and update"
+        onPress={() => navigation.navigate('ChangePassword')}
+      />
+      <MenuRow
+        label="Login sessions"
+        detail="Active devices, token status, revoke sessions"
+        onPress={() => navigation.navigate('LoginSessions')}
+      />
       <Button
         label="Log out"
         variant="outline"

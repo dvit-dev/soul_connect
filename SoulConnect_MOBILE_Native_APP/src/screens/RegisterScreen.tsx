@@ -6,7 +6,16 @@ import {RegisterStepOne} from '../components/register/RegisterStepOne';
 import {RegisterStepTwo} from '../components/register/RegisterStepTwo';
 import {Screen} from '../components/ui/Screen';
 import {RootStackParamList} from '../navigation/types';
-import {fetchSubscriptions, isFreePrice, mapPlans, PlanCard, savePublicCustomer, sendOtp, verifyOtp} from '../services/api';
+import {
+  checkVerificationExists,
+  fetchSubscriptions,
+  isFreePrice,
+  mapPlans,
+  PlanCard,
+  savePublicCustomer,
+  sendOtp,
+  verifyOtp,
+} from '../services/api';
 import {
   buildCustomerFixture,
   emptyRegistration,
@@ -93,11 +102,40 @@ export function RegisterScreen({navigation}: Props) {
   });
 
   const sendCode = async (type: 'phone' | 'email') => {
+    const field = type === 'phone' ? 'mobile' : 'email';
     setBusy(true);
+    const check =
+      type === 'phone'
+        ? await checkVerificationExists({type: 'phone', phone_number: formik.values.mobile.trim()})
+        : await checkVerificationExists({type: 'email', email: formik.values.email.trim()});
+    if (!check.ok || check.data?.success === false) {
+      setBusy(false);
+      setNotice(
+        check.error ||
+          `Unable to verify ${type === 'phone' ? 'mobile number' : 'email address'}. Please try again.`,
+      );
+      return false;
+    }
+    if (check.data?.exists) {
+      const existsMsg =
+        check.data?.message ||
+        `Customer with this ${type === 'phone' ? 'phone number' : 'email'} already exists`;
+      setBusy(false);
+      formik.setFieldTouched(field, true, false);
+      formik.setFieldError(field, existsMsg);
+      setNotice(existsMsg);
+      return false;
+    }
+
     const result =
       type === 'phone'
-        ? await sendOtp({type: 'phone', phone_number: formik.values.mobile, phone_code: '+91'})
-        : await sendOtp({type: 'email', email: formik.values.email});
+        ? await sendOtp({
+            type: 'phone',
+            phone_number: formik.values.mobile.trim(),
+            phone_code: '+91',
+            ...(formik.values.email.trim() ? {email: formik.values.email.trim()} : {}),
+          })
+        : await sendOtp({type: 'email', email: formik.values.email.trim()});
     setBusy(false);
     if (!result.ok && result.data?.success === false) {
       setNotice(result.error || 'Could not send OTP.');

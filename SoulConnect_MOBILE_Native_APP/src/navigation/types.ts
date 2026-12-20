@@ -17,6 +17,8 @@ export type RootStackParamList = {
   CustomerApp: undefined;
   StaffApp: undefined;
   ProfileDetail: {id: string};
+  ChangePassword: undefined;
+  LoginSessions: undefined;
 };
 
 export type CustomerTabParamList = {

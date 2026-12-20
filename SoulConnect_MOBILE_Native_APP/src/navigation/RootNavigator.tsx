@@ -11,6 +11,8 @@ import {ResetPasswordScreen} from '../screens/ResetPasswordScreen';
 import {PaymentScreen} from '../screens/PaymentScreen';
 import {RegisterScreen} from '../screens/RegisterScreen';
 import {CustomerTabs} from '../screens/portal/CustomerTabs';
+import {ChangePasswordScreen} from '../screens/portal/ChangePasswordScreen';
+import {LoginSessionsScreen} from '../screens/portal/LoginSessionsScreen';
 import {ProfileDetailScreen} from '../screens/portal/ProfileDetailScreen';
 import {StaffNavigator} from '../screens/portal/StaffNavigator';
 import {colors} from '../theme/colors';
@@ -49,6 +51,8 @@ export function RootNavigator() {
       <Stack.Screen name="CustomerApp" component={CustomerTabs} options={{headerShown: false}} />
       <Stack.Screen name="StaffApp" component={StaffNavigator} options={{headerShown: false}} />
       <Stack.Screen name="ProfileDetail" component={ProfileDetailScreen} options={{title: 'Profile'}} />
+      <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} options={{headerShown: false, title: 'Change password'}} />
+      <Stack.Screen name="LoginSessions" component={LoginSessionsScreen} options={{title: 'Login sessions'}} />
     </Stack.Navigator>
   );
 }

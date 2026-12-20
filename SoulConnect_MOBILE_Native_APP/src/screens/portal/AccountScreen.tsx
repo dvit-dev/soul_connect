@@ -23,6 +23,8 @@ export function AccountScreen({navigation}: Props) {
       loading={loadingProfile}
       error={profileError}
       onSaved={refreshProfile}
+      onChangePassword={() => navigation.navigate('ChangePassword')}
+      onManageSessions={() => navigation.navigate('LoginSessions')}
       onLogout={() =>
         confirmLogout(async () => {
           await signOut();

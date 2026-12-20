@@ -107,6 +107,11 @@ export function ForgotPasswordScreen({navigation, route}: Props) {
           loading={working}
           disabled={countdown > 0}
         />
+        <AuthButton
+          variant="outline"
+          label="Enter reset token manually"
+          onPress={() => navigation.navigate('ResetPassword', {email: sentTo})}
+        />
       </AuthScreen>
     );
   }
@@ -138,6 +143,11 @@ export function ForgotPasswordScreen({navigation, route}: Props) {
         autoFocus={!email}
       />
       <AuthButton label="Send reset link" onPress={onSubmit} loading={working} />
+      <AuthButton
+        variant="outline"
+        label="Already have a reset token?"
+        onPress={() => navigation.navigate('ResetPassword', {email: email.trim() || undefined})}
+      />
     </AuthScreen>
   );
 }

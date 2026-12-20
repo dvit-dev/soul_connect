@@ -542,6 +542,38 @@ export function RegisterStepOne(props: RegisterStepOneProps) {
               </View>
             </View>
           ))}
+          <View style={styles.checklistBox}>
+            <Text style={styles.checklistTitle}>Before Entry — Preparation Checklist</Text>
+            <Text style={styles.checklistSub}>Keep these files ready for Step 2:</Text>
+            {[
+              {
+                title: 'Profile Photo(s)',
+                size: 'Max 20 MB / photo',
+                detail: 'Up to 3 clear photos (JPEG, PNG, or WebP)',
+              },
+              {
+                title: 'Family Photo',
+                size: 'Max 20 MB',
+                detail: '1 group/family photo (JPEG, PNG, or WebP)',
+              },
+              {
+                title: 'ID Proof Document',
+                size: 'Max 20 MB',
+                detail: 'Aadhaar, Voter ID, Driving License, or Passport (PNG, JPG, or PDF)',
+              },
+            ].map((item, index) => (
+              <View key={item.title} style={styles.checklistItem}>
+                <Text style={styles.checklistBadgeNum}>{index + 1}</Text>
+                <View style={styles.checklistCopy}>
+                  <View style={styles.checklistHeadRow}>
+                    <Text style={styles.checklistItemTitle}>{item.title}</Text>
+                    <Text style={styles.checklistSizePill}>{item.size}</Text>
+                  </View>
+                  <Text style={styles.checklistItemDetail}>{item.detail}</Text>
+                </View>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
 
@@ -957,6 +989,55 @@ const styles = StyleSheet.create({
   infoCopy: {flex: 1},
   infoHead: {color: colors.white, fontWeight: '700', marginBottom: 3},
   infoBody: {color: 'rgba(255,255,255,0.45)', lineHeight: 20},
+  checklistBox: {
+    marginTop: 8,
+    padding: 16,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(255,255,255,0.04)',
+  },
+  checklistTitle: {color: colors.white, fontSize: 15, fontWeight: '800', marginBottom: 4},
+  checklistSub: {color: 'rgba(255,255,255,0.55)', fontSize: 12, marginBottom: 12},
+  checklistItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    padding: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.03)',
+    marginBottom: 8,
+  },
+  checklistBadgeNum: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: 'rgba(242,104,140,0.2)',
+    color: colors.rose,
+    textAlign: 'center',
+    lineHeight: 22,
+    fontSize: 11,
+    fontWeight: '800',
+    marginRight: 10,
+    overflow: 'hidden',
+  },
+  checklistCopy: {flex: 1},
+  checklistHeadRow: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6},
+  checklistItemTitle: {color: colors.white, fontSize: 13, fontWeight: '700'},
+  checklistSizePill: {
+    color: colors.rose,
+    backgroundColor: 'rgba(242,104,140,0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(242,104,140,0.35)',
+    borderRadius: radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    fontSize: 10,
+    fontWeight: '700',
+    overflow: 'hidden',
+  },
+  checklistItemDetail: {color: 'rgba(255,255,255,0.5)', fontSize: 11, marginTop: 3, lineHeight: 16},
   scrim: {flex: 1, backgroundColor: 'rgba(15,10,30,0.55)', justifyContent: 'flex-end'},
   sheet: {backgroundColor: colors.white, borderTopLeftRadius: radii.lg, borderTopRightRadius: radii.lg, padding: 16, maxHeight: '75%'},
   sheetTitle: {fontSize: 18, fontWeight: '800', color: colors.ink, marginBottom: 10},

@@ -24,9 +24,7 @@ export function LoginScreen({navigation}: Props) {
     const next: {email?: string; password?: string} = {};
     const trimmed = email.trim();
     if (!trimmed) {
-      next.email = 'Enter your email address';
-    } else if (!EMAIL_RE.test(trimmed)) {
-      next.email = 'Enter a valid email address';
+      next.email = 'Enter your email address or username';
     }
     if (!password) {
       next.password = 'Enter your password';
@@ -74,14 +72,14 @@ export function LoginScreen({navigation}: Props) {
       <AuthAlert message={formError} />
       <AuthField
         first
-        label="Email address"
+        label="Email or username"
         value={email}
         onChangeText={value => {
           setEmail(value);
           setErrors(e => ({...e, email: undefined}));
         }}
         error={errors.email}
-        placeholder="you@example.com"
+        placeholder="you@example.com or username"
         keyboardType="email-address"
         autoComplete="email"
         textContentType="username"
@@ -93,7 +91,13 @@ export function LoginScreen({navigation}: Props) {
         ref={passwordRef}
         label="Password"
         labelAccessory={
-          <Pressable hitSlop={8} onPress={() => navigation.navigate('ForgotPassword', {email: email.trim()})}>
+          <Pressable
+            hitSlop={8}
+            onPress={() =>
+              navigation.navigate('ForgotPassword', {
+                email: EMAIL_RE.test(email.trim()) ? email.trim() : undefined,
+              })
+            }>
             <Text style={authStyles.smallLink}>Forgot password?</Text>
           </Pressable>
         }
