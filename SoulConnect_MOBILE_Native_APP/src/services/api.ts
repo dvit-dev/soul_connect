@@ -538,6 +538,58 @@ export async function resetPassword(token: string, newPassword: string): Promise
   return {ok, message: messageOf(result, ok ? 'Password updated.' : 'Could not reset the password.')};
 }
 
+/** POST /api/auth/mobile/forgot-password/send-otp — sends a 6-digit mail OTP for mobile. */
+export async function sendMobileForgotOtp(
+  email: string,
+): Promise<{ok: boolean; email?: string; message: string}> {
+  const result = await request<any>('/api/auth/mobile/forgot-password/send-otp', {
+    method: 'POST',
+    body: {email},
+  });
+  const ok = result.ok && result.data?.success !== false;
+  return {
+    ok,
+    email: result.data?.email || email,
+    message: messageOf(result, ok ? 'OTP sent to your email.' : 'Could not send OTP to your email.'),
+  };
+}
+
+/** POST /api/auth/mobile/forgot-password/verify-otp — verifies mobile forgot-password OTP. */
+export async function verifyMobileForgotOtp(
+  email: string,
+  otp: string,
+): Promise<{ok: boolean; resetToken?: string; email?: string; message: string}> {
+  const result = await request<any>('/api/auth/mobile/forgot-password/verify-otp', {
+    method: 'POST',
+    body: {email, otp},
+  });
+  const ok = result.ok && result.data?.success !== false && Boolean(result.data?.resetToken);
+  return {
+    ok,
+    resetToken: result.data?.resetToken,
+    email: result.data?.email || email,
+    message: messageOf(result, ok ? 'OTP verified.' : 'Invalid or expired OTP.'),
+  };
+}
+
+/** POST /api/auth/mobile/forgot-password/reset — updates password via OTP token and returns tokens. */
+export async function resetMobilePasswordWithOtp(
+  resetToken: string,
+  newPassword: string,
+): Promise<{ok: boolean; tokens?: AuthTokens; message: string}> {
+  const result = await request<any>('/api/auth/mobile/forgot-password/reset', {
+    method: 'POST',
+    body: {resetToken, newPassword},
+  });
+  const ok = result.ok && result.data?.success !== false;
+  const tokens = (result.data?.tokens || result.data?.data?.tokens) as AuthTokens | undefined;
+  return {
+    ok,
+    tokens: tokens?.access_token ? tokens : undefined,
+    message: messageOf(result, ok ? 'Password updated.' : 'Could not update password.'),
+  };
+}
+
 export function approvalStatus(item: any): string {
   if (item?.public_verify === true || item?.approvalStatus === 'Approved') {
     return 'Approved';

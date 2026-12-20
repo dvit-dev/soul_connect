@@ -2,7 +2,10 @@ import {
   LoginRequiredActionError,
   exchangeKeycloakCode,
   loginWithPassword,
+  resetMobilePasswordWithOtp,
+  sendMobileForgotOtp,
   updatePassword,
+  verifyMobileForgotOtp,
 } from '../src/services/api';
 
 describe('Keycloak fresh-password and update-password API flows', () => {
@@ -100,5 +103,56 @@ describe('Keycloak fresh-password and update-password API flows', () => {
     const tokens = await exchangeKeycloakCode('auth-code-1', 'verifier-1');
     expect(tokens.access_token).toBe('kc-access');
     expect(tokens.refresh_token).toBe('kc-refresh');
+  });
+
+  test('mobile forgot-password mail OTP send -> verify -> reset returns tokens for sign-in', async () => {
+    globalThis.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          success: true,
+          email: 'member@example.com',
+          message: 'A 6-digit OTP has been sent to member@example.com.',
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          success: true,
+          valid: true,
+          resetToken: 'reset-tok-123',
+          email: 'member@example.com',
+          message: 'OTP verified successfully.',
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          success: true,
+          message: 'Password updated successfully!',
+          tokens: {
+            access_token: 'new-access',
+            refresh_token: 'new-refresh',
+            id_token: 'new-id',
+          },
+        }),
+      }) as any;
+
+    const sent = await sendMobileForgotOtp('member@example.com');
+    expect(sent.ok).toBe(true);
+    expect(sent.email).toBe('member@example.com');
+
+    const verified = await verifyMobileForgotOtp('member@example.com', '654321');
+    expect(verified.ok).toBe(true);
+    expect(verified.resetToken).toBe('reset-tok-123');
+
+    const reset = await resetMobilePasswordWithOtp('reset-tok-123', 'NewPass@123');
+    expect(reset.ok).toBe(true);
+    expect(reset.tokens?.access_token).toBe('new-access');
+    expect(reset.tokens?.refresh_token).toBe('new-refresh');
   });
 });

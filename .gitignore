@@ -18,7 +18,6 @@ SoulConnect_BACK_END/node_modules/
 dist
 dist-ssr
 *.local
-*.local
 
 # Editor directories and files
 .vscode/*

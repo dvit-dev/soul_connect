@@ -63,6 +63,9 @@ import {
   handleGetUserInfo,
   handleGetUserSessions,
   handleRevokeUserSessions,
+  handleSendMobileForgotOTP,
+  handleVerifyMobileForgotOTP,
+  handleResetPasswordWithMobileOTP,
 } from "../controllers/authController";
 import authRoutes from "./authRoutes";
 import {
@@ -302,6 +305,11 @@ router.post("/update-password", handleUpdatePassword);
 router.post("/public/update-password", handleUpdatePassword);
 router.post("/change-password", handleUpdatePassword);
 router.post("/public/change-password", handleUpdatePassword);
+
+// --- MOBILE-ONLY FORGOT PASSWORD MAIL OTP ROUTES ---
+router.post("/public/mobile/forgot-password/send-otp", handleSendMobileForgotOTP);
+router.post("/public/mobile/forgot-password/verify-otp", handleVerifyMobileForgotOTP);
+router.post("/public/mobile/forgot-password/reset", handleResetPasswordWithMobileOTP);
 
 // --- MEDIA UPLOAD ROUTES ---
 router.post("/media-upload", mediaUploadMiddleware, handleMediaUpload);
