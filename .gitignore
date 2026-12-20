@@ -6,7 +6,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
+SoulConnect_MOBILE/android/app/.cxx
 SoulConnect_FRONT_END/node_modules
 SoulConnect_BACK_END/node_modules
 SoulConnect_BACK_END/node_modules/*.
