@@ -138,6 +138,22 @@ export async function handleCustomerList(
         let dbKey = key;
         if (key === "firstName") dbKey = "first_name";
         if (key === "lastName") dbKey = "last_name";
+        if (key === "name") {
+          const terms = String(val).trim().split(/\s+/).filter(Boolean);
+          if (terms.length > 0) {
+            filter.$and = filter.$and || [];
+            for (const term of terms) {
+              filter.$and.push({
+                $or: [
+                  { first_name: { $regex: term, $options: "i" } },
+                  { last_name: { $regex: term, $options: "i" } },
+                  { gender: { $regex: term, $options: "i" } },
+                ],
+              });
+            }
+          }
+          continue;
+        }
         if (key === "approvalStatus" || key === "public_verify") {
           const lowerVal = String(val).toLowerCase();
           if ("approved".includes(lowerVal) || lowerVal === "true") {
