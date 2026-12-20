@@ -6,6 +6,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+SoulConnect_MOBILE_Native_APP/android/app/build
+SoulConnect_MOBILE_Native_APP/android/.gradle
+SoulConnect_MOBILE_Native_APP/android/app/.cxx
 SoulConnect_MOBILE/android/app/.cxx
 SoulConnect_FRONT_END/node_modules
 SoulConnect_BACK_END/node_modules
