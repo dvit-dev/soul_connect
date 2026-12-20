@@ -102,7 +102,13 @@ export function RecordListScreen({kind}: {kind: Kind}) {
         <View style={styles.card}>
           <Text style={styles.title}>{item.name || displayName(item)}</Text>
           <Text style={styles.meta}>
-            {item.email || item.price || item.account_name || item.subscription_type || item.approvalStatus || item.status || ''}
+            {item.email
+              ? item.phone_number
+                ? `${item.email}  •  ${item.phone_code || '+91'} ${item.phone_number}`
+                : item.email
+              : item.phone_number
+                ? `${item.phone_code || '+91'} ${item.phone_number}`
+                : item.price || item.account_name || item.subscription_type || item.approvalStatus || item.status || ''}
           </Text>
         </View>
       )}

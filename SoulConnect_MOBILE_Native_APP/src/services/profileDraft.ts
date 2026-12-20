@@ -47,6 +47,8 @@ export interface ProfileDraft {
   photos: string[];
   familyPhoto: string;
   jathagam: string;
+  jathagamName: string;
+  jathagamType: string;
 }
 
 function read(source: any, path: string, fallback = '') {
@@ -79,11 +81,31 @@ function familyPhoto(profile: any): string {
   return typeof first === 'string' ? first : first?.url || '';
 }
 
+function jathagamMeta(profile: any): {url: string; name: string; type: string} {
+  const horo = profile?.horoscopeDetails || {};
+  const raw = horo?.jathagam ?? profile?.jathagam;
+  if (!raw) {
+    return {url: '', name: '', type: ''};
+  }
+  if (typeof raw === 'string') {
+    return {url: raw, name: '', type: ''};
+  }
+  if (typeof raw === 'object') {
+    return {
+      url: typeof raw.url === 'string' ? raw.url : '',
+      name: typeof raw.name === 'string' ? raw.name : '',
+      type: typeof raw.type === 'string' ? raw.type : '',
+    };
+  }
+  return {url: '', name: '', type: ''};
+}
+
 export function draftFromProfile(profile: any): ProfileDraft {
   const family = profile?.familyBackground || {};
   const life = profile?.lifeStyle || {};
   const pref = profile?.partnerPreferencesDetails || {};
   const horo = profile?.horoscopeDetails || {};
+  const jath = jathagamMeta(profile);
   return {
     first_name: read(profile, 'first_name') || read(profile, 'firstName'),
     last_name: read(profile, 'last_name') || read(profile, 'lastName'),
@@ -132,7 +154,9 @@ export function draftFromProfile(profile: any): ProfileDraft {
     pob: read(horo, 'pob') || read(profile, 'pob'),
     photos: photoList(profile),
     familyPhoto: familyPhoto(profile),
-    jathagam: read(horo, 'jathagam.url') || read(profile, 'jathagam.url') || read(profile, 'jathagam'),
+    jathagam: jath.url,
+    jathagamName: jath.name,
+    jathagamType: jath.type,
   };
 }
 
@@ -208,7 +232,15 @@ export function profilePayload(profile: any, draft: ProfileDraft) {
       rahu_ketu_dosham: profile?.horoscopeDetails?.rahu_ketu_dosham || profile?.rahu_ketu_dosham || 'Neutral',
       tob: draft.tob,
       pob: draft.pob,
-      jathagam: draft.jathagam || profile?.horoscopeDetails?.jathagam || profile?.jathagam || null,
+      jathagam: draft.jathagam
+        ? {
+            url: draft.jathagam,
+            name: draft.jathagamName || 'jathagam_document',
+            type:
+              draft.jathagamType ||
+              (draft.jathagam.toLowerCase().includes('.pdf') ? 'application/pdf' : 'image/jpeg'),
+          }
+        : null,
     },
     familyBackground: {
       ...(profile?.familyBackground || {}),
@@ -256,7 +288,7 @@ export function completeness(draft: ProfileDraft): number {
     draft.profession,
     draft.photos[0],
     draft.familyPhoto,
-    draft.star,
+    draft.jathagam || draft.star,
     draft.about_family,
   ];
   const filled = checks.filter(item => String(item || '').trim()).length;

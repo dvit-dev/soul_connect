@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Linking,
   Modal,
   Platform,
   Pressable,
@@ -14,6 +15,7 @@ import {
   View,
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import {FileText, Trash2, Upload} from 'lucide-react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {districts} from '../../data/districts';
 import {updateCustomerProfile, uploadMediaFile} from '../../services/api';
@@ -98,7 +100,8 @@ export function CustomerProfileView({
   const [saving, setSaving] = useState(false);
   const [showDob, setShowDob] = useState(false);
   const [sheet, setSheet] = useState<{title: string; options: string[]; onSelect: (value: string) => void; selected?: string} | null>(null);
-  const [photoFor, setPhotoFor] = useState<'profile' | 'family' | null>(null);
+  const [photoFor, setPhotoFor] = useState<'profile' | 'family' | 'jathagam' | null>(null);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
   const [familyRatio, setFamilyRatio] = useState(4 / 3);
 
   useEffect(() => {
@@ -189,7 +192,22 @@ export function CustomerProfileView({
     setOpenId(id);
   };
 
-  const addPhoto = async (source: 'library' | 'camera') => {
+  const persistJathagam = async (nextDraft: ProfileDraft, successMessage: string) => {
+    if (!token || !profile) {
+      return;
+    }
+    setSaving(true);
+    const result = await updateCustomerProfile(token, profilePayload(profile, nextDraft));
+    setSaving(false);
+    if (!result.ok) {
+      Alert.alert('Could not save', result.error || 'Jathagam update failed.');
+      return;
+    }
+    await onSaved();
+    Alert.alert('Saved', successMessage);
+  };
+
+  const addPhoto = async (source: 'library' | 'camera' | 'documents') => {
     const kind = photoFor;
     setPhotoFor(null);
     if (!kind || !draft) {
@@ -199,9 +217,25 @@ export function CustomerProfileView({
     if (!file) {
       return;
     }
-    const uploaded = await uploadMediaFile(file, kind === 'family' ? 'family_photo' : 'profile');
+    setUploadingMedia(true);
+    const prefix = kind === 'family' ? 'family_photo' : kind === 'jathagam' ? 'jathagam' : 'profile';
+    const uploaded = await uploadMediaFile(file, prefix);
+    setUploadingMedia(false);
     if (!uploaded.ok) {
       Alert.alert('Upload failed', uploaded.error);
+      return;
+    }
+    if (kind === 'jathagam') {
+      const nextDraft: ProfileDraft = {
+        ...draft,
+        jathagam: uploaded.url,
+        jathagamName: file.name,
+        jathagamType: file.type,
+      };
+      setDraft(nextDraft);
+      if (editingId !== 'horoscope') {
+        await persistJathagam(nextDraft, 'Jathagam / Birth Chart uploaded successfully.');
+      }
       return;
     }
     if (kind === 'family') {
@@ -209,6 +243,31 @@ export function CustomerProfileView({
       return;
     }
     setDraft(current => (current && current.photos.length < 3 ? {...current, photos: [...current.photos, uploaded.url]} : current));
+  };
+
+  const removeJathagam = () => {
+    if (!draft) {
+      return;
+    }
+    Alert.alert('Remove Jathagam', 'Remove your uploaded Birth Chart (Jathagam)?', [
+      {text: 'Cancel', style: 'cancel'},
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: async () => {
+          const nextDraft: ProfileDraft = {
+            ...draft,
+            jathagam: '',
+            jathagamName: '',
+            jathagamType: '',
+          };
+          setDraft(nextDraft);
+          if (editingId !== 'horoscope') {
+            await persistJathagam(nextDraft, 'Jathagam / Birth Chart removed.');
+          }
+        },
+      },
+    ]);
   };
 
   if (loading || !draft) {
@@ -278,7 +337,10 @@ export function CustomerProfileView({
         <View style={styles.track}>
           <View style={[styles.fill, {width: `${score}%`}]} />
         </View>
-        <Tip done={Boolean(draft.jathagam || draft.star)} label={draft.star ? 'Horoscope details added' : 'Add horoscope details'} />
+        <Tip
+          done={Boolean(draft.jathagam || draft.star)}
+          label={draft.jathagam ? 'Jathagam / Horoscope uploaded' : draft.star ? 'Horoscope details added' : 'Add horoscope chart (jathagam)'}
+        />
         <Tip done={draft.photos.length > 0} label={draft.photos.length ? 'Photos uploaded' : 'Upload photos to attract matches'} />
         <Tip done={Boolean(draft.about_self)} label={draft.about_self ? 'About you is written' : 'Write a short introduction'} />
       </View>
@@ -476,6 +538,68 @@ export function CustomerProfileView({
             <HoroBadge color={colors.plum} label={`Chevvai Dosham: ${profile?.horoscopeDetails?.chevvai_dosham || profile?.chevvai_dosham || 'No'}`} />
             <HoroBadge color={colors.rose} label={`Rahu-Ketu: ${profile?.horoscopeDetails?.rahu_ketu_dosham || profile?.rahu_ketu_dosham || 'Neutral'}`} />
           </View>
+
+          <Text style={styles.subHead}>Jathagam / Birth Chart (PDF or Image)</Text>
+          {draft.jathagam ? (
+            <View style={styles.jathCardUploaded}>
+              <View style={styles.jathInfoRow}>
+                {isPdfFile(draft.jathagam, draft.jathagamName, draft.jathagamType) ? (
+                  <View style={styles.jathPdfBadge}>
+                    <FileText color={colors.sage} size={24} />
+                  </View>
+                ) : (
+                  <Image source={{uri: draft.jathagam}} style={styles.jathThumb} />
+                )}
+                <View style={styles.jathCopy}>
+                  <Text style={styles.jathUploadedTitle}>Birth Chart (Jathagam) Uploaded</Text>
+                  <Text style={styles.jathFileName} numberOfLines={1}>
+                    {draft.jathagamName || jathagamFileName(draft.jathagam)}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.jathActionRow}>
+                <Pressable
+                  onPress={() =>
+                    Linking.openURL(draft.jathagam).catch(() =>
+                      Alert.alert('Cannot open file', 'Unable to open this Jathagam link on your device.'),
+                    )
+                  }
+                  style={styles.jathViewBtn}>
+                  <Text style={styles.jathViewText}>View / Download</Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setPhotoFor('jathagam')}
+                  disabled={uploadingMedia || saving}
+                  style={styles.jathReplaceBtn}>
+                  <Text style={styles.jathReplaceText}>Replace</Text>
+                </Pressable>
+                <Pressable
+                  onPress={removeJathagam}
+                  disabled={uploadingMedia || saving}
+                  style={styles.jathDeleteBtn}
+                  accessibilityLabel="Remove Jathagam">
+                  <Trash2 color={colors.white} size={16} />
+                </Pressable>
+              </View>
+            </View>
+          ) : (
+            <View style={styles.jathEmptyCard}>
+              <Text style={styles.jathEmptyEmoji}>📜</Text>
+              <Text style={styles.jathEmptyTitle}>Jathagam / Birth Chart Not Uploaded</Text>
+              <Text style={styles.jathEmptySub}>
+                Add your horoscope chart (PDF or image) to calculate detailed compatibility with matching profiles.
+              </Text>
+              <Pressable
+                onPress={() => setPhotoFor('jathagam')}
+                disabled={uploadingMedia || saving}
+                style={styles.jathUploadBtn}>
+                <Upload color={colors.amber} size={16} />
+                <Text style={styles.jathUploadText}>
+                  {uploadingMedia ? 'Uploading…' : 'Upload Jathagam (PDF / Image)'}
+                </Text>
+              </Pressable>
+            </View>
+          )}
       </Accordion>
     </View>
   );
@@ -533,11 +657,28 @@ export function CustomerProfileView({
       <Modal visible={photoFor != null} transparent animationType="slide" onRequestClose={() => setPhotoFor(null)}>
         <Pressable style={styles.scrim} onPress={() => setPhotoFor(null)}>
           <Pressable style={styles.sheetCard} onPress={() => undefined}>
-            <Text style={styles.sheetTitle}>{photoFor === 'family' ? 'Family photo' : 'Profile photo'}</Text>
+            <Text style={styles.sheetTitle}>
+              {photoFor === 'family'
+                ? 'Family photo'
+                : photoFor === 'jathagam'
+                  ? 'Upload Jathagam (PDF / Image)'
+                  : 'Profile photo'}
+            </Text>
             <Pressable style={styles.secondaryBtn} onPress={() => addPhoto('library')}><Text style={styles.secondaryText}>Gallery</Text></Pressable>
             <Pressable style={styles.secondaryBtn} onPress={() => addPhoto('camera')}><Text style={styles.secondaryText}>Camera</Text></Pressable>
+            {photoFor === 'jathagam' ? (
+              <Pressable style={styles.secondaryBtn} onPress={() => addPhoto('documents')}><Text style={styles.secondaryText}>Documents (PDF / Image)</Text></Pressable>
+            ) : null}
           </Pressable>
         </Pressable>
+      </Modal>
+      <Modal visible={uploadingMedia} transparent animationType="fade">
+        <View style={[styles.scrim, styles.uploadOverlay]}>
+          <View style={styles.uploadingCard}>
+            <ActivityIndicator color={colors.plum} />
+            <Text style={styles.loadingText}>Uploading…</Text>
+          </View>
+        </View>
       </Modal>
     </View>
   );
@@ -660,6 +801,23 @@ function parseDob(value: string, fallback: Date) {
 
 function formatDob(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function isPdfFile(url: string, name?: string, type?: string) {
+  return (
+    type === 'application/pdf' ||
+    /\.pdf($|\?)/i.test(url) ||
+    Boolean(name && name.toLowerCase().endsWith('.pdf'))
+  );
+}
+
+function jathagamFileName(url: string) {
+  const clean = url.split('?')[0];
+  try {
+    return decodeURIComponent(clean.split('/').pop() || 'jathagam_document');
+  } catch {
+    return 'jathagam_document';
+  }
 }
 
 function displayDob(value: string) {
@@ -789,4 +947,63 @@ const styles = StyleSheet.create({
   sheetRow: {paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colors.borderSoft},
   sheetLabel: {color: colors.ink, fontSize: 16},
   sheetLabelOn: {color: colors.plum, fontWeight: '800'},
+  uploadOverlay: {justifyContent: 'center', alignItems: 'center'},
+  uploadingCard: {backgroundColor: colors.white, borderRadius: radii.lg, paddingHorizontal: 28, paddingVertical: 22, alignItems: 'center'},
+  jathEmptyCard: {
+    backgroundColor: colors.amberLight,
+    borderRadius: radii.sm,
+    padding: 18,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(245,158,11,0.25)',
+  },
+  jathEmptyEmoji: {fontSize: 28, marginBottom: 6},
+  jathEmptyTitle: {fontSize: 14, fontWeight: '800', color: colors.amber, textAlign: 'center'},
+  jathEmptySub: {fontSize: 12, color: colors.ink60, textAlign: 'center', marginTop: 6, lineHeight: 18},
+  jathUploadBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: radii.pill,
+    borderWidth: 1.5,
+    borderColor: colors.amber,
+    backgroundColor: colors.white,
+  },
+  jathUploadText: {color: colors.amber, fontWeight: '800', fontSize: 13},
+  jathCardUploaded: {
+    backgroundColor: colors.sageLight,
+    borderRadius: radii.sm,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#A7F3D0',
+  },
+  jathInfoRow: {flexDirection: 'row', alignItems: 'center', gap: 12},
+  jathPdfBadge: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  jathThumb: {width: 48, height: 48, borderRadius: 10, backgroundColor: colors.white},
+  jathCopy: {flex: 1},
+  jathUploadedTitle: {color: '#065F46', fontWeight: '800', fontSize: 14},
+  jathFileName: {color: colors.ink60, fontSize: 12, marginTop: 2},
+  jathActionRow: {flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12},
+  jathViewBtn: {backgroundColor: colors.sage, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8},
+  jathViewText: {color: colors.white, fontWeight: '700', fontSize: 12},
+  jathReplaceBtn: {
+    backgroundColor: colors.white,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.borderSoft,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  jathReplaceText: {color: colors.ink80, fontWeight: '700', fontSize: 12},
+  jathDeleteBtn: {backgroundColor: colors.roseDark, borderRadius: 10, padding: 8, marginLeft: 'auto'},
 });

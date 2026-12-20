@@ -1,4 +1,4 @@
-import React, {useEffect, useLayoutEffect, useState} from 'react';
+import React, {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text} from 'react-native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {useFormik} from 'formik';
@@ -40,6 +40,17 @@ export function RegisterScreen({navigation}: Props) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [profilePhotos, setProfilePhotos] = useState<string[]>([]);
+  const scrollRef = useRef<ScrollView>(null);
+
+  const scrollToTop = useCallback((animated = true) => {
+    requestAnimationFrame(() => {
+      scrollRef.current?.scrollTo({y: 0, animated});
+    });
+  }, []);
+
+  useEffect(() => {
+    scrollToTop(true);
+  }, [step, scrollToTop]);
 
   useEffect(() => {
     fetchSubscriptions()
@@ -206,16 +217,32 @@ export function RegisterScreen({navigation}: Props) {
     );
     if (blocked || !phoneVerified || !emailVerified) {
       setNotice(!phoneVerified || !emailVerified ? 'Verify mobile and email before choosing a plan.' : 'Complete the required profile fields.');
+      scrollToTop(true);
       return;
     }
     setNotice('');
     setStep(2);
+    scrollToTop(true);
+  };
+
+  const handleSelectStep = (targetStep: 1 | 2) => {
+    if (targetStep === 1) {
+      setNotice('');
+      setStep(1);
+      scrollToTop(true);
+      return;
+    }
+    if (step === 1) {
+      goToPlans();
+    } else {
+      scrollToTop(true);
+    }
   };
 
   return (
     <Screen backgroundColor={colors.ink}>
       <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView style={styles.fill} contentContainerStyle={step === 2 ? [styles.stepTwoContent, centered(maxWidths.reading)] : styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView ref={scrollRef} style={styles.fill} contentContainerStyle={step === 2 ? [styles.stepTwoContent, centered(maxWidths.reading)] : styles.content} keyboardShouldPersistTaps="handled">
           {step === 1 ? (
             <RegisterStepOne
               values={formik.values}
@@ -255,6 +282,7 @@ export function RegisterScreen({navigation}: Props) {
               }}
               notice={notice}
               onContinue={goToPlans}
+              onSelectStep={handleSelectStep}
             />
           ) : (
             <>
@@ -279,7 +307,9 @@ export function RegisterScreen({navigation}: Props) {
               onBack={() => {
                 setNotice('');
                 setStep(1);
+                scrollToTop(true);
               }}
+              onSelectStep={handleSelectStep}
               onSubmit={() => formik.handleSubmit()}
             />
             </>

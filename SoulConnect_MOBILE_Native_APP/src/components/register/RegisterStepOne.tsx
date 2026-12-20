@@ -15,6 +15,7 @@ import {
 import {districts} from '../../data/districts';
 import {RegistrationValues} from '../../services/registration';
 import {colors, radii} from '../../theme/colors';
+import {RegisterStepper} from './RegisterStepper';
 import {
   CM_HEIGHTS,
   EDUCATION,
@@ -52,6 +53,7 @@ interface RegisterStepOneProps {
   onEditPhone: () => void;
   onEditEmail: () => void;
   onContinue: () => void;
+  onSelectStep?: (step: 1 | 2) => void;
   notice?: string;
 }
 
@@ -513,21 +515,7 @@ export function RegisterStepOne(props: RegisterStepOneProps) {
     <View style={[styles.page, sideBySide && styles.pageWide]}>
       <Text style={styles.kicker}>Registration</Text>
       <Text style={styles.title}>Join in your own way</Text>
-      <View style={styles.steps}>
-        <View style={styles.stepItem}>
-          <View style={[styles.stepDot, styles.stepCurrent]}>
-            <Text style={styles.stepDotText}>1</Text>
-          </View>
-          <Text style={styles.stepCurrentLabel}>Profile details</Text>
-        </View>
-        <View style={styles.stepLine} />
-        <View style={styles.stepItem}>
-          <View style={[styles.stepDot, styles.stepIdle]}>
-            <Text style={styles.stepIdleText}>2</Text>
-          </View>
-          <Text style={styles.stepIdleLabel}>Plans and verification</Text>
-        </View>
-      </View>
+      <RegisterStepper step={1} onSelectStep={props.onSelectStep} />
       {props.notice ? <Text style={styles.notice}>{props.notice}</Text> : null}
       <View style={sideBySide ? styles.split : undefined}>
         <View style={sideBySide ? styles.formSide : undefined}>{form}</View>
@@ -825,16 +813,6 @@ const styles = StyleSheet.create({
   pageWide: {maxWidth: 1100, alignSelf: 'center', width: '100%', paddingHorizontal: 28},
   kicker: {color: colors.rose, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', textAlign: 'center'},
   title: {color: colors.white, fontSize: 30, fontWeight: '800', textAlign: 'center', marginTop: 8},
-  steps: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 22, marginBottom: 18, flexWrap: 'wrap'},
-  stepItem: {flexDirection: 'row', alignItems: 'center', marginVertical: 4},
-  stepDot: {width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center'},
-  stepCurrent: {backgroundColor: colors.rose},
-  stepIdle: {backgroundColor: 'rgba(255,255,255,0.1)'},
-  stepDotText: {color: colors.white, fontWeight: '800', fontSize: 12},
-  stepIdleText: {color: 'rgba(255,255,255,0.4)', fontWeight: '800', fontSize: 12},
-  stepCurrentLabel: {color: colors.rose, fontSize: 11, fontWeight: '800', marginLeft: 8, textTransform: 'uppercase'},
-  stepIdleLabel: {color: 'rgba(255,255,255,0.4)', fontSize: 11, fontWeight: '800', marginLeft: 8, textTransform: 'uppercase'},
-  stepLine: {width: 28, height: 2, backgroundColor: 'rgba(255,255,255,0.12)', marginHorizontal: 8},
   notice: {backgroundColor: colors.amberLight, color: colors.ink, padding: 12, borderRadius: radii.sm, marginBottom: 14},
   split: {flexDirection: 'row', alignItems: 'flex-start'},
   formSide: {flex: 1.25},

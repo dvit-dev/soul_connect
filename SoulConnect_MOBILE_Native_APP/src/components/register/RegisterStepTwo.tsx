@@ -4,6 +4,7 @@ import {Camera, Check, FileText, Images, Plus, ShieldCheck, Trash2, UploadCloud,
 import {PlanCard} from '../../services/api';
 import {MediaKind, MediaSource, pickMedia, uploadPicked} from '../../services/media';
 import {colors, radii} from '../../theme/colors';
+import {RegisterStepper} from './RegisterStepper';
 
 const DOC_TYPES = ['Aadhaar Card', 'Voter ID', 'Driving License', 'Passport'];
 
@@ -23,6 +24,7 @@ interface RegisterStepTwoProps {
   busy?: boolean;
   onBack: () => void;
   onSubmit: () => void;
+  onSelectStep?: (step: 1 | 2) => void;
 }
 
 export function RegisterStepTwo({
@@ -41,6 +43,7 @@ export function RegisterStepTwo({
   busy,
   onBack,
   onSubmit,
+  onSelectStep,
 }: RegisterStepTwoProps) {
   const [docType, setDocType] = useState(DOC_TYPES[0]);
   const [sourceFor, setSourceFor] = useState<MediaKind | null>(null);
@@ -81,21 +84,7 @@ export function RegisterStepTwo({
         Secure your match compatibility ratings and access active communication features by finishing setup.
       </Text>
 
-      <View style={styles.steps}>
-        <View style={styles.stepItem}>
-          <View style={[styles.stepDot, styles.stepDone]}>
-            <Text style={styles.stepDotText}>✓</Text>
-          </View>
-          <Text style={styles.stepDoneLabel}>Profile details</Text>
-        </View>
-        <View style={styles.stepLine} />
-        <View style={styles.stepItem}>
-          <View style={[styles.stepDot, styles.stepCurrent]}>
-            <Text style={styles.stepDotText}>2</Text>
-          </View>
-          <Text style={styles.stepCurrentLabel}>Plans and verification</Text>
-        </View>
-      </View>
+      <RegisterStepper step={2} onSelectStep={onSelectStep} />
 
       <Text style={styles.sectionTitle}>1. Upload profile and family photos</Text>
       <Text style={styles.sectionSub}>
@@ -125,8 +114,13 @@ export function RegisterStepTwo({
             </View>
           ))}
           {profilePhotos.length < 3 ? (
-            <Pressable style={styles.addTile} onPress={() => setSourceFor('profile')}>
-              <Plus color={colors.ink40} size={28} />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Add profile image"
+              disabled={uploading}
+              style={styles.addTile}
+              onPress={() => setSourceFor('profile')}>
+              <Plus color={colors.plum} size={28} />
               <Text style={styles.addLabel}>Add image</Text>
             </Pressable>
           ) : null}
@@ -372,15 +366,6 @@ const styles = StyleSheet.create({
   kicker: {color: colors.rose, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', textAlign: 'center'},
   title: {color: colors.white, fontSize: 28, fontWeight: '800', textAlign: 'center', marginTop: 8},
   sub: {color: 'rgba(255,255,255,0.6)', textAlign: 'center', lineHeight: 22, marginTop: 8},
-  steps: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginVertical: 22},
-  stepItem: {flexDirection: 'row', alignItems: 'center'},
-  stepDot: {width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center'},
-  stepDone: {backgroundColor: colors.sage},
-  stepCurrent: {backgroundColor: colors.rose},
-  stepDotText: {color: colors.white, fontWeight: '800', fontSize: 12},
-  stepDoneLabel: {color: colors.sage, fontSize: 11, fontWeight: '800', marginLeft: 8, textTransform: 'uppercase'},
-  stepCurrentLabel: {color: colors.rose, fontSize: 11, fontWeight: '800', marginLeft: 8, textTransform: 'uppercase'},
-  stepLine: {width: 28, height: 2, backgroundColor: 'rgba(255,255,255,0.12)', marginHorizontal: 8},
   sectionTitle: {color: colors.white, fontSize: 20, fontWeight: '800', textAlign: 'center'},
   sectionSub: {color: 'rgba(255,255,255,0.55)', textAlign: 'center', marginTop: 6, marginBottom: 16, lineHeight: 20},
   planHeading: {marginTop: 8},
@@ -396,8 +381,8 @@ const styles = StyleSheet.create({
   photo: {width: '100%', height: '100%'},
   defaultBadge: {position: 'absolute', top: 8, left: 8, zIndex: 2, backgroundColor: colors.saffron, color: colors.white, fontSize: 10, fontWeight: '800', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, overflow: 'hidden'},
   remove: {position: 'absolute', right: 8, bottom: 8, backgroundColor: colors.danger, borderRadius: 14, padding: 6},
-  addTile: {width: 132, height: 176, borderRadius: 18, borderWidth: 2, borderStyle: 'dashed', borderColor: '#E2E8F0', backgroundColor: 'rgba(248,250,252,0.8)', alignItems: 'center', justifyContent: 'center'},
-  addLabel: {color: colors.ink40, fontWeight: '700', fontSize: 12, marginTop: 8},
+  addTile: {width: 132, height: 176, borderRadius: 18, borderWidth: 2, borderStyle: 'dashed', borderColor: colors.plumLight, backgroundColor: 'rgba(248,250,252,0.9)', alignItems: 'center', justifyContent: 'center'},
+  addLabel: {color: colors.plumDark, fontWeight: '700', fontSize: 12, marginTop: 8},
   planCard: {backgroundColor: colors.white, borderRadius: radii.lg, padding: 20, marginBottom: 16, borderWidth: 1, borderColor: colors.borderSoft},
   planSelected: {backgroundColor: colors.plum, borderColor: colors.plum},
   popular: {alignSelf: 'center', marginBottom: 10, backgroundColor: colors.saffron, color: colors.white, fontSize: 11, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase', paddingHorizontal: 12, paddingVertical: 5, borderRadius: radii.pill, overflow: 'hidden'},

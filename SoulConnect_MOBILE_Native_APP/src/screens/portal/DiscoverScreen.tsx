@@ -3,9 +3,11 @@ import {ActivityIndicator, FlatList, Image, Pressable, RefreshControl, StyleShee
 import {CompositeScreenProps} from '@react-navigation/native';
 import {BottomTabScreenProps} from '@react-navigation/bottom-tabs';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {ProfileVerificationPendingCard} from '../../components/customer/ProfileVerificationPendingCard';
 import {useAuth} from '../../context/AuthContext';
 import {CustomerTabParamList, RootStackParamList} from '../../navigation/types';
 import {approvalStatus, displayName, fetchCustomerList, oppositeGender, photoUrl, sendInterest} from '../../services/api';
+import {tokenExpired} from '../../services/pkce';
 import {colors, radii} from '../../theme/colors';
 import {centered, maxWidths, useResponsive} from '../../theme/responsive';
 
@@ -17,12 +19,13 @@ type Props = CompositeScreenProps<
 const PAGE = 10;
 
 export function DiscoverScreen({navigation}: Props) {
-  const {token, profile, loadingProfile} = useAuth();
+  const {token, profile, loadingProfile, refreshProfile, refreshCurrentToken} = useAuth();
   const [rows, setRows] = useState<any[]>([]);
   const [skip, setSkip] = useState(0);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [refreshingStatus, setRefreshingStatus] = useState(false);
   const r = useResponsive();
   const columns = r.columns(300, 3, Math.min(r.width, maxWidths.wide));
 
@@ -60,7 +63,7 @@ export function DiscoverScreen({navigation}: Props) {
     }
   }, [load, profile, token]);
 
-  if (loadingProfile || (loading && rows.length === 0)) {
+  if (loadingProfile && !refreshingStatus && rows.length === 0 && !profile) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={colors.rose} />
@@ -69,17 +72,39 @@ export function DiscoverScreen({navigation}: Props) {
     );
   }
 
+  const handleRefreshStatus = async () => {
+    if (refreshingStatus) {
+      return;
+    }
+    setRefreshingStatus(true);
+    try {
+      if (token && tokenExpired(token)) {
+        await refreshCurrentToken();
+      }
+      await refreshProfile();
+    } catch {
+      // Keep current pending card visible if refresh fails transiently.
+    } finally {
+      setRefreshingStatus(false);
+    }
+  };
+
   if (profile && profile.public_verify !== true) {
     return (
-      <View style={[styles.pending, centered(maxWidths.reading)]}>
-        <Text style={styles.title}>Profile verification pending</Text>
-        <Text style={styles.body}>
-          Every profile is reviewed before it can browse matches. Complete identity, family photo,
-          horoscope, family background, and lifestyle details from your account.
-        </Text>
-        {profile.public_verify_command_helper ? (
-          <Text style={styles.note}>{profile.public_verify_command_helper}</Text>
-        ) : null}
+      <ProfileVerificationPendingCard
+        profile={profile}
+        refreshing={refreshingStatus}
+        onRefreshStatus={handleRefreshStatus}
+        onOpenProfile={() => navigation.navigate('Account')}
+      />
+    );
+  }
+
+  if (loading && rows.length === 0) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator color={colors.rose} />
+        <Text style={styles.muted}>Loading profiles…</Text>
       </View>
     );
   }
@@ -162,8 +187,4 @@ const styles = StyleSheet.create({
   muted: {color: colors.ink40, marginTop: 4},
   status: {marginTop: 8, color: colors.sage, fontWeight: '600'},
   interest: {marginTop: 10, color: colors.rose, fontWeight: '700'},
-  pending: {flex: 1, padding: 24, justifyContent: 'center', backgroundColor: colors.surface},
-  title: {fontSize: 26, fontWeight: '800', color: colors.ink},
-  body: {color: colors.ink60, marginTop: 12, lineHeight: 22},
-  note: {marginTop: 16, backgroundColor: colors.amberLight, padding: 12, borderRadius: radii.sm, color: colors.ink},
 });

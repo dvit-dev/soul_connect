@@ -5,13 +5,14 @@ import {uploadMediaFile} from './api';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 
-export type MediaKind = 'profile' | 'family' | 'identity';
+export type MediaKind = 'profile' | 'family' | 'identity' | 'jathagam';
 export type MediaSource = 'library' | 'camera' | 'documents';
 
 const PREFIX: Record<MediaKind, string> = {
   profile: 'profile',
   family: 'family_photo',
   identity: 'id_proof',
+  jathagam: 'jathagam',
 };
 
 export async function pickMedia(source: MediaSource) {
