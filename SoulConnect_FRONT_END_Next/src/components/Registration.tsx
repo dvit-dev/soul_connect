@@ -2063,6 +2063,78 @@ Click 'Apply & Complete Profile' below to populate these fields.`,
                     </p>
                   </div>
                 </div>
+                <div className="reg-step">
+                  <div className="reg-step-num">5</div>
+                  <div>
+                    <h4>Before Entry — Preparation Checklist</h4>
+                  </div>
+                </div>
+
+                {/* Before Entry – Preparation Checklist */}
+                <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+                  <p className="text-xs text-white/55 mb-4">
+                    Keep these files ready for a smooth registration (Step 2):
+                  </p>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose/20 text-[11px] font-bold text-rose">
+                        1
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-white">
+                            Profile Photo(s)
+                          </span>
+                          <span className="rounded-full bg-rose/15 border border-rose/30 px-2 py-0.5 text-[10px] font-semibold text-rose">
+                            Max 20 MB / photo
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-white/50 mt-0.5">
+                          Up to 3 clear photos (JPEG, PNG, or WebP)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose/20 text-[11px] font-bold text-rose">
+                        2
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-white">
+                            Family Photo
+                          </span>
+                          <span className="rounded-full bg-rose/15 border border-rose/30 px-2 py-0.5 text-[10px] font-semibold text-rose">
+                            Max 20 MB
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-white/50 mt-0.5">
+                          1 group/family photo (JPEG, PNG, or WebP)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose/20 text-[11px] font-bold text-rose">
+                        3
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-white">
+                            ID Proof Document
+                          </span>
+                          <span className="rounded-full bg-rose/15 border border-rose/30 px-2 py-0.5 text-[10px] font-semibold text-rose">
+                            Max 20 MB
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-white/50 mt-0.5">
+                          Aadhaar, Voter ID, Driving License, or Passport (PNG,
+                          JPG, or PDF)
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2540,9 +2612,7 @@ Click 'Apply & Complete Profile' below to populate these fields.`,
                 <span className="drag-drop-title">
                   Drag & Drop or Click to Select File
                 </span>
-                <span className="drag-drop-sub">
-                  Max file size: 5MB (PNG, JPG, PDF)
-                </span>
+                <span className="drag-drop-sub">JPG, PDF)</span>
               </div>
             ) : (
               <div className="drag-drop-zone file-active relative">
