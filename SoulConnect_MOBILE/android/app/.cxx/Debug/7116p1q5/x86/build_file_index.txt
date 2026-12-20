@@ -1,0 +1,3 @@
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/node_modules/react-native-safe-area-context/android/src/main/jni/CMakeLists.txt
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/node_modules/react-native-webview/android/build/generated/source/codegen/jni/CMakeLists.txt
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/CMakeLists.txt

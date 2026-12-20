@@ -1,0 +1,9 @@
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/CMakeFiles/appmodules.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/CMakeFiles/edit_cache.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/CMakeFiles/rebuild_cache.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/safeareacontext_autolinked_build/CMakeFiles/edit_cache.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/safeareacontext_autolinked_build/CMakeFiles/rebuild_cache.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/RNCWebViewSpec_autolinked_build/CMakeFiles/react_codegen_RNCWebViewSpec.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/RNCWebViewSpec_autolinked_build/CMakeFiles/edit_cache.dir
+/Users/karthikeyanbalan/DEVELOPMENT/soul_connect_project/soul_connect/SoulConnect_MOBILE/android/app/.cxx/Debug/7116p1q5/x86/RNCWebViewSpec_autolinked_build/CMakeFiles/rebuild_cache.dir
