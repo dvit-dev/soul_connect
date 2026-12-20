@@ -85,6 +85,49 @@ export function AuthAlert({message, tone = 'error'}: {message?: string; tone?: '
   );
 }
 
+const STRENGTH_COLORS = [colors.borderSoft, colors.danger, colors.amber, colors.sage];
+
+function strengthOf(password: string, minLength: number): {score: 0 | 1 | 2 | 3; label: string} {
+  if (!password) {
+    return {score: 0, label: ''};
+  }
+  let points = 0;
+  if (password.length >= 8) {
+    points += 1;
+  }
+  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) {
+    points += 1;
+  }
+  if (/\d/.test(password) && /[^A-Za-z0-9]/.test(password)) {
+    points += 1;
+  }
+  if (password.length < minLength) {
+    return {score: 1, label: 'Too short'};
+  }
+  return points >= 3 ? {score: 3, label: 'Strong'} : points >= 1 ? {score: 2, label: 'Good'} : {score: 1, label: 'Weak'};
+}
+
+export function PasswordStrengthMeter({password, minLength = 6}: {password: string; minLength?: number}) {
+  if (!password) {
+    return <Text style={authStyles.hint}>Tip: mix upper and lower case, numbers and symbols.</Text>;
+  }
+  const strength = strengthOf(password, minLength);
+  return (
+    <View style={styles.meterRow}>
+      {[1, 2, 3].map(i => (
+        <View
+          key={i}
+          style={[
+            styles.meterBar,
+            {backgroundColor: i <= strength.score ? STRENGTH_COLORS[strength.score] : colors.borderSoft},
+          ]}
+        />
+      ))}
+      <Text style={[styles.meterLabel, {color: STRENGTH_COLORS[strength.score]}]}>{strength.label}</Text>
+    </View>
+  );
+}
+
 type AuthFieldProps = Omit<TextInputProps, 'style'> & {
   label: string;
   error?: string;
@@ -255,4 +298,7 @@ const styles = StyleSheet.create({
   linkRow: {flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap'},
   footerText: {color: colors.ink60, fontSize: 15},
   footerLink: {color: colors.plum, fontSize: 15, fontWeight: '700'},
+  meterRow: {flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 6},
+  meterBar: {flex: 1, height: 4, borderRadius: radii.pill},
+  meterLabel: {fontSize: 12, fontWeight: '700', marginLeft: 6, minWidth: 60, textAlign: 'right'},
 });

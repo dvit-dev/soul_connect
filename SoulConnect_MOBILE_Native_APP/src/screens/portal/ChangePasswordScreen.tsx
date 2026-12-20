@@ -2,40 +2,25 @@ import React, {useRef, useState} from 'react';
 import {Pressable, StyleSheet, Switch, Text, TextInput, View} from 'react-native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {CheckCircle2} from 'lucide-react-native';
-import {AuthAlert, AuthButton, AuthField, AuthScreen, authStyles} from '../../components/auth/AuthUI';
+import {
+  AuthAlert,
+  AuthButton,
+  AuthField,
+  AuthScreen,
+  PasswordStrengthMeter,
+} from '../../components/auth/AuthUI';
 import {useAuth} from '../../context/AuthContext';
 import {RootStackParamList} from '../../navigation/types';
-import {updatePassword} from '../../services/api';
+import {loginWithPassword, updatePassword} from '../../services/api';
+import {tokenExpired} from '../../services/pkce';
 import {colors, radii} from '../../theme/colors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ChangePassword'>;
 
 const MIN_LENGTH = 6;
 
-function strengthOf(password: string): {score: 0 | 1 | 2 | 3; label: string} {
-  if (!password) {
-    return {score: 0, label: ''};
-  }
-  let points = 0;
-  if (password.length >= 8) {
-    points += 1;
-  }
-  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) {
-    points += 1;
-  }
-  if (/\d/.test(password) && /[^A-Za-z0-9]/.test(password)) {
-    points += 1;
-  }
-  if (password.length < MIN_LENGTH) {
-    return {score: 1, label: 'Too short'};
-  }
-  return points >= 3 ? {score: 3, label: 'Strong'} : points >= 1 ? {score: 2, label: 'Good'} : {score: 1, label: 'Weak'};
-}
-
-const STRENGTH_COLORS = [colors.borderSoft, colors.danger, colors.amber, colors.sage];
-
 export function ChangePasswordScreen({navigation}: Props) {
-  const {token, profile, sessionInfo} = useAuth();
+  const {token, keycloakId, profile, sessionInfo, signIn, refreshCurrentToken} = useAuth();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -48,8 +33,9 @@ export function ChangePasswordScreen({navigation}: Props) {
 
   const nextRef = useRef<TextInput>(null);
   const confirmRef = useRef<TextInput>(null);
-  const strength = strengthOf(newPassword);
   const accountEmail = profile?.email || sessionInfo?.user?.email || '';
+  const accountUsername = sessionInfo?.user?.username || '';
+  const resolvedKeycloakId = keycloakId || profile?.keycloakId || sessionInfo?.user?.keycloakId || '';
 
   const onSubmit = async () => {
     const nextErrors: {current?: string; next?: string; confirm?: string} = {};
@@ -70,24 +56,62 @@ export function ChangePasswordScreen({navigation}: Props) {
     if (Object.keys(nextErrors).length || working) {
       return;
     }
-    if (!token) {
-      setFormError('Your login session expired. Please sign in again.');
-      return;
-    }
+
     setFormError('');
     setWorking(true);
-    const result = await updatePassword(token, {
-      currentPassword,
-      newPassword,
-      logoutOtherSessions,
-    });
-    setWorking(false);
-    if (!result.ok) {
-      setFormError(result.message);
-      return;
+    try {
+      let activeToken = token;
+      if (!activeToken || tokenExpired(activeToken)) {
+        activeToken = (await refreshCurrentToken()) || activeToken;
+      }
+      if (!activeToken && !accountEmail && !resolvedKeycloakId) {
+        setWorking(false);
+        setFormError('Your login session expired. Please sign in again.');
+        return;
+      }
+
+      const result = await updatePassword(activeToken, {
+        currentPassword,
+        newPassword,
+        email: accountEmail || undefined,
+        username: accountUsername || undefined,
+        keycloakId: resolvedKeycloakId || undefined,
+        temporary: false,
+        logoutOtherSessions,
+      });
+
+      if (!result.ok) {
+        setWorking(false);
+        setFormError(result.message);
+        return;
+      }
+
+      if (result.tokens) {
+        await signIn({
+          accessToken: result.tokens.access_token,
+          refreshToken: result.tokens.refresh_token,
+          idToken: result.tokens.id_token,
+        });
+      } else if (logoutOtherSessions && (accountEmail || accountUsername)) {
+        try {
+          const freshTokens = await loginWithPassword(accountEmail || accountUsername, newPassword);
+          await signIn({
+            accessToken: freshTokens.access_token,
+            refreshToken: freshTokens.refresh_token,
+            idToken: freshTokens.id_token,
+          });
+        } catch {
+          // Password was already updated cleanly; keep success view even if silent re-login fails.
+        }
+      }
+
+      setWorking(false);
+      setDoneMessage(result.message);
+      setDone(true);
+    } catch (err: any) {
+      setWorking(false);
+      setFormError(err?.message || 'Could not update password.');
     }
-    setDoneMessage(result.message);
-    setDone(true);
   };
 
   if (done) {
@@ -152,19 +176,7 @@ export function ChangePasswordScreen({navigation}: Props) {
         onSubmitEditing={() => confirmRef.current?.focus()}
         editable={!working}
       />
-      {newPassword ? (
-        <View style={styles.meterRow}>
-          {[1, 2, 3].map(i => (
-            <View
-              key={i}
-              style={[styles.meterBar, {backgroundColor: i <= strength.score ? STRENGTH_COLORS[strength.score] : colors.borderSoft}]}
-            />
-          ))}
-          <Text style={[styles.meterLabel, {color: STRENGTH_COLORS[strength.score]}]}>{strength.label}</Text>
-        </View>
-      ) : (
-        <Text style={authStyles.hint}>Tip: mix upper and lower case, numbers and symbols.</Text>
-      )}
+      <PasswordStrengthMeter password={newPassword} minLength={MIN_LENGTH} />
       <AuthField
         ref={confirmRef}
         label="Confirm new password"
@@ -206,9 +218,6 @@ export function ChangePasswordScreen({navigation}: Props) {
 const styles = StyleSheet.create({
   iconWrap: {alignItems: 'center', marginBottom: 12},
   doneText: {color: colors.ink60, fontSize: 15, lineHeight: 22, textAlign: 'center'},
-  meterRow: {flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 6},
-  meterBar: {flex: 1, height: 4, borderRadius: radii.pill},
-  meterLabel: {fontSize: 12, fontWeight: '700', marginLeft: 6, minWidth: 60, textAlign: 'right'},
   switchRow: {
     flexDirection: 'row',
     alignItems: 'center',

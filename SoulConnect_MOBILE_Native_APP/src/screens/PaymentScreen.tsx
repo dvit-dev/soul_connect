@@ -85,7 +85,25 @@ export function PaymentScreen({route, navigation}: Props) {
           {phase === 'working' ? <ActivityIndicator color={colors.plum} /> : null}
           <Text style={styles.title}>{phase === 'done' ? 'Payment received' : phase === 'failed' ? 'Payment needs attention' : 'Creating your profile'}</Text>
           <Text style={styles.body}>{message}</Text>
-          {phase === 'done' ? <Button label="Sign in" onPress={() => navigation.reset({index: 0, routes: [{name: 'Login'}]})} /> : null}
+          {phase === 'done' ? (
+            <Button
+              label="Sign in"
+              onPress={() =>
+                navigation.reset({
+                  index: 0,
+                  routes: [
+                    {
+                      name: 'Login',
+                      params: {
+                        email: route.params.email?.trim() || undefined,
+                        isNewRegistration: true,
+                      },
+                    },
+                  ],
+                })
+              }
+            />
+          ) : null}
           {phase === 'failed' ? <Button label="Back to registration" variant="outline" onPress={() => navigation.goBack()} /> : null}
         </View>
       </Screen>

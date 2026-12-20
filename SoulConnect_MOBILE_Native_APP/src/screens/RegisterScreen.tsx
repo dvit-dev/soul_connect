@@ -86,7 +86,15 @@ export function RegisterScreen({navigation}: Props) {
           return;
         }
         Alert.alert('Welcome', 'Free registration is complete. Sign in with the details sent to you.', [
-          {text: 'Sign in', onPress: () => navigation.replace('Login')},
+          {
+            text: 'Sign in',
+            onPress: () =>
+              navigation.replace('Login', {
+                email: values.email.trim(),
+                temporaryPassword: result.data?.temporaryPassword,
+                isNewRegistration: true,
+              }),
+          },
         ]);
         return;
       }

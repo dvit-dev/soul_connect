@@ -549,6 +549,10 @@ export async function handleKeycloakLogin(req: Request, res: Response) {
       return res.status(result.status || 401).json({
         success: false,
         error: result.error || "invalid_grant",
+        code: result.requiresPasswordUpdate ? "UPDATE_PASSWORD_REQUIRED" : undefined,
+        requiresPasswordUpdate: Boolean(result.requiresPasswordUpdate),
+        requiredActions: result.requiredActions,
+        userHint: result.userHint,
         message: result.error_description || "Invalid username/email or password.",
       });
     }
@@ -676,9 +680,9 @@ export async function handleUpdatePassword(req: Request, res: Response) {
   }
 
   let targetUserId =
+    tokenClaims?.sub ||
     req.body.keycloakId ||
-    req.body.userId ||
-    tokenClaims?.sub;
+    req.body.userId;
 
   let targetUsername =
     req.body.username ||
@@ -687,15 +691,26 @@ export async function handleUpdatePassword(req: Request, res: Response) {
     tokenClaims?.email;
 
   const kcAdmin = await getMasterAdminClient();
+  let kcUser: any = null;
 
-  if (!targetUserId && targetUsername) {
+  if (targetUserId) {
     try {
-      let users = await kcAdmin.users.find({ email: targetUsername, exact: true });
+      kcUser = await kcAdmin.users.findOne({ id: targetUserId });
+    } catch (findErr: any) {
+      console.warn("Keycloak user findOne notice:", findErr?.message || findErr);
+    }
+  }
+
+  if (!kcUser && targetUsername) {
+    try {
+      const cleanLookup = String(targetUsername).trim();
+      let users = await kcAdmin.users.find({ email: cleanLookup.toLowerCase(), exact: true });
       if (!users || users.length === 0) {
-        users = await kcAdmin.users.find({ username: targetUsername, exact: true });
+        users = await kcAdmin.users.find({ username: cleanLookup, exact: true });
       }
       if (users && users.length > 0) {
-        targetUserId = users[0].id;
+        kcUser = users[0];
+        targetUserId = kcUser.id;
       }
     } catch (findErr: any) {
       console.warn("Keycloak user find notice:", findErr?.message || findErr);
@@ -710,10 +725,15 @@ export async function handleUpdatePassword(req: Request, res: Response) {
     });
   }
 
-  if (effectiveCurrentPassword && targetUsername) {
+  const effectiveUsername = kcUser?.username || targetUsername || kcUser?.email;
+  const hasPendingUpdatePassword =
+    Array.isArray(kcUser?.requiredActions) && kcUser.requiredActions.includes("UPDATE_PASSWORD");
+
+  if (effectiveCurrentPassword && effectiveUsername) {
     const isOldPasswordValid = await verifyUserCredentials(
-      targetUsername,
+      effectiveUsername,
       effectiveCurrentPassword,
+      hasPendingUpdatePassword,
     );
     if (!isOldPasswordValid) {
       return res.status(400).json({
@@ -737,9 +757,25 @@ export async function handleUpdatePassword(req: Request, res: Response) {
       }
     }
 
+    let freshTokens: any = undefined;
+    if (!temporary && effectiveCurrentPassword && effectiveUsername) {
+      try {
+        const loginRes = await loginWithKeycloak({
+          username: effectiveUsername,
+          password: newPassword,
+        });
+        if (loginRes.success && loginRes.tokens) {
+          freshTokens = loginRes.tokens;
+        }
+      } catch (reloginErr: any) {
+        console.warn("Post-update session refresh notice:", reloginErr?.message || reloginErr);
+      }
+    }
+
     return res.status(200).json({
       success: true,
       message: "Password updated successfully! You can now sign in with your new password.",
+      ...(freshTokens ? { tokens: freshTokens, data: { tokens: freshTokens } } : {}),
     });
   } catch (error: any) {
     console.error("❌ [Update Password] Keycloak password update error:", error.message || error);

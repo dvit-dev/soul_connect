@@ -1,4 +1,4 @@
-import {API_URL} from '../config/env';
+import {API_URL, KEYCLOAK_CLIENT_ID, KEYCLOAK_REDIRECT_URI, keycloakBase} from '../config/env';
 
 export interface ApiResult<T = any> {
   ok: boolean;
@@ -265,6 +265,30 @@ export interface ActiveSessionItem {
   clients?: Record<string, string>;
 }
 
+export class LoginRequiredActionError extends Error {
+  requiresPasswordUpdate: boolean;
+  errorCode?: string;
+  email?: string;
+  username?: string;
+
+  constructor(
+    message: string,
+    info: {
+      requiresPasswordUpdate: boolean;
+      errorCode?: string;
+      email?: string;
+      username?: string;
+    },
+  ) {
+    super(message);
+    this.name = 'LoginRequiredActionError';
+    this.requiresPasswordUpdate = info.requiresPasswordUpdate;
+    this.errorCode = info.errorCode;
+    this.email = info.email;
+    this.username = info.username;
+  }
+}
+
 /** POST /api/auth/login — email or username + password. */
 export async function loginWithPassword(username: string, password: string): Promise<AuthTokens> {
   const result = await request<any>('/api/auth/login', {
@@ -273,9 +297,48 @@ export async function loginWithPassword(username: string, password: string): Pro
   });
   const tokens = (result.data?.data?.tokens || result.data?.tokens) as AuthTokens | undefined;
   if (!result.ok || result.data?.success === false || !tokens?.access_token) {
-    throw new Error(messageOf(result, 'Sign-in failed. Please try again.'));
+    const msg = messageOf(result, 'Sign-in failed. Please try again.');
+    const requiresPasswordUpdate =
+      result.data?.requiresPasswordUpdate === true ||
+      result.data?.code === 'UPDATE_PASSWORD_REQUIRED' ||
+      result.data?.error === 'update_password_required' ||
+      (Array.isArray(result.data?.requiredActions) &&
+        result.data.requiredActions.includes('UPDATE_PASSWORD')) ||
+      /not fully set up|requires setup|temporary password|update_password/i.test(msg);
+    if (requiresPasswordUpdate) {
+      throw new LoginRequiredActionError(msg, {
+        requiresPasswordUpdate: true,
+        errorCode: result.data?.code || result.data?.error,
+        email: result.data?.userHint?.email,
+        username: result.data?.userHint?.username,
+      });
+    }
+    throw new Error(msg);
   }
   return tokens;
+}
+
+/** Exchanges a Keycloak Authorization Code (+ PKCE verifier) for tokens. */
+export async function exchangeKeycloakCode(code: string, codeVerifier: string): Promise<AuthTokens> {
+  const params = new URLSearchParams();
+  params.append('grant_type', 'authorization_code');
+  params.append('client_id', KEYCLOAK_CLIENT_ID);
+  params.append('redirect_uri', KEYCLOAK_REDIRECT_URI);
+  params.append('code', code);
+  params.append('code_verifier', codeVerifier);
+
+  const response = await fetch(`${keycloakBase}/token`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: params.toString(),
+  });
+  const data = (await response.json().catch(() => ({}))) as any;
+  if (!response.ok || !data?.access_token) {
+    throw new Error(
+      data?.error_description || data?.error || `Keycloak token exchange failed (${response.status})`,
+    );
+  }
+  return data as AuthTokens;
 }
 
 /** POST /api/auth/refresh-token — exchanges a refresh token for new tokens. */
@@ -315,27 +378,47 @@ export async function logoutSession(
   return result.ok && result.data?.success !== false;
 }
 
-/** POST /api/auth/update-password — authenticated user password change. */
+/** POST /api/auth/update-password — authenticated or temporary-password update. */
 export async function updatePassword(
-  token: string,
+  token: string | null,
   payload: {
     currentPassword: string;
     newPassword: string;
+    email?: string;
+    username?: string;
+    keycloakId?: string;
+    temporary?: boolean;
     logoutOtherSessions?: boolean;
   },
-): Promise<{ok: boolean; message: string}> {
+): Promise<{ok: boolean; message: string; tokens?: AuthTokens; status: number}> {
+  const body: Record<string, unknown> = {
+    currentPassword: payload.currentPassword,
+    newPassword: payload.newPassword,
+    logoutOtherSessions: payload.logoutOtherSessions ?? true,
+  };
+  if (payload.email) {
+    body.email = payload.email;
+  }
+  if (payload.username) {
+    body.username = payload.username;
+  }
+  if (payload.keycloakId) {
+    body.keycloakId = payload.keycloakId;
+  }
+  if (payload.temporary !== undefined) {
+    body.temporary = payload.temporary;
+  }
   const result = await request<any>('/api/auth/update-password', {
     method: 'POST',
     token,
-    body: {
-      currentPassword: payload.currentPassword,
-      newPassword: payload.newPassword,
-      logoutOtherSessions: payload.logoutOtherSessions ?? true,
-    },
+    body,
   });
   const ok = result.ok && result.data?.success !== false;
+  const tokens = (result.data?.tokens || result.data?.data?.tokens) as AuthTokens | undefined;
   return {
     ok,
+    status: result.status,
+    tokens: tokens?.access_token ? tokens : undefined,
     message: messageOf(
       result,
       ok ? 'Password updated successfully.' : 'Could not update password.',

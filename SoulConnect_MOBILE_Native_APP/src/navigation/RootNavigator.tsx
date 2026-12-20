@@ -6,6 +6,7 @@ import {ContactScreen} from '../screens/ContactScreen';
 import {HomeScreen} from '../screens/HomeScreen';
 import {LegalScreen} from '../screens/LegalScreen';
 import {ForgotPasswordScreen} from '../screens/ForgotPasswordScreen';
+import {KeycloakAuthScreen} from '../screens/KeycloakAuthScreen';
 import {LoginScreen} from '../screens/LoginScreen';
 import {ResetPasswordScreen} from '../screens/ResetPasswordScreen';
 import {PaymentScreen} from '../screens/PaymentScreen';
@@ -38,6 +39,7 @@ export function RootNavigator() {
       <Stack.Screen name="Home" component={HomeScreen} options={{headerShown: false}} />
       <Stack.Screen name="Register" component={RegisterScreen} options={{title: 'Register'}} />
       <Stack.Screen name="Login" component={LoginScreen} options={{headerShown: false, title: 'Sign in'}} />
+      <Stack.Screen name="KeycloakAuth" component={KeycloakAuthScreen} options={{headerShown: false, title: 'Keycloak Sign In'}} />
       <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} options={{headerShown: false}} />
       <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} options={{headerShown: false}} />
       <Stack.Screen name="About" component={AboutScreen} options={{title: 'About'}} />

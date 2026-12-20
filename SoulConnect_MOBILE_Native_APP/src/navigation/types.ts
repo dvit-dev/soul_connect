@@ -1,7 +1,20 @@
 export type RootStackParamList = {
   Home: undefined;
   Register: undefined;
-  Login: undefined;
+  Login:
+    | {
+        email?: string;
+        temporaryPassword?: string;
+        isNewRegistration?: boolean;
+      }
+    | undefined;
+  KeycloakAuth:
+    | {
+        loginHint?: string;
+        kcAction?: 'UPDATE_PASSWORD';
+        title?: string;
+      }
+    | undefined;
   ForgotPassword: {email?: string} | undefined;
   ResetPassword: {token?: string; email?: string} | undefined;
   About: undefined;
