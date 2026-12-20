@@ -216,6 +216,11 @@ function DynamicTable<T>({
     });
   };
 
+  const isActionColumn = (key: keyof T | string) => {
+    const keyStr = String(key).toLowerCase();
+    return keyStr === "action" || keyStr === "actions";
+  };
+
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
       {/* FILTER CHIPS BANNER */}
@@ -267,8 +272,8 @@ function DynamicTable<T>({
             <tr className="bg-slate-50/90 border-b border-slate-200/80">
               {columns.map((column) => {
                 const keyStr = String(column.key);
-                const isSortable =
-                  column.isSortable !== false && keyStr !== "action";
+                const isAction = isActionColumn(column.key);
+                const isSortable = column.isSortable !== false && !isAction;
                 const isSorted = sortField === keyStr;
 
                 return (
@@ -279,6 +284,10 @@ function DynamicTable<T>({
                     className={`px-4 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap select-none transition-colors ${
                       isSortable
                         ? "cursor-pointer hover:bg-slate-100/80 hover:text-slate-800"
+                        : ""
+                    } ${
+                      isAction
+                        ? "sticky right-0 z-20 bg-slate-50 border-l border-slate-200/80 shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.12)]"
                         : ""
                     }`}
                   >
@@ -315,9 +324,17 @@ function DynamicTable<T>({
               {columns.map((column) => {
                 const keyStr = String(column.key);
                 const val = filters[keyStr] || "";
+                const isAction = isActionColumn(column.key);
 
                 return (
-                  <th key={keyStr} className="px-3 py-2">
+                  <th
+                    key={keyStr}
+                    className={`px-3 py-2 ${
+                      isAction
+                        ? "sticky right-0 z-20 bg-slate-50 border-l border-slate-200/80 shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.12)]"
+                        : ""
+                    }`}
+                  >
                     {column.isFilterable ? (
                       <div className="relative flex items-center">
                         <Search
@@ -355,7 +372,14 @@ function DynamicTable<T>({
               Array.from({ length: limit > 5 ? 5 : limit }).map((_, index) => (
                 <tr key={`skeleton-${index}`} className="animate-pulse">
                   {columns.map((col, colIdx) => (
-                    <td key={`sk-cell-${colIdx}`} className="px-4 py-4">
+                    <td
+                      key={`sk-cell-${colIdx}`}
+                      className={`px-4 py-4 ${
+                        isActionColumn(col.key)
+                          ? "sticky right-0 z-10 bg-white border-l border-slate-100 shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.1)]"
+                          : ""
+                      }`}
+                    >
                       <div
                         className="h-4 bg-slate-200/80 rounded-md"
                         style={{
@@ -408,7 +432,11 @@ function DynamicTable<T>({
                   {columns.map((column) => (
                     <td
                       key={String(column.key)}
-                      className="px-4 py-3.5 text-sm text-slate-700 text-left whitespace-nowrap align-middle"
+                      className={`px-4 py-3.5 text-sm text-slate-700 text-left whitespace-nowrap align-middle ${
+                        isActionColumn(column.key)
+                          ? "sticky right-0 z-10 bg-white group-hover:bg-[#f5f3ff] border-l border-slate-100 shadow-[-6px_0_12px_-6px_rgba(15,23,42,0.1)] transition-colors duration-150"
+                          : ""
+                      }`}
                     >
                       {column.render ? column.render(row) : row[column.key]}
                     </td>
