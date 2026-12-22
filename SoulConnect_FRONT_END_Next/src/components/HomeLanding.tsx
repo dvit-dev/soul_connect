@@ -117,9 +117,6 @@ export default function HomeLanding() {
             </div>
           );
         })}
-      </section>
-
-      <div className="sc-wrap">
         <div className="sc-stats">
           <div className="sc-stat">
             <b>2.4L+</b>
@@ -134,7 +131,7 @@ export default function HomeLanding() {
             <span>Meaningful connections</span>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
