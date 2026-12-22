@@ -197,80 +197,6 @@
   color: #fff;
 }
 
-.sc-home .sc-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 5;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--sc-ink);
-  font-size: 1.2rem;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s;
-}
-
-.sc-home .sc-arrow:hover {
-  background: var(--sc-plum);
-  color: #fff;
-}
-
-.sc-home .sc-prev {
-  left: 2vw;
-}
-.sc-home .sc-next {
-  right: 2vw;
-}
-
-.sc-home .sc-dots {
-  position: absolute;
-  bottom: 72px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 7;
-  display: flex;
-  gap: 10px;
-}
-
-.sc-home .sc-dot {
-  width: 46px;
-  height: 5px;
-  border-radius: 5px;
-  border: none;
-  background: rgba(255, 255, 255, 0.35);
-  cursor: pointer;
-  overflow: hidden;
-  padding: 0;
-}
-
-.sc-home .sc-dot i {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: #fff;
-}
-
-.sc-home .sc-dot.on i {
-  animation: sc-fill var(--d, 6s) linear forwards;
-}
-
-.sc-home .sc-dot.done i {
-  width: 100%;
-}
-
-.sc-home .sc-slider.paused .sc-dot.on i {
-  animation-play-state: paused;
-}
-
-@keyframes sc-fill {
-  to {
-    width: 100%;
-  }
-}
-
 .sc-home .sc-wrap {
   max-width: 1180px;
   margin: 0 auto;
@@ -319,17 +245,11 @@
   .sc-home .sc-in {
     padding-top: 100px;
   }
-  .sc-home .sc-arrow {
-    display: none;
-  }
   .sc-home .sc-slider {
     min-height: 560px;
   }
   .sc-home .sc-stats {
     grid-template-columns: 1fr;
-  }
-  .sc-home .sc-dot {
-    width: 30px;
   }
 }
 

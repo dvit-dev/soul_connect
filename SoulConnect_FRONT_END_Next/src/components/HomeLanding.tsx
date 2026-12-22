@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import "./home-landing.css";
 
 const SLIDE_MS = 6000;
@@ -65,45 +65,20 @@ const slides = [
 
 export default function HomeLanding() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const touchX = useRef<number | null>(null);
-
-  const go = (next: number) => {
-    setIndex((next + slides.length) % slides.length);
-  };
 
   useEffect(() => {
-    if (paused) return;
-    const timer = window.setTimeout(() => go(index + 1), SLIDE_MS);
-    return () => window.clearTimeout(timer);
-  }, [index, paused]);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowLeft") go(index - 1);
-      if (event.key === "ArrowRight") go(index + 1);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [index]);
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % slides.length);
+    }, SLIDE_MS);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <div className="sc-home" id="top">
       <section
-        className={`sc-slider${paused ? " paused" : ""}`}
+        className="sc-slider"
         aria-roledescription="carousel"
         aria-label="Soul Connect highlights"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onTouchStart={(event) => {
-          touchX.current = event.touches[0].clientX;
-        }}
-        onTouchEnd={(event) => {
-          if (touchX.current === null) return;
-          const delta = event.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(delta) > 50) go(index + (delta < 0 ? 1 : -1));
-          touchX.current = null;
-        }}
       >
         {slides.map((slide, slideIndex) => {
           const Heading = slide.heading;
@@ -142,39 +117,6 @@ export default function HomeLanding() {
             </div>
           );
         })}
-
-        <button
-          type="button"
-          className="sc-arrow sc-prev"
-          aria-label="Previous slide"
-          onClick={() => go(index - 1)}
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          className="sc-arrow sc-next"
-          aria-label="Next slide"
-          onClick={() => go(index + 1)}
-        >
-          ›
-        </button>
-        <div className="sc-dots">
-          {slides.map((slide, slideIndex) => (
-            <button
-              key={slide.image}
-              type="button"
-              className={`sc-dot${slideIndex === index ? " on" : ""}${
-                slideIndex < index ? " done" : ""
-              }`}
-              aria-label={`Go to slide ${slideIndex + 1}`}
-              style={{ ["--d" as string]: `${SLIDE_MS}ms` }}
-              onClick={() => go(slideIndex)}
-            >
-              <i />
-            </button>
-          ))}
-        </div>
       </section>
 
       <div className="sc-wrap">
