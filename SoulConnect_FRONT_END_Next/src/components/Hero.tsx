@@ -2,7 +2,7 @@
 
 export default function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" aria-hidden="true" style={{ display: "none" }}>
       <div className="hero-bg"></div>
       
       {/* Floating profile preview cards */}
