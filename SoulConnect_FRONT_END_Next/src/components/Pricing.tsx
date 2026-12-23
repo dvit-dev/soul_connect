@@ -175,7 +175,12 @@ export default function Pricing({ onOpenPayment }: PricingProps) {
 
 
   return (
-    <section id="pricing" className="payment-section">
+    <section
+      id="pricing"
+      className="payment-section"
+      aria-hidden="true"
+      style={{ display: "none" }}
+    >
       <div className="eyebrow">Membership Plans</div>
       <h2 className="section-title">A plan for every family's journey</h2>
       <p className="section-sub">
