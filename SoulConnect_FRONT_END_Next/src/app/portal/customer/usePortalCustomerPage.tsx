@@ -6,6 +6,7 @@ import {
   Trash2,
   Pencil,
   Mail,
+  Phone,
   User,
   CheckCircle2,
   Clock,
@@ -930,64 +931,52 @@ function usePortalCustomerPage() {
 
   const columns = [
     {
-      key: "first_name",
-      label: "First Name",
+      key: "name",
+      label: "Name / Gender",
       isFilterable: true,
       render: (row: any) => {
-        const initial = (row.first_name || "C").charAt(0).toUpperCase();
-        return (
-          <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-violet-500 to-indigo-500 text-white font-semibold text-xs flex items-center justify-center shadow-xs">
-              {initial}
-            </div>
-            <span className="font-semibold text-slate-800">
-              {row.first_name || "-"}
-            </span>
-          </div>
-        );
-      },
-    },
-    {
-      key: "last_name",
-      label: "Last Name",
-      isFilterable: true,
-      render: (row: any) => (
-        <span className="font-medium text-slate-700">
-          {row.last_name || "-"}
-        </span>
-      ),
-    },
-    {
-      key: "gender",
-      label: "Gender",
-      isFilterable: true,
-      render: (row: any) => {
+        const first = (row.first_name || row.firstName || "").trim();
+        const last = (row.last_name || row.lastName || "").trim();
+        const fullName = [first, last].filter(Boolean).join(" ") || "-";
+        const initial = (first || last || "C").charAt(0).toUpperCase();
         const g = (row.gender || "").toLowerCase();
         const isFemale = g === "female";
         const isMale = g === "male" || g === "maile";
+        const genderLabel = row.gender
+          ? row.gender.charAt(0).toUpperCase() + row.gender.slice(1)
+          : "-";
+
         return (
-          <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${
-              isFemale
-                ? "bg-rose-50 text-rose-700 border-rose-200/70"
-                : isMale
-                  ? "bg-blue-50 text-blue-700 border-blue-200/70"
-                  : "bg-slate-50 text-slate-700 border-slate-200"
-            }`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                isFemale
-                  ? "bg-rose-500"
-                  : isMale
-                    ? "bg-blue-500"
-                    : "bg-slate-400"
-              }`}
-            ></span>
-            {row.gender
-              ? row.gender.charAt(0).toUpperCase() + row.gender.slice(1)
-              : "-"}
-          </span>
+          <div className="flex items-center gap-2.5 min-w-[180px]">
+            <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-violet-500 to-indigo-500 text-white font-semibold text-xs flex items-center justify-center shadow-xs shrink-0">
+              {initial}
+            </div>
+            <div className="flex flex-col gap-0.5 min-w-0">
+              <span className="font-semibold text-slate-800 truncate">
+                {fullName}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold border w-fit ${
+                  isFemale
+                    ? "bg-rose-50 text-rose-700 border-rose-200/70"
+                    : isMale
+                      ? "bg-blue-50 text-blue-700 border-blue-200/70"
+                      : "bg-slate-50 text-slate-700 border-slate-200"
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isFemale
+                      ? "bg-rose-500"
+                      : isMale
+                        ? "bg-blue-500"
+                        : "bg-slate-400"
+                  }`}
+                ></span>
+                {genderLabel}
+              </span>
+            </div>
+          </div>
         );
       },
     },
@@ -1001,6 +990,21 @@ function usePortalCustomerPage() {
           <span>{row.email || "-"}</span>
         </div>
       ),
+    },
+    {
+      key: "phone_number",
+      label: "Phone Number",
+      isFilterable: true,
+      render: (row: any) => {
+        const phone = row.phone_number || row.phone || row.mobile;
+        const code = row.phone_code ? `${row.phone_code} ` : "";
+        return (
+          <div className="flex items-center gap-1.5 text-slate-600 font-mono text-xs whitespace-nowrap">
+            <Phone size={13} className="text-slate-400 shrink-0" />
+            <span>{phone ? `${code}${phone}` : "-"}</span>
+          </div>
+        );
+      },
     },
     ...(isManager || isAssist
       ? [
@@ -1029,10 +1033,7 @@ function usePortalCustomerPage() {
                 .toLowerCase()
                 .trim();
 
-              const renderVerifier = (
-                roleLabel: string,
-                emailStr?: string,
-              ) => {
+              const renderVerifier = (roleLabel: string, emailStr?: string) => {
                 const cleaned = (emailStr || "").trim();
                 const isSelf =
                   Boolean(loggedInUserEmail) &&
@@ -1098,8 +1099,7 @@ function usePortalCustomerPage() {
                     <div className="flex flex-col gap-0.5">
                       {isManagerVerified &&
                         renderVerifier("Manager", managerEmail)}
-                      {isAssistVerified &&
-                        renderVerifier("Assit", assistEmail)}
+                      {isAssistVerified && renderVerifier("Assit", assistEmail)}
                     </div>
                   )}
                 </div>

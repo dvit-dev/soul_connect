@@ -38,72 +38,72 @@ import { districts } from "@/data/districts";
 import { uploadMediaFile } from "@/components/api";
 
 const STAR_TAMIL_MAP: Record<string, string> = {
-  "Ashwini": "அசுவினி",
-  "Bharani": "பரணி",
-  "Krittika": "கார்த்திகை",
-  "Rohini": "ரோகிணி",
-  "Mrigashirsha": "மிருகசீரிஷம்",
-  "Ardra": "திருவாதிரை",
-  "Punarvasu": "புனர்பூசம்",
-  "Pushya": "பூசம்",
-  "Ashlesha": "ஆயில்யம்",
-  "Magha": "மகம்",
+  Ashwini: "அசுவினி",
+  Bharani: "பரணி",
+  Krittika: "கார்த்திகை",
+  Rohini: "ரோகிணி",
+  Mrigashirsha: "மிருகசீரிஷம்",
+  Ardra: "திருவாதிரை",
+  Punarvasu: "புனர்பூசம்",
+  Pushya: "பூசம்",
+  Ashlesha: "ஆயில்யம்",
+  Magha: "மகம்",
   "Purva Phalguni": "பூரம்",
   "Uttara Phalguni": "உத்திரம்",
-  "Hasta": "அஸ்தம்",
-  "Chitra": "சித்திரை",
-  "Swati": "சுவாதி",
-  "Vishakha": "விசாகம்",
-  "Anuradha": "அனுஷம்",
-  "Jyeshta": "கேட்டை",
-  "Moola": "மூலம்",
+  Hasta: "அஸ்தம்",
+  Chitra: "சித்திரை",
+  Swati: "சுவாதி",
+  Vishakha: "விசாகம்",
+  Anuradha: "அனுஷம்",
+  Jyeshta: "கேட்டை",
+  Moola: "மூலம்",
   "Purva Ashadha": "பூராடம்",
   "Uttara Ashadha": "உத்திராடம்",
-  "Shravana": "திருவோணம்",
-  "Dhanishta": "அவிட்டம்",
-  "Shatabhisha": "சதயம்",
+  Shravana: "திருவோணம்",
+  Dhanishta: "அவிட்டம்",
+  Shatabhisha: "சதயம்",
   "Purva Bhadrapada": "பூரட்டாதி",
   "Uttara Bhadrapada": "உத்திரட்டாதி",
-  "Revati": "ரேவதி",
+  Revati: "ரேவதி",
 };
 
 const RASI_TAMIL_MAP: Record<string, string> = {
   "Mesham (Aries)": "மேஷம்",
-  "Mesham": "மேஷம்",
-  "Aries": "மேஷம்",
+  Mesham: "மேஷம்",
+  Aries: "மேஷம்",
   "Rishabam (Taurus)": "ரிஷபம்",
-  "Rishabam": "ரிஷபம்",
-  "Taurus": "ரிஷபம்",
+  Rishabam: "ரிஷபம்",
+  Taurus: "ரிஷபம்",
   "Mithunam (Gemini)": "மிதுனம்",
-  "Mithunam": "மிதுனம்",
-  "Gemini": "மிதுனம்",
+  Mithunam: "மிதுனம்",
+  Gemini: "மிதுனம்",
   "Katagam (Cancer)": "கடகம்",
-  "Katagam": "கடகம்",
-  "Cancer": "கடகம்",
+  Katagam: "கடகம்",
+  Cancer: "கடகம்",
   "Simmam (Leo)": "சிம்மம்",
-  "Simmam": "சிம்மம்",
-  "Leo": "சிம்மம்",
+  Simmam: "சிம்மம்",
+  Leo: "சிம்மம்",
   "Kanni (Virgo)": "கன்னி",
-  "Kanni": "கன்னி",
-  "Virgo": "கன்னி",
+  Kanni: "கன்னி",
+  Virgo: "கன்னி",
   "Thulaam (Libra)": "துலாம்",
-  "Thulaam": "துலாம்",
-  "Libra": "துலாம்",
+  Thulaam: "துலாம்",
+  Libra: "துலாம்",
   "Vrichigam (Scorpio)": "விருச்சிகம்",
-  "Vrichigam": "விருச்சிகம்",
-  "Scorpio": "விருச்சிகம்",
+  Vrichigam: "விருச்சிகம்",
+  Scorpio: "விருச்சிகம்",
   "Dhanusu (Sagittarius)": "தனுசு",
-  "Dhanusu": "தனுசு",
-  "Sagittarius": "தனுசு",
+  Dhanusu: "தனுசு",
+  Sagittarius: "தனுசு",
   "Makaram (Capricorn)": "மகரம்",
-  "Makaram": "மகரம்",
-  "Capricorn": "மகரம்",
+  Makaram: "மகரம்",
+  Capricorn: "மகரம்",
   "Kumbam (Aquarius)": "கும்பம்",
-  "Kumbam": "கும்பம்",
-  "Aquarius": "கும்பம்",
+  Kumbam: "கும்பம்",
+  Aquarius: "கும்பம்",
   "Meenam (Pisces)": "மீனம்",
-  "Meenam": "மீனம்",
-  "Pisces": "மீனம்",
+  Meenam: "மீனம்",
+  Pisces: "மீனம்",
 };
 
 const getStarTamil = (star?: string) => {
@@ -111,7 +111,7 @@ const getStarTamil = (star?: string) => {
   const trimmed = star.trim();
   if (STAR_TAMIL_MAP[trimmed]) return STAR_TAMIL_MAP[trimmed];
   const key = Object.keys(STAR_TAMIL_MAP).find(
-    (k) => k.toLowerCase() === trimmed.toLowerCase()
+    (k) => k.toLowerCase() === trimmed.toLowerCase(),
   );
   return key ? STAR_TAMIL_MAP[key] : "";
 };
@@ -121,7 +121,7 @@ const getRasiTamil = (val?: string) => {
   const trimmed = val.trim();
   if (RASI_TAMIL_MAP[trimmed]) return RASI_TAMIL_MAP[trimmed];
   const key = Object.keys(RASI_TAMIL_MAP).find((k) =>
-    trimmed.toLowerCase().includes(k.toLowerCase())
+    trimmed.toLowerCase().includes(k.toLowerCase()),
   );
   return key ? RASI_TAMIL_MAP[key] : "";
 };
@@ -139,7 +139,7 @@ const getDoshamTamil = (dosham?: string) => {
 const getPobTamil = (pob?: string) => {
   if (!pob) return "";
   const matched = districts.find(
-    (d) => d.name.toLowerCase() === pob.trim().toLowerCase()
+    (d) => d.name.toLowerCase() === pob.trim().toLowerCase(),
   );
   return matched ? matched.tamil : "";
 };
@@ -157,9 +157,15 @@ const getTobTamil = (tob?: string) => {
   return "";
 };
 
-const getHoroVal = (profile: any, formData: any, key: string, fallback: string = "") => {
+const getHoroVal = (
+  profile: any,
+  formData: any,
+  key: string,
+  fallback: string = "",
+) => {
   if (formData[key] !== undefined) return formData[key];
-  if (profile?.horoscopeDetails?.[key] !== undefined) return profile.horoscopeDetails[key];
+  if (profile?.horoscopeDetails?.[key] !== undefined)
+    return profile.horoscopeDetails[key];
   if (profile?.[key] !== undefined) return profile[key];
   return fallback;
 };
@@ -414,23 +420,63 @@ const PREF_LOCATION_OPTIONS = [
 ];
 
 const NAKSHATRAS = [
-  "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashirsha", "Ardra",
-  "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni",
-  "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshta",
-  "Moola", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha",
-  "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+  "Ashwini",
+  "Bharani",
+  "Krittika",
+  "Rohini",
+  "Mrigashirsha",
+  "Ardra",
+  "Punarvasu",
+  "Pushya",
+  "Ashlesha",
+  "Magha",
+  "Purva Phalguni",
+  "Uttara Phalguni",
+  "Hasta",
+  "Chitra",
+  "Swati",
+  "Vishakha",
+  "Anuradha",
+  "Jyeshta",
+  "Moola",
+  "Purva Ashadha",
+  "Uttara Ashadha",
+  "Shravana",
+  "Dhanishta",
+  "Shatabhisha",
+  "Purva Bhadrapada",
+  "Uttara Bhadrapada",
+  "Revati",
 ];
 
 const RASIS = [
-  "Mesham (Aries)", "Rishabam (Taurus)", "Mithunam (Gemini)", "Katagam (Cancer)",
-  "Simmam (Leo)", "Kanni (Virgo)", "Thulaam (Libra)", "Vrichigam (Scorpio)",
-  "Dhanusu (Sagittarius)", "Makaram (Capricorn)", "Kumbam (Aquarius)", "Meenam (Pisces)"
+  "Mesham (Aries)",
+  "Rishabam (Taurus)",
+  "Mithunam (Gemini)",
+  "Katagam (Cancer)",
+  "Simmam (Leo)",
+  "Kanni (Virgo)",
+  "Thulaam (Libra)",
+  "Vrichigam (Scorpio)",
+  "Dhanusu (Sagittarius)",
+  "Makaram (Capricorn)",
+  "Kumbam (Aquarius)",
+  "Meenam (Pisces)",
 ];
 
 const LAGNAMS = [
-  "Mesham (Aries)", "Rishabam (Taurus)", "Mithunam (Gemini)", "Katagam (Cancer)",
-  "Simmam (Leo)", "Kanni (Virgo)", "Thulaam (Libra)", "Vrichigam (Scorpio)",
-  "Dhanusu (Sagittarius)", "Makaram (Capricorn)", "Kumbam (Aquarius)", "Meenam (Pisces)"
+  "Mesham (Aries)",
+  "Rishabam (Taurus)",
+  "Mithunam (Gemini)",
+  "Katagam (Cancer)",
+  "Simmam (Leo)",
+  "Kanni (Virgo)",
+  "Thulaam (Libra)",
+  "Vrichigam (Scorpio)",
+  "Dhanusu (Sagittarius)",
+  "Makaram (Capricorn)",
+  "Kumbam (Aquarius)",
+  "Meenam (Pisces)",
 ];
 
 const getSubscriptionPlanName = (prof: any, subList: any[]) => {
@@ -461,12 +507,19 @@ const getSubscriptionPlanName = (prof: any, subList: any[]) => {
     (s: any) =>
       (s._id && String(s._id) === String(subVal)) ||
       (s.id && String(s.id) === String(subVal)) ||
-      (s.type && String(s.type).toLowerCase() === String(subVal).toLowerCase()) ||
-      (s.name && String(s.name).toLowerCase() === String(subVal).toLowerCase())
+      (s.type &&
+        String(s.type).toLowerCase() === String(subVal).toLowerCase()) ||
+      (s.name && String(s.name).toLowerCase() === String(subVal).toLowerCase()),
   );
 
   if (matched) {
-    return matched.name || matched.title || matched.plan_name || matched.type || subVal;
+    return (
+      matched.name ||
+      matched.title ||
+      matched.plan_name ||
+      matched.type ||
+      subVal
+    );
   }
 
   if (/^[0-9a-fA-F]{24}$/.test(subVal.trim())) {
@@ -550,7 +603,10 @@ export default function ProfilePage() {
         const combined = [...received, ...sent];
         const seen = new Set();
         interestedList = combined.filter((itm: any) => {
-          const pid = typeof itm === "string" ? itm : (itm._id || itm.id || itm.customer_id);
+          const pid =
+            typeof itm === "string"
+              ? itm
+              : itm._id || itm.id || itm.customer_id;
           if (!pid || seen.has(pid)) return false;
           if (
             typeof itm === "object" &&
@@ -577,7 +633,10 @@ export default function ProfilePage() {
           const combined = [...received, ...sent];
           const seen = new Set();
           interestedList = combined.filter((itm: any) => {
-            const pid = typeof itm === "string" ? itm : (itm._id || itm.id || itm.customer_id);
+            const pid =
+              typeof itm === "string"
+                ? itm
+                : itm._id || itm.id || itm.customer_id;
             if (!pid || seen.has(pid)) return false;
             if (
               typeof itm === "object" &&
@@ -611,17 +670,24 @@ export default function ProfilePage() {
           let allCusts: any[] = [];
           if (custRes && custRes.ok) {
             const custData = await custRes.json();
-            allCusts = Array.isArray(custData) ? custData : custData?.data || [];
+            allCusts = Array.isArray(custData)
+              ? custData
+              : custData?.data || [];
           } else {
-            const pubCustRes = await fetch(`${apiUrl}/api/public/customer_list`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ limit: 300 }),
-            }).catch(() => null);
+            const pubCustRes = await fetch(
+              `${apiUrl}/api/public/customer_list`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ limit: 300 }),
+              },
+            ).catch(() => null);
 
             if (pubCustRes && pubCustRes.ok) {
               const pubCustData = await pubCustRes.json();
-              allCusts = Array.isArray(pubCustData) ? pubCustData : pubCustData?.data || [];
+              allCusts = Array.isArray(pubCustData)
+                ? pubCustData
+                : pubCustData?.data || [];
             }
           }
 
@@ -633,7 +699,10 @@ export default function ProfilePage() {
               ) {
                 return itm;
               }
-              const itmId = typeof itm === "string" ? itm : (itm._id || itm.id || itm.customer_id);
+              const itmId =
+                typeof itm === "string"
+                  ? itm
+                  : itm._id || itm.id || itm.customer_id;
               const found = allCusts.find((c: any) => {
                 const cIds = [c._id, c.id, c.customer_id, c.keycloakId, c.email]
                   .filter(
@@ -723,7 +792,8 @@ export default function ProfilePage() {
         phone_number: profile.phone_number || profile.phone || "",
         dob: profile.dob || "",
         gender: profile.gender || "",
-        maritial_status: profile.maritial_status || profile.marital_status || "",
+        maritial_status:
+          profile.maritial_status || profile.marital_status || "",
         height: profile.height || "",
         district: profile.district || "",
         taluk_town: profile.taluk_town || "",
@@ -750,53 +820,105 @@ export default function ProfilePage() {
         diet: profile.lifeStyle?.diet || profile.diet || "",
         smoking: profile.lifeStyle?.smoking || profile.smoking || "",
         drinking: profile.lifeStyle?.drinking || profile.drinking || "",
-        living_with: profile.lifeStyle?.living_with || profile.living_with || "",
-        willing_to_relocate: profile.lifeStyle?.willing_to_relocate || profile.willing_to_relocate || "",
+        living_with:
+          profile.lifeStyle?.living_with || profile.living_with || "",
+        willing_to_relocate:
+          profile.lifeStyle?.willing_to_relocate ||
+          profile.willing_to_relocate ||
+          "",
         interests: profile.lifeStyle?.interests || profile.interests || "",
-        pref_age_range: profile.partnerPreferencesDetails?.age_range || "27 – 33 yrs",
-        pref_age_flexible: profile.partnerPreferencesDetails?.age_flexible || "flexible",
-        pref_height: profile.partnerPreferencesDetails?.height || "5'7\" and above",
-        pref_marital_status: profile.partnerPreferencesDetails?.marital_status || "Never Married preferred",
+        pref_age_range:
+          profile.partnerPreferencesDetails?.age_range || "27 – 33 yrs",
+        pref_age_flexible:
+          profile.partnerPreferencesDetails?.age_flexible || "flexible",
+        pref_height:
+          profile.partnerPreferencesDetails?.height || "5'7\" and above",
+        pref_marital_status:
+          profile.partnerPreferencesDetails?.marital_status ||
+          "Never Married preferred",
         pref_diet: profile.partnerPreferencesDetails?.diet || "Vegetarian only",
-        pref_smoking: profile.partnerPreferencesDetails?.smoking || "Non-Smoker",
-        pref_drinking: profile.partnerPreferencesDetails?.drinking || "Non-Drinker preferred",
-        pref_drinking_flexible: profile.partnerPreferencesDetails?.drinking_flexible || "flexible",
-        pref_education: profile.partnerPreferencesDetails?.education || "Graduate & above",
-        pref_occupation: profile.partnerPreferencesDetails?.occupation || "Any professional field",
-        pref_income: profile.partnerPreferencesDetails?.income || "₹8L+ per year",
-        pref_religion: profile.partnerPreferencesDetails?.religion || "Hindu preferred",
-        pref_caste: profile.partnerPreferencesDetails?.caste || "Tamil Brahmin preferred",
-        pref_caste_open: profile.partnerPreferencesDetails?.caste_open || "open",
-        pref_location: profile.partnerPreferencesDetails?.location || "Tamil Nadu or willing to relocate",
-        pref_living_setup: profile.partnerPreferencesDetails?.living_setup || "Open to joint or nuclear family",
-        pref_values: profile.partnerPreferencesDetails?.values || "Family-oriented, respectful, grounded",
-        pref_personality: profile.partnerPreferencesDetails?.personality || "Honest, emotionally mature, ambitious",
-        pref_overview: profile.partnerPreferencesDetails?.overview || profile.partner_preference || "",
+        pref_smoking:
+          profile.partnerPreferencesDetails?.smoking || "Non-Smoker",
+        pref_drinking:
+          profile.partnerPreferencesDetails?.drinking ||
+          "Non-Drinker preferred",
+        pref_drinking_flexible:
+          profile.partnerPreferencesDetails?.drinking_flexible || "flexible",
+        pref_education:
+          profile.partnerPreferencesDetails?.education || "Graduate & above",
+        pref_occupation:
+          profile.partnerPreferencesDetails?.occupation ||
+          "Any professional field",
+        pref_income:
+          profile.partnerPreferencesDetails?.income || "₹8L+ per year",
+        pref_religion:
+          profile.partnerPreferencesDetails?.religion || "Hindu preferred",
+        pref_caste:
+          profile.partnerPreferencesDetails?.caste || "Tamil Brahmin preferred",
+        pref_caste_open:
+          profile.partnerPreferencesDetails?.caste_open || "open",
+        pref_location:
+          profile.partnerPreferencesDetails?.location ||
+          "Tamil Nadu or willing to relocate",
+        pref_living_setup:
+          profile.partnerPreferencesDetails?.living_setup ||
+          "Open to joint or nuclear family",
+        pref_values:
+          profile.partnerPreferencesDetails?.values ||
+          "Family-oriented, respectful, grounded",
+        pref_personality:
+          profile.partnerPreferencesDetails?.personality ||
+          "Honest, emotionally mature, ambitious",
+        pref_overview:
+          profile.partnerPreferencesDetails?.overview ||
+          profile.partner_preference ||
+          "",
       });
 
-      const existingImages = Array.isArray(profile.image) && profile.image.length > 0
-        ? profile.image.map((img: any) => typeof img === "string" ? img : (img?.url || img?.path)).filter(Boolean)
-        : Array.isArray(profile.photos) && profile.photos.length > 0
-        ? profile.photos.map((img: any) => typeof img === "string" ? img : (img?.url || img?.path)).filter(Boolean)
-        : typeof profile.image === "string" && profile.image
-        ? [profile.image]
-        : [];
+      const existingImages =
+        Array.isArray(profile.image) && profile.image.length > 0
+          ? profile.image
+              .map((img: any) =>
+                typeof img === "string" ? img : img?.url || img?.path,
+              )
+              .filter(Boolean)
+          : Array.isArray(profile.photos) && profile.photos.length > 0
+            ? profile.photos
+                .map((img: any) =>
+                  typeof img === "string" ? img : img?.url || img?.path,
+                )
+                .filter(Boolean)
+            : typeof profile.image === "string" && profile.image
+              ? [profile.image]
+              : [];
       if (existingImages.length > 0) {
         setCasualPhotos(existingImages);
       }
 
       if (profile.family_photo) {
-        const src = typeof profile.family_photo === "string" ? profile.family_photo : (profile.family_photo?.url || profile.family_photo?.path);
+        const src =
+          typeof profile.family_photo === "string"
+            ? profile.family_photo
+            : profile.family_photo?.url || profile.family_photo?.path;
         if (src) setFamilyPhotos([src]);
-      } else if (Array.isArray(profile.family_photos) && profile.family_photos.length > 0) {
-        const src = typeof profile.family_photos[0] === "string" ? profile.family_photos[0] : (profile.family_photos[0]?.url || profile.family_photos[0]?.path);
+      } else if (
+        Array.isArray(profile.family_photos) &&
+        profile.family_photos.length > 0
+      ) {
+        const src =
+          typeof profile.family_photos[0] === "string"
+            ? profile.family_photos[0]
+            : profile.family_photos[0]?.url || profile.family_photos[0]?.path;
         if (src) setFamilyPhotos([src]);
       }
 
       const jathObj = profile.horoscopeDetails?.jathagam || profile.jathagam;
       if (jathObj) {
         setHoroscopeUploaded(true);
-        const name = typeof jathObj === "object" ? jathObj.name || "jathagam_document.pdf" : "jathagam_document.pdf";
+        const name =
+          typeof jathObj === "object"
+            ? jathObj.name || "jathagam_document.pdf"
+            : "jathagam_document.pdf";
         setHoroscopeFileName(name);
       }
     }
@@ -833,12 +955,18 @@ export default function ProfilePage() {
       if (
         (formData.diet !== undefined && !String(formData.diet).trim()) ||
         (formData.smoking !== undefined && !String(formData.smoking).trim()) ||
-        (formData.drinking !== undefined && !String(formData.drinking).trim()) ||
-        (formData.living_with !== undefined && !String(formData.living_with).trim()) ||
-        (formData.willing_to_relocate !== undefined && !String(formData.willing_to_relocate).trim()) ||
+        (formData.drinking !== undefined &&
+          !String(formData.drinking).trim()) ||
+        (formData.living_with !== undefined &&
+          !String(formData.living_with).trim()) ||
+        (formData.willing_to_relocate !== undefined &&
+          !String(formData.willing_to_relocate).trim()) ||
         (formData.interests !== undefined && !String(formData.interests).trim())
       ) {
-        showToast("Please complete all Lifestyle details (Diet, Smoking, Drinking, Living With, Relocate, Interests)", "error");
+        showToast(
+          "Please complete all Lifestyle details (Diet, Smoking, Drinking, Living With, Relocate, Interests)",
+          "error",
+        );
         return;
       }
 
@@ -858,76 +986,310 @@ export default function ProfilePage() {
         ...formData,
         image: imageObjects,
         photos: casualPhotos,
-        family_photos: familyPhotos.length > 0 ? [{ url: familyPhotos[0] }] : (profile?.family_photos || []),
+        family_photos:
+          familyPhotos.length > 0
+            ? [{ url: familyPhotos[0] }]
+            : profile?.family_photos || [],
         horoscopeDetails: {
-          dob: formData.dob !== undefined ? formData.dob : (profile?.horoscopeDetails?.dob || profile?.dob || ""),
-          star: formData.star !== undefined ? formData.star : (profile?.horoscopeDetails?.star || profile?.star || ""),
-          rasi: formData.rasi !== undefined ? formData.rasi : (profile?.horoscopeDetails?.rasi || profile?.rasi || ""),
-          lagnam: formData.lagnam !== undefined ? formData.lagnam : (profile?.horoscopeDetails?.lagnam || profile?.lagnam || ""),
-          gothram: formData.gothram !== undefined ? formData.gothram : (profile?.horoscopeDetails?.gothram || profile?.gothram || ""),
-          tob: formData.tob !== undefined ? formData.tob : (profile?.horoscopeDetails?.tob || profile?.tob || ""),
-          pob: formData.pob !== undefined ? formData.pob : (profile?.horoscopeDetails?.pob || profile?.pob || ""),
-          dosham: formData.dosham !== undefined ? formData.dosham : (profile?.horoscopeDetails?.dosham || profile?.dosham || "No Dosham"),
-          manglik: formData.manglik !== undefined ? formData.manglik : (profile?.horoscopeDetails?.manglik || profile?.manglik || "No"),
-          chevvai_dosham: formData.chevvai_dosham !== undefined ? formData.chevvai_dosham : (profile?.horoscopeDetails?.chevvai_dosham || profile?.chevvai_dosham || "No"),
-          rahu_ketu_dosham: formData.rahu_ketu_dosham !== undefined ? formData.rahu_ketu_dosham : (profile?.horoscopeDetails?.rahu_ketu_dosham || profile?.rahu_ketu_dosham || "Neutral"),
-          jathagam: profile?.horoscopeDetails?.jathagam || profile?.jathagam || null,
+          dob:
+            formData.dob !== undefined
+              ? formData.dob
+              : profile?.horoscopeDetails?.dob || profile?.dob || "",
+          star:
+            formData.star !== undefined
+              ? formData.star
+              : profile?.horoscopeDetails?.star || profile?.star || "",
+          rasi:
+            formData.rasi !== undefined
+              ? formData.rasi
+              : profile?.horoscopeDetails?.rasi || profile?.rasi || "",
+          lagnam:
+            formData.lagnam !== undefined
+              ? formData.lagnam
+              : profile?.horoscopeDetails?.lagnam || profile?.lagnam || "",
+          gothram:
+            formData.gothram !== undefined
+              ? formData.gothram
+              : profile?.horoscopeDetails?.gothram || profile?.gothram || "",
+          tob:
+            formData.tob !== undefined
+              ? formData.tob
+              : profile?.horoscopeDetails?.tob || profile?.tob || "",
+          pob:
+            formData.pob !== undefined
+              ? formData.pob
+              : profile?.horoscopeDetails?.pob || profile?.pob || "",
+          dosham:
+            formData.dosham !== undefined
+              ? formData.dosham
+              : profile?.horoscopeDetails?.dosham ||
+                profile?.dosham ||
+                "No Dosham",
+          manglik:
+            formData.manglik !== undefined
+              ? formData.manglik
+              : profile?.horoscopeDetails?.manglik || profile?.manglik || "No",
+          chevvai_dosham:
+            formData.chevvai_dosham !== undefined
+              ? formData.chevvai_dosham
+              : profile?.horoscopeDetails?.chevvai_dosham ||
+                profile?.chevvai_dosham ||
+                "No",
+          rahu_ketu_dosham:
+            formData.rahu_ketu_dosham !== undefined
+              ? formData.rahu_ketu_dosham
+              : profile?.horoscopeDetails?.rahu_ketu_dosham ||
+                profile?.rahu_ketu_dosham ||
+                "Neutral",
+          jathagam:
+            profile?.horoscopeDetails?.jathagam || profile?.jathagam || null,
         },
         familyBackground: {
           ...(profile?.familyBackground || {}),
-          father_name: formData.father_name !== undefined ? formData.father_name : (profile?.familyBackground?.father_name || profile?.father_name || ""),
-          father_occupation: formData.father_occupation !== undefined ? formData.father_occupation : (profile?.familyBackground?.father_occupation || profile?.father_occupation || ""),
-          mother_name: formData.mother_name !== undefined ? formData.mother_name : (profile?.familyBackground?.mother_name || profile?.mother_name || ""),
-          mother_occupation: formData.mother_occupation !== undefined ? formData.mother_occupation : (profile?.familyBackground?.mother_occupation || profile?.mother_occupation || ""),
-          siblings_list: formData.siblings_list !== undefined ? formData.siblings_list : (profile?.familyBackground?.siblings_list || profile?.siblings_list || []),
-          siblings: formData.siblings !== undefined ? formData.siblings : (profile?.familyBackground?.siblings || profile?.siblings || ""),
-          siblings_details: formData.siblings_details !== undefined ? formData.siblings_details : (profile?.familyBackground?.siblings_details || profile?.siblings_details || ""),
-          family_type: formData.family_type !== undefined ? formData.family_type : (profile?.familyBackground?.family_type || profile?.family_type || ""),
-          family_type_details: formData.family_type_details !== undefined ? formData.family_type_details : (profile?.familyBackground?.family_type_details || profile?.family_type_details || ""),
-          family_status: formData.family_status !== undefined ? formData.family_status : (profile?.familyBackground?.family_status || profile?.family_status || ""),
-          family_status_details: formData.family_status_details !== undefined ? formData.family_status_details : (profile?.familyBackground?.family_status_details || profile?.family_address || ""),
-          family_address: formData.family_address !== undefined ? formData.family_address : (profile?.familyBackground?.family_address || profile?.family_address || ""),
-          family_values: formData.family_values !== undefined ? formData.family_values : (profile?.familyBackground?.family_values || profile?.family_values || ""),
-          family_values_details: formData.family_values_details !== undefined ? formData.family_values_details : (profile?.familyBackground?.family_values_details || profile?.family_values_details || ""),
-          about_family: formData.about_family !== undefined ? formData.about_family : (profile?.familyBackground?.about_family || profile?.about_family || ""),
-          about_family_tamil: formData.about_family_tamil !== undefined ? formData.about_family_tamil : (profile?.familyBackground?.about_family_tamil || profile?.about_family_tamil || ""),
+          father_name:
+            formData.father_name !== undefined
+              ? formData.father_name
+              : profile?.familyBackground?.father_name ||
+                profile?.father_name ||
+                "",
+          father_occupation:
+            formData.father_occupation !== undefined
+              ? formData.father_occupation
+              : profile?.familyBackground?.father_occupation ||
+                profile?.father_occupation ||
+                "",
+          mother_name:
+            formData.mother_name !== undefined
+              ? formData.mother_name
+              : profile?.familyBackground?.mother_name ||
+                profile?.mother_name ||
+                "",
+          mother_occupation:
+            formData.mother_occupation !== undefined
+              ? formData.mother_occupation
+              : profile?.familyBackground?.mother_occupation ||
+                profile?.mother_occupation ||
+                "",
+          siblings_list:
+            formData.siblings_list !== undefined
+              ? formData.siblings_list
+              : profile?.familyBackground?.siblings_list ||
+                profile?.siblings_list ||
+                [],
+          siblings:
+            formData.siblings !== undefined
+              ? formData.siblings
+              : profile?.familyBackground?.siblings || profile?.siblings || "",
+          siblings_details:
+            formData.siblings_details !== undefined
+              ? formData.siblings_details
+              : profile?.familyBackground?.siblings_details ||
+                profile?.siblings_details ||
+                "",
+          family_type:
+            formData.family_type !== undefined
+              ? formData.family_type
+              : profile?.familyBackground?.family_type ||
+                profile?.family_type ||
+                "",
+          family_type_details:
+            formData.family_type_details !== undefined
+              ? formData.family_type_details
+              : profile?.familyBackground?.family_type_details ||
+                profile?.family_type_details ||
+                "",
+          family_status:
+            formData.family_status !== undefined
+              ? formData.family_status
+              : profile?.familyBackground?.family_status ||
+                profile?.family_status ||
+                "",
+          family_status_details:
+            formData.family_status_details !== undefined
+              ? formData.family_status_details
+              : profile?.familyBackground?.family_status_details ||
+                profile?.family_address ||
+                "",
+          family_address:
+            formData.family_address !== undefined
+              ? formData.family_address
+              : profile?.familyBackground?.family_address ||
+                profile?.family_address ||
+                "",
+          family_values:
+            formData.family_values !== undefined
+              ? formData.family_values
+              : profile?.familyBackground?.family_values ||
+                profile?.family_values ||
+                "",
+          family_values_details:
+            formData.family_values_details !== undefined
+              ? formData.family_values_details
+              : profile?.familyBackground?.family_values_details ||
+                profile?.family_values_details ||
+                "",
+          about_family:
+            formData.about_family !== undefined
+              ? formData.about_family
+              : profile?.familyBackground?.about_family ||
+                profile?.about_family ||
+                "",
+          about_family_tamil:
+            formData.about_family_tamil !== undefined
+              ? formData.about_family_tamil
+              : profile?.familyBackground?.about_family_tamil ||
+                profile?.about_family_tamil ||
+                "",
         },
-        native_place: formData.native_place !== undefined ? formData.native_place : (profile?.native_place || ""),
-        current_city: formData.current_city !== undefined ? formData.current_city : (profile?.current_city || ""),
-        native_place_tamil: formData.native_place_tamil !== undefined ? formData.native_place_tamil : (profile?.native_place_tamil || ""),
-        grew_up_in: formData.grew_up_in !== undefined ? formData.grew_up_in : (profile?.grew_up_in || ""),
+        native_place:
+          formData.native_place !== undefined
+            ? formData.native_place
+            : profile?.native_place || "",
+        current_city:
+          formData.current_city !== undefined
+            ? formData.current_city
+            : profile?.current_city || "",
+        native_place_tamil:
+          formData.native_place_tamil !== undefined
+            ? formData.native_place_tamil
+            : profile?.native_place_tamil || "",
+        grew_up_in:
+          formData.grew_up_in !== undefined
+            ? formData.grew_up_in
+            : profile?.grew_up_in || "",
         lifeStyle: {
           ...(profile?.lifeStyle || {}),
-          diet: formData.diet !== undefined ? formData.diet : (profile?.lifeStyle?.diet || profile?.diet || "Strict Vegetarian"),
-          smoking: formData.smoking !== undefined ? formData.smoking : (profile?.lifeStyle?.smoking || profile?.smoking || "Non-Smoker"),
-          drinking: formData.drinking !== undefined ? formData.drinking : (profile?.lifeStyle?.drinking || profile?.drinking || "Non-Drinker"),
-          living_with: formData.living_with !== undefined ? formData.living_with : (profile?.lifeStyle?.living_with || profile?.living_with || "With Family"),
-          willing_to_relocate: formData.willing_to_relocate !== undefined ? formData.willing_to_relocate : (profile?.lifeStyle?.willing_to_relocate || profile?.willing_to_relocate || "Yes, TN preferred"),
-          interests: formData.interests !== undefined ? formData.interests : (profile?.lifeStyle?.interests || profile?.interests || "Yoga, Cooking, Trekking"),
+          diet:
+            formData.diet !== undefined
+              ? formData.diet
+              : profile?.lifeStyle?.diet ||
+                profile?.diet ||
+                "Strict Vegetarian",
+          smoking:
+            formData.smoking !== undefined
+              ? formData.smoking
+              : profile?.lifeStyle?.smoking || profile?.smoking || "Non-Smoker",
+          drinking:
+            formData.drinking !== undefined
+              ? formData.drinking
+              : profile?.lifeStyle?.drinking ||
+                profile?.drinking ||
+                "Non-Drinker",
+          living_with:
+            formData.living_with !== undefined
+              ? formData.living_with
+              : profile?.lifeStyle?.living_with ||
+                profile?.living_with ||
+                "With Family",
+          willing_to_relocate:
+            formData.willing_to_relocate !== undefined
+              ? formData.willing_to_relocate
+              : profile?.lifeStyle?.willing_to_relocate ||
+                profile?.willing_to_relocate ||
+                "Yes, TN preferred",
+          interests:
+            formData.interests !== undefined
+              ? formData.interests
+              : profile?.lifeStyle?.interests ||
+                profile?.interests ||
+                "Yoga, Cooking, Trekking",
         },
         partnerPreferencesDetails: {
           ...(profile?.partnerPreferencesDetails || {}),
-          age_range: formData.pref_age_range !== undefined ? formData.pref_age_range : (profile?.partnerPreferencesDetails?.age_range || "27 – 33 yrs"),
-          age_flexible: formData.pref_age_flexible !== undefined ? formData.pref_age_flexible : (profile?.partnerPreferencesDetails?.age_flexible || "flexible"),
-          height: formData.pref_height !== undefined ? formData.pref_height : (profile?.partnerPreferencesDetails?.height || "5'7\" and above"),
-          marital_status: formData.pref_marital_status !== undefined ? formData.pref_marital_status : (profile?.partnerPreferencesDetails?.marital_status || "Never Married preferred"),
-          diet: formData.pref_diet !== undefined ? formData.pref_diet : (profile?.partnerPreferencesDetails?.diet || "Vegetarian only"),
-          smoking: formData.pref_smoking !== undefined ? formData.pref_smoking : (profile?.partnerPreferencesDetails?.smoking || "Non-Smoker"),
-          drinking: formData.pref_drinking !== undefined ? formData.pref_drinking : (profile?.partnerPreferencesDetails?.drinking || "Non-Drinker preferred"),
-          drinking_flexible: formData.pref_drinking_flexible !== undefined ? formData.pref_drinking_flexible : (profile?.partnerPreferencesDetails?.drinking_flexible || "flexible"),
-          education: formData.pref_education !== undefined ? formData.pref_education : (profile?.partnerPreferencesDetails?.education || "Graduate & above"),
-          occupation: formData.pref_occupation !== undefined ? formData.pref_occupation : (profile?.partnerPreferencesDetails?.occupation || "Any professional field"),
-          income: formData.pref_income !== undefined ? formData.pref_income : (profile?.partnerPreferencesDetails?.income || "₹8L+ per year"),
-          religion: formData.pref_religion !== undefined ? formData.pref_religion : (profile?.partnerPreferencesDetails?.religion || "Hindu preferred"),
-          caste: formData.pref_caste !== undefined ? formData.pref_caste : (profile?.partnerPreferencesDetails?.caste || "Tamil Brahmin preferred"),
-          caste_open: formData.pref_caste_open !== undefined ? formData.pref_caste_open : (profile?.partnerPreferencesDetails?.caste_open || "open"),
-          location: formData.pref_location !== undefined ? formData.pref_location : (profile?.partnerPreferencesDetails?.location || "Tamil Nadu or willing to relocate"),
-          living_setup: formData.pref_living_setup !== undefined ? formData.pref_living_setup : (profile?.partnerPreferencesDetails?.living_setup || "Open to joint or nuclear family"),
-          values: formData.pref_values !== undefined ? formData.pref_values : (profile?.partnerPreferencesDetails?.values || "Family-oriented, respectful, grounded"),
-          personality: formData.pref_personality !== undefined ? formData.pref_personality : (profile?.partnerPreferencesDetails?.personality || "Honest, emotionally mature, ambitious"),
-          overview: formData.pref_overview !== undefined ? formData.pref_overview : (profile?.partnerPreferencesDetails?.overview || profile?.partner_preference || ""),
+          age_range:
+            formData.pref_age_range !== undefined
+              ? formData.pref_age_range
+              : profile?.partnerPreferencesDetails?.age_range || "27 – 33 yrs",
+          age_flexible:
+            formData.pref_age_flexible !== undefined
+              ? formData.pref_age_flexible
+              : profile?.partnerPreferencesDetails?.age_flexible || "flexible",
+          height:
+            formData.pref_height !== undefined
+              ? formData.pref_height
+              : profile?.partnerPreferencesDetails?.height || "5'7\" and above",
+          marital_status:
+            formData.pref_marital_status !== undefined
+              ? formData.pref_marital_status
+              : profile?.partnerPreferencesDetails?.marital_status ||
+                "Never Married preferred",
+          diet:
+            formData.pref_diet !== undefined
+              ? formData.pref_diet
+              : profile?.partnerPreferencesDetails?.diet || "Vegetarian only",
+          smoking:
+            formData.pref_smoking !== undefined
+              ? formData.pref_smoking
+              : profile?.partnerPreferencesDetails?.smoking || "Non-Smoker",
+          drinking:
+            formData.pref_drinking !== undefined
+              ? formData.pref_drinking
+              : profile?.partnerPreferencesDetails?.drinking ||
+                "Non-Drinker preferred",
+          drinking_flexible:
+            formData.pref_drinking_flexible !== undefined
+              ? formData.pref_drinking_flexible
+              : profile?.partnerPreferencesDetails?.drinking_flexible ||
+                "flexible",
+          education:
+            formData.pref_education !== undefined
+              ? formData.pref_education
+              : profile?.partnerPreferencesDetails?.education ||
+                "Graduate & above",
+          occupation:
+            formData.pref_occupation !== undefined
+              ? formData.pref_occupation
+              : profile?.partnerPreferencesDetails?.occupation ||
+                "Any professional field",
+          income:
+            formData.pref_income !== undefined
+              ? formData.pref_income
+              : profile?.partnerPreferencesDetails?.income || "₹8L+ per year",
+          religion:
+            formData.pref_religion !== undefined
+              ? formData.pref_religion
+              : profile?.partnerPreferencesDetails?.religion ||
+                "Hindu preferred",
+          caste:
+            formData.pref_caste !== undefined
+              ? formData.pref_caste
+              : profile?.partnerPreferencesDetails?.caste ||
+                "Tamil Brahmin preferred",
+          caste_open:
+            formData.pref_caste_open !== undefined
+              ? formData.pref_caste_open
+              : profile?.partnerPreferencesDetails?.caste_open || "open",
+          location:
+            formData.pref_location !== undefined
+              ? formData.pref_location
+              : profile?.partnerPreferencesDetails?.location ||
+                "Tamil Nadu or willing to relocate",
+          living_setup:
+            formData.pref_living_setup !== undefined
+              ? formData.pref_living_setup
+              : profile?.partnerPreferencesDetails?.living_setup ||
+                "Open to joint or nuclear family",
+          values:
+            formData.pref_values !== undefined
+              ? formData.pref_values
+              : profile?.partnerPreferencesDetails?.values ||
+                "Family-oriented, respectful, grounded",
+          personality:
+            formData.pref_personality !== undefined
+              ? formData.pref_personality
+              : profile?.partnerPreferencesDetails?.personality ||
+                "Honest, emotionally mature, ambitious",
+          overview:
+            formData.pref_overview !== undefined
+              ? formData.pref_overview
+              : profile?.partnerPreferencesDetails?.overview ||
+                profile?.partner_preference ||
+                "",
         },
-        partner_preference: formData.pref_overview !== undefined ? formData.pref_overview : (profile?.partner_preference || ""),
+        partner_preference:
+          formData.pref_overview !== undefined
+            ? formData.pref_overview
+            : profile?.partner_preference || "",
         keycloakId: profile?.keycloakId || keycloak?.tokenParsed?.sub,
         customer_id: profile?.customer_id,
         _id: profile?._id,
@@ -958,7 +1320,8 @@ export default function ProfilePage() {
 
   const firstName = profile?.first_name || profile?.firstName || "";
   const lastName = profile?.last_name || profile?.lastName || "";
-  const nameKit = (firstName || lastName) ? `${firstName} ${lastName}`.trim() : "Profile";
+  const nameKit =
+    firstName || lastName ? `${firstName} ${lastName}`.trim() : "Profile";
 
   const defaultImgObj = Array.isArray(profile?.image)
     ? profile.image.find((img: any) => img.default) || profile.image[0]
@@ -984,13 +1347,22 @@ export default function ProfilePage() {
   };
 
   const calculatedAge = calculateAge(profile?.dob);
-  const ageDisplay = calculatedAge ? `${calculatedAge} years` : (profile?.dob || "N/A");
+  const ageDisplay = calculatedAge
+    ? `${calculatedAge} years`
+    : profile?.dob || "N/A";
 
-  const locationParts = [profile?.taluk_town, profile?.district, profile?.state].filter(Boolean);
-  const locationStr = locationParts.length > 0 ? locationParts.join(", ") : "Tamil Nadu";
+  const locationParts = [
+    profile?.taluk_town,
+    profile?.district,
+    profile?.state,
+  ].filter(Boolean);
+  const locationStr =
+    locationParts.length > 0 ? locationParts.join(", ") : "Tamil Nadu";
 
-  const customerId = profile?.customer_id || (profile?._id ? `cid_${profile._id}` : "SC-TN-CUSTOMER");
-  console.log('Profile----1,', profile);
+  const customerId =
+    profile?.customer_id ||
+    (profile?._id ? `cid_${profile._id}` : "SC-TN-CUSTOMER");
+  console.log("Profile----1,", profile);
 
   // Page load anim trigger
   const [isLoaded, setIsLoaded] = useState(false);
@@ -1052,7 +1424,9 @@ export default function ProfilePage() {
   >("pending");
 
   // Email and Phone Inline Verification states
-  const [verifyingType, setVerifyingType] = useState<"email" | "phone" | null>(null);
+  const [verifyingType, setVerifyingType] = useState<"email" | "phone" | null>(
+    null,
+  );
   const [otpCode, setOtpCode] = useState("");
   const [sendingOtp, setSendingOtp] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
@@ -1125,11 +1499,14 @@ export default function ProfilePage() {
         throw new Error(errorData.error || "Verification failed");
       }
 
-      showToast(`${verifyingType === "email" ? "Email" : "Phone number"} verified successfully!`, "success");
+      showToast(
+        `${verifyingType === "email" ? "Email" : "Phone number"} verified successfully!`,
+        "success",
+      );
       setVerifyingType(null);
       setOtpSent(false);
       setOtpCode("");
-      
+
       if (refreshProfile) {
         await refreshProfile();
       }
@@ -1145,11 +1522,11 @@ export default function ProfilePage() {
     return (
       <div className="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 animate-in fade-in slide-in-from-top-2 duration-200 w-full">
         <div className="text-xs text-slate-500 font-medium">
-          {otpSent 
-            ? `We sent a 6-digit code to your ${type === "email" ? "email address" : "phone number"}.` 
+          {otpSent
+            ? `We sent a 6-digit code to your ${type === "email" ? "email address" : "phone number"}.`
             : `Click "Send Code" to verify your ${type === "email" ? "email" : "phone number"}.`}
         </div>
-        
+
         {otpSent ? (
           <div className="flex gap-2 items-center">
             <input
@@ -1240,12 +1617,7 @@ export default function ProfilePage() {
     if (targetId) {
       const allCustomerIds = Array.from(
         new Set(
-          [
-            target?._id,
-            target?.id,
-            target?.customer_id,
-            target?.keycloakId,
-          ]
+          [target?._id, target?.id, target?.customer_id, target?.keycloakId]
             .filter(
               (v) =>
                 v !== null &&
@@ -1261,7 +1633,12 @@ export default function ProfilePage() {
       if (!newState) {
         setInterestedPeople((prev) =>
           prev.filter((person: any) => {
-            const pIds = [person._id, person.id, person.customer_id, person.keycloakId]
+            const pIds = [
+              person._id,
+              person.id,
+              person.customer_id,
+              person.keycloakId,
+            ]
               .filter(
                 (v) =>
                   v !== null &&
@@ -1298,7 +1675,10 @@ export default function ProfilePage() {
           } else {
             updated = updated.filter((id) => !allCustomerIds.includes(id));
           }
-          localStorage.setItem("interested_profile_ids", JSON.stringify(updated));
+          localStorage.setItem(
+            "interested_profile_ids",
+            JSON.stringify(updated),
+          );
         } catch (e) {
           console.error(e);
         }
@@ -1365,7 +1745,10 @@ export default function ProfilePage() {
       const res = await uploadMediaFile(file, "profile");
       if (res.success && res.url) {
         setCasualPhotos((prev) => [...prev, res.url!]);
-        showToast("Profile photo uploaded! Click 'Save Changes' or 'Save Photos' to save.", "success");
+        showToast(
+          "Profile photo uploaded! Click 'Save Changes' or 'Save Photos' to save.",
+          "success",
+        );
       } else {
         showToast(res.error || "Failed to upload profile photo", "error");
       }
@@ -1380,17 +1763,25 @@ export default function ProfilePage() {
       updated.unshift(selected);
       return updated;
     });
-    showToast("Default photo updated! Click 'Save Photo Changes' to apply.", "success");
+    showToast(
+      "Default photo updated! Click 'Save Photo Changes' to apply.",
+      "success",
+    );
   };
 
-  const handleFamilyPhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFamilyPhotoChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     if (e.target.files && e.target.files.length > 0) {
       const file = e.target.files[0];
       showToast("Uploading family photo...", "info");
       const res = await uploadMediaFile(file, "family_photo");
       if (res.success && res.url) {
         setFamilyPhotos([res.url!]);
-        showToast("Family photo added successfully! Click Save Changes to apply.", "success");
+        showToast(
+          "Family photo added successfully! Click Save Changes to apply.",
+          "success",
+        );
       } else {
         showToast(res.error || "Failed to upload family photo", "error");
       }
@@ -1455,7 +1846,10 @@ export default function ProfilePage() {
 
         const data = await res.json();
         if (res.ok && !data.error) {
-          showToast("Jathagam / Birth Chart saved to local uploads! ✨", "success");
+          showToast(
+            "Jathagam / Birth Chart saved to local uploads! ✨",
+            "success",
+          );
           if (refreshProfile) await refreshProfile();
         } else {
           showToast(data.error || "Failed to upload Jathagam", "error");
@@ -1507,9 +1901,11 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="page-wrapper">
-      {/* HERO BANNER */}
-      <div className="profile-hero">
+    <div className={`page-wrapper ${!isCustomer ? "!pt-0" : ""}`}>
+      {/* STICKY TOP ACTION PANEL */}
+      <div
+        className={`profile-sticky-bar ${isCustomer ? "top-[68px]" : "top-0"}`}
+      >
         <div className="profile-hero-bg"></div>
         <div className="profile-hero-pattern"></div>
         <button
@@ -1525,8 +1921,8 @@ export default function ProfilePage() {
           ← Browse Profiles
         </button>
         <div className="profile-hero-actions">
-          {isCustomer && (
-            !isEditing ? (
+          {isCustomer &&
+            (!isEditing ? (
               <button
                 className="hero-action-btn font-semibold flex items-center gap-1.5 px-3.5 !w-auto !rounded-full text-xs hover:bg-white/30 transition-all shadow-sm"
                 title="Edit Profile"
@@ -1554,8 +1950,7 @@ export default function ProfilePage() {
                   <X className="h-3.5 w-3.5" /> Cancel
                 </button>
               </div>
-            )
-          )}
+            ))}
           <button
             className="hero-action-btn"
             title="Share"
@@ -1589,6 +1984,12 @@ export default function ProfilePage() {
         </div>
       </div>
 
+      {/* HERO BANNER */}
+      <div className="profile-hero">
+        <div className="profile-hero-bg"></div>
+        <div className="profile-hero-pattern"></div>
+      </div>
+
       <div className="profile-layout">
         {/* LEFT COLUMN */}
         <div className="profile-left">
@@ -1605,7 +2006,9 @@ export default function ProfilePage() {
                 ) : (
                   <span>{firstName ? firstName[0].toUpperCase() : "P"}</span>
                 )}
-                {profile?.public_verify && <div className="avatar-verified">✓</div>}
+                {profile?.public_verify && (
+                  <div className="avatar-verified">✓</div>
+                )}
               </div>
               {!isEditing ? (
                 <div className="flex items-center justify-center gap-2 mt-3.5">
@@ -1630,14 +2033,18 @@ export default function ProfilePage() {
                       type="text"
                       placeholder="First Name"
                       value={formData.first_name || ""}
-                      onChange={(e) => handleChange("first_name", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("first_name", e.target.value)
+                      }
                       className="profile-edit-input text-center font-semibold w-1/2"
                     />
                     <input
                       type="text"
                       placeholder="Last Name"
                       value={formData.last_name || ""}
-                      onChange={(e) => handleChange("last_name", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("last_name", e.target.value)
+                      }
                       className="profile-edit-input text-center font-semibold w-1/2"
                     />
                   </div>
@@ -1645,7 +2052,10 @@ export default function ProfilePage() {
               )}
               <div className="flex flex-wrap items-center justify-center gap-1.5 mt-2">
                 {(() => {
-                  const planName = getSubscriptionPlanName(profile, subscriptions);
+                  const planName = getSubscriptionPlanName(
+                    profile,
+                    subscriptions,
+                  );
                   return planName ? (
                     <div className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">
                       {planName} Plan
@@ -1722,7 +2132,8 @@ export default function ProfilePage() {
                     className="btn-primary"
                     onClick={() => setIsEditing(true)}
                     style={{
-                      background: "linear-gradient(135deg, var(--rose), var(--plum))",
+                      background:
+                        "linear-gradient(135deg, var(--rose), var(--plum))",
                     }}
                   >
                     <Pencil className="h-4 w-4 mr-2" /> Edit Profile
@@ -1770,7 +2181,9 @@ export default function ProfilePage() {
                       className="btn-like"
                       onClick={handleLike}
                       style={{
-                        backgroundColor: isLiked ? "var(--rose-light)" : "white",
+                        backgroundColor: isLiked
+                          ? "var(--rose-light)"
+                          : "white",
                         borderColor: isLiked ? "var(--rose)" : "",
                         fontWeight: isLiked ? "700" : "500",
                       }}
@@ -1841,12 +2254,16 @@ export default function ProfilePage() {
                     <div className="flex gap-1.5 w-full">
                       <select
                         value={formData.religion || profile?.religion || ""}
-                        onChange={(e) => handleChange("religion", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("religion", e.target.value)
+                        }
                         className="profile-edit-input font-semibold w-1/2"
                       >
                         <option value="">Religion</option>
                         {RELIGION_OPTIONS.map((r) => (
-                          <option key={r} value={r}>{r}</option>
+                          <option key={r} value={r}>
+                            {r}
+                          </option>
                         ))}
                       </select>
                       <select
@@ -1856,7 +2273,9 @@ export default function ProfilePage() {
                       >
                         <option value="">Caste</option>
                         {CASTE_OPTIONS.map((c) => (
-                          <option key={c} value={c}>{c}</option>
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
                         ))}
                       </select>
                     </div>
@@ -1872,12 +2291,16 @@ export default function ProfilePage() {
                   ) : (
                     <select
                       value={formData.profession || profile?.profession || ""}
-                      onChange={(e) => handleChange("profession", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("profession", e.target.value)
+                      }
                       className="profile-edit-input font-semibold"
                     >
                       <option value="">Select Profession</option>
                       {PROFESSION_OPTIONS.map((p) => (
-                        <option key={p} value={p}>{p}</option>
+                        <option key={p} value={p}>
+                          {p}
+                        </option>
                       ))}
                     </select>
                   )}
@@ -1892,12 +2315,16 @@ export default function ProfilePage() {
                   ) : (
                     <select
                       value={formData.education || profile?.education || ""}
-                      onChange={(e) => handleChange("education", e.target.value)}
+                      onChange={(e) =>
+                        handleChange("education", e.target.value)
+                      }
                       className="profile-edit-input font-semibold"
                     >
                       <option value="">Select Education</option>
                       {EDUCATION_OPTIONS.map((eOpt) => (
-                        <option key={eOpt} value={eOpt}>{eOpt}</option>
+                        <option key={eOpt} value={eOpt}>
+                          {eOpt}
+                        </option>
                       ))}
                     </select>
                   )}
@@ -1911,13 +2338,19 @@ export default function ProfilePage() {
                     profile?.annual_income || "N/A"
                   ) : (
                     <select
-                      value={formData.annual_income || profile?.annual_income || ""}
-                      onChange={(e) => handleChange("annual_income", e.target.value)}
+                      value={
+                        formData.annual_income || profile?.annual_income || ""
+                      }
+                      onChange={(e) =>
+                        handleChange("annual_income", e.target.value)
+                      }
                       className="profile-edit-input font-semibold"
                     >
                       <option value="">Select Income</option>
                       {INCOME_OPTIONS.map((inc) => (
-                        <option key={inc} value={inc}>{inc}</option>
+                        <option key={inc} value={inc}>
+                          {inc}
+                        </option>
                       ))}
                     </select>
                   )}
@@ -1953,13 +2386,19 @@ export default function ProfilePage() {
                     profile?.mother_tongue || "Tamil"
                   ) : (
                     <select
-                      value={formData.mother_tongue || profile?.mother_tongue || ""}
-                      onChange={(e) => handleChange("mother_tongue", e.target.value)}
+                      value={
+                        formData.mother_tongue || profile?.mother_tongue || ""
+                      }
+                      onChange={(e) =>
+                        handleChange("mother_tongue", e.target.value)
+                      }
                       className="profile-edit-input font-semibold"
                     >
                       <option value="">Select Language</option>
                       {MOTHER_TONGUE_OPTIONS.map((mt) => (
-                        <option key={mt} value={mt}>{mt}</option>
+                        <option key={mt} value={mt}>
+                          {mt}
+                        </option>
                       ))}
                     </select>
                   )}
@@ -2029,7 +2468,8 @@ export default function ProfilePage() {
                       Profile Editing Mode Active
                     </h4>
                     <p className="text-xs text-amber-700 mt-0.5">
-                      Update your details directly on the page below and click Save Changes when finished.
+                      Update your details directly on the page below and click
+                      Save Changes when finished.
                     </p>
                   </div>
                 </div>
@@ -2136,8 +2576,12 @@ export default function ProfilePage() {
                   <div className="flex items-center gap-3">
                     <span className="text-xl">📄</span>
                     <div>
-                      <div className="font-semibold text-xs text-slate-800">Identity Proof Document</div>
-                      <div className="text-[11px] text-slate-500">Verified document uploaded</div>
+                      <div className="font-semibold text-xs text-slate-800">
+                        Identity Proof Document
+                      </div>
+                      <div className="text-[11px] text-slate-500">
+                        Verified document uploaded
+                      </div>
                     </div>
                   </div>
                   <a
@@ -2181,7 +2625,11 @@ export default function ProfilePage() {
             )}
 
             {/* Health & Medical Report */}
-            {(!isEditing ? (profile?.health_report || profile?.blood_group || profile?.additional_report_info) : true) && (
+            {(!isEditing
+              ? profile?.health_report ||
+                profile?.blood_group ||
+                profile?.additional_report_info
+              : true) && (
               <div
                 className={`content-card reveal ${isLoaded ? "visible" : ""}`}
                 style={{ transitionDelay: ".07s" }}
@@ -2189,7 +2637,7 @@ export default function ProfilePage() {
                 <div className="content-card-title">
                   <div className="ctitle-icon">🏥</div>Health & Medical Report
                 </div>
-                
+
                 <div className="space-y-4 text-sm mt-3">
                   <div className="flex items-center gap-2">
                     <span className="text-slate-500">Blood Group:</span>
@@ -2199,8 +2647,12 @@ export default function ProfilePage() {
                       </span>
                     ) : (
                       <select
-                        value={formData.blood_group || profile?.blood_group || ""}
-                        onChange={(e) => handleChange("blood_group", e.target.value)}
+                        value={
+                          formData.blood_group || profile?.blood_group || ""
+                        }
+                        onChange={(e) =>
+                          handleChange("blood_group", e.target.value)
+                        }
                         className="profile-edit-input font-semibold"
                       >
                         <option value="">Select Blood Group</option>
@@ -2212,7 +2664,7 @@ export default function ProfilePage() {
                       </select>
                     )}
                   </div>
-                  
+
                   {(!isEditing ? profile?.additional_report_info : true) && (
                     <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
                       <h4 className="font-semibold text-slate-800 text-[10px] uppercase tracking-wider text-slate-400 mb-1">
@@ -2226,7 +2678,12 @@ export default function ProfilePage() {
                         <textarea
                           rows={2}
                           value={formData.additional_report_info || ""}
-                          onChange={(e) => handleChange("additional_report_info", e.target.value)}
+                          onChange={(e) =>
+                            handleChange(
+                              "additional_report_info",
+                              e.target.value,
+                            )
+                          }
                           className="profile-edit-input font-medium"
                           placeholder="Additional health details..."
                         />
@@ -2239,8 +2696,12 @@ export default function ProfilePage() {
                       <div className="flex items-center gap-3">
                         <span className="text-xl">📄</span>
                         <div>
-                          <div className="font-semibold text-xs text-slate-800">Medical Report Document</div>
-                          <div className="text-[11px] text-slate-500">Verified document uploaded</div>
+                          <div className="font-semibold text-xs text-slate-800">
+                            Medical Report Document
+                          </div>
+                          <div className="text-[11px] text-slate-500">
+                            Verified document uploaded
+                          </div>
                         </div>
                       </div>
                       <a
@@ -2340,21 +2801,37 @@ export default function ProfilePage() {
                 <div className="ctitle-icon">🛡</div>Verification Status
               </div>
               <div className="verify-badges">
-                <div className={`vbadge ${profile?.phone_verified ? "" : "pending"}`}>
+                <div
+                  className={`vbadge ${profile?.phone_verified ? "" : "pending"}`}
+                >
                   <div className="vbadge-icon">📱</div>
                   <div className="vbadge-text">
                     <strong>Mobile</strong>
-                    <small className={profile?.phone_verified ? "text-sage" : "text-amber"}>
-                      {profile?.phone_verified ? "✓ Verified" : "⏳ Pending verification"}
+                    <small
+                      className={
+                        profile?.phone_verified ? "text-sage" : "text-amber"
+                      }
+                    >
+                      {profile?.phone_verified
+                        ? "✓ Verified"
+                        : "⏳ Pending verification"}
                     </small>
                   </div>
                 </div>
-                <div className={`vbadge ${profile?.email_verified ? "" : "pending"}`}>
+                <div
+                  className={`vbadge ${profile?.email_verified ? "" : "pending"}`}
+                >
                   <div className="vbadge-icon">✉️</div>
                   <div className="vbadge-text">
                     <strong>Email</strong>
-                    <small className={profile?.email_verified ? "text-sage" : "text-amber"}>
-                      {profile?.email_verified ? "✓ Verified" : "⏳ Pending verification"}
+                    <small
+                      className={
+                        profile?.email_verified ? "text-sage" : "text-amber"
+                      }
+                    >
+                      {profile?.email_verified
+                        ? "✓ Verified"
+                        : "⏳ Pending verification"}
                     </small>
                   </div>
                 </div>
@@ -2435,7 +2912,7 @@ export default function ProfilePage() {
                     {interestedPeople
                       .slice(
                         (interestedPage - 1) * interestedPerPage,
-                        interestedPage * interestedPerPage
+                        interestedPage * interestedPerPage,
                       )
                       .map((person: any, idx: number) => {
                         const personName =
@@ -2444,16 +2921,29 @@ export default function ProfilePage() {
                         const ageStr = ageNum ? `, ${ageNum}` : "";
                         const displayName = `${personName}${ageStr}`;
                         const locationVal =
-                          person.district || person.city || person.state || "Tamil Nadu";
+                          person.district ||
+                          person.city ||
+                          person.state ||
+                          "Tamil Nadu";
                         const profVal =
-                          person.profession || person.occupation || person.education || "Member";
+                          person.profession ||
+                          person.occupation ||
+                          person.education ||
+                          "Member";
                         const infoText = `${locationVal} · ${profVal}`;
 
-                        const imgUrl = Array.isArray(person.image) && person.image.length > 0
-                          ? (typeof person.image[0] === "string" ? person.image[0] : person.image[0]?.url)
-                          : (typeof person.image === "string" ? person.image : null);
+                        const imgUrl =
+                          Array.isArray(person.image) && person.image.length > 0
+                            ? typeof person.image[0] === "string"
+                              ? person.image[0]
+                              : person.image[0]?.url
+                            : typeof person.image === "string"
+                              ? person.image
+                              : null;
 
-                        const initial = (personName || "C").charAt(0).toUpperCase();
+                        const initial = (personName || "C")
+                          .charAt(0)
+                          .toUpperCase();
 
                         const gradients = [
                           "linear-gradient(135deg,#F2688C,#7C3AED)",
@@ -2463,7 +2953,8 @@ export default function ProfilePage() {
                           "linear-gradient(135deg,#EC4899,#8B5CF6)",
                         ];
                         const bgGradient = gradients[idx % gradients.length];
-                        const personId = person._id || person.id || person.customer_id;
+                        const personId =
+                          person._id || person.id || person.customer_id;
 
                         return (
                           <div
@@ -2471,9 +2962,14 @@ export default function ProfilePage() {
                             className="sim-card cursor-pointer hover:shadow-md transition-all duration-200"
                             onClick={() => {
                               if (personId) {
-                                router.push(`/portal/customer_detail?id=${personId}`);
+                                router.push(
+                                  `/portal/customer_detail?id=${personId}`,
+                                );
                               } else {
-                                showToast(`Opening ${personName}'s profile...`, "info");
+                                showToast(
+                                  `Opening ${personName}'s profile...`,
+                                  "info",
+                                );
                               }
                             }}
                           >
@@ -2484,7 +2980,9 @@ export default function ProfilePage() {
                                   alt={personName}
                                   className="w-full h-full object-cover"
                                   onError={(e) => {
-                                    (e.currentTarget as HTMLElement).style.display = "none";
+                                    (
+                                      e.currentTarget as HTMLElement
+                                    ).style.display = "none";
                                   }}
                                 />
                               </div>
@@ -2496,8 +2994,12 @@ export default function ProfilePage() {
                                 {initial}
                               </div>
                             )}
-                            <div className="sim-name font-bold text-slate-800">{displayName}</div>
-                            <div className="sim-info text-xs text-slate-500">{infoText}</div>
+                            <div className="sim-name font-bold text-slate-800">
+                              {displayName}
+                            </div>
+                            <div className="sim-info text-xs text-slate-500">
+                              {infoText}
+                            </div>
                             <div className="sim-match flex items-center gap-1 text-xs font-semibold text-rose-600">
                               <span>💖</span> Interested
                             </div>
@@ -2507,24 +3009,34 @@ export default function ProfilePage() {
                   </div>
 
                   {/* Pagination Controls */}
-                  {Math.ceil(interestedPeople.length / interestedPerPage) > 1 && (
+                  {Math.ceil(interestedPeople.length / interestedPerPage) >
+                    1 && (
                     <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100 pt-3">
                       <span className="text-xs text-slate-500 font-medium">
-                        Showing {((interestedPage - 1) * interestedPerPage) + 1} -{" "}
-                        {Math.min(interestedPage * interestedPerPage, interestedPeople.length)} of{" "}
-                        {interestedPeople.length} interested profiles
+                        Showing {(interestedPage - 1) * interestedPerPage + 1} -{" "}
+                        {Math.min(
+                          interestedPage * interestedPerPage,
+                          interestedPeople.length,
+                        )}{" "}
+                        of {interestedPeople.length} interested profiles
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
-                          onClick={() => setInterestedPage((p) => Math.max(1, p - 1))}
+                          onClick={() =>
+                            setInterestedPage((p) => Math.max(1, p - 1))
+                          }
                           disabled={interestedPage === 1}
                           className="px-2.5 py-1 text-xs rounded-lg font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
                         >
                           ← Prev
                         </button>
                         {Array.from(
-                          { length: Math.ceil(interestedPeople.length / interestedPerPage) },
-                          (_, i) => i + 1
+                          {
+                            length: Math.ceil(
+                              interestedPeople.length / interestedPerPage,
+                            ),
+                          },
+                          (_, i) => i + 1,
                         ).map((pageNum) => (
                           <button
                             key={pageNum}
@@ -2542,14 +3054,18 @@ export default function ProfilePage() {
                           onClick={() =>
                             setInterestedPage((p) =>
                               Math.min(
-                                Math.ceil(interestedPeople.length / interestedPerPage),
-                                p + 1
-                              )
+                                Math.ceil(
+                                  interestedPeople.length / interestedPerPage,
+                                ),
+                                p + 1,
+                              ),
                             )
                           }
                           disabled={
                             interestedPage ===
-                            Math.ceil(interestedPeople.length / interestedPerPage)
+                            Math.ceil(
+                              interestedPeople.length / interestedPerPage,
+                            )
                           }
                           className="px-2.5 py-1 text-xs rounded-lg font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
                         >
@@ -2562,9 +3078,12 @@ export default function ProfilePage() {
               ) : (
                 <div className="py-8 text-center bg-rose-50/40 rounded-2xl border border-rose-100 p-6">
                   <div className="text-2xl mb-1">💌</div>
-                  <p className="text-sm font-semibold text-slate-700">No Interested Profiles Yet</p>
+                  <p className="text-sm font-semibold text-slate-700">
+                    No Interested Profiles Yet
+                  </p>
                   <p className="text-xs text-slate-500 mt-1">
-                    Profiles who express interest in your profile will appear here.
+                    Profiles who express interest in your profile will appear
+                    here.
                   </p>
                 </div>
               )}
@@ -2601,14 +3120,18 @@ export default function ProfilePage() {
                           type="text"
                           placeholder="First Name"
                           value={formData.first_name || ""}
-                          onChange={(e) => handleChange("first_name", e.target.value)}
+                          onChange={(e) =>
+                            handleChange("first_name", e.target.value)
+                          }
                           className="profile-edit-input font-semibold w-1/2"
                         />
                         <input
                           type="text"
                           placeholder="Last Name"
                           value={formData.last_name || ""}
-                          onChange={(e) => handleChange("last_name", e.target.value)}
+                          onChange={(e) =>
+                            handleChange("last_name", e.target.value)
+                          }
                           className="profile-edit-input font-semibold w-1/2"
                         />
                       </div>
@@ -2671,18 +3194,24 @@ export default function ProfilePage() {
                   <div className="detail-label">Marital Status</div>
                   <div className="detail-value">
                     {!isEditing ? (
-                      profile?.maritial_status || profile?.marital_status || "N/A"
+                      profile?.maritial_status ||
+                      profile?.marital_status ||
+                      "N/A"
                     ) : (
                       <select
                         value={formData.maritial_status || ""}
-                        onChange={(e) => handleChange("maritial_status", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("maritial_status", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       >
                         <option value="">Select Status</option>
                         <option value="Never Married">Never Married</option>
                         <option value="Divorced">Divorced</option>
                         <option value="Widowed">Widowed</option>
-                        <option value="Awaiting Divorce">Awaiting Divorce</option>
+                        <option value="Awaiting Divorce">
+                          Awaiting Divorce
+                        </option>
                       </select>
                     )}
                   </div>
@@ -2696,7 +3225,9 @@ export default function ProfilePage() {
                       <input
                         type="text"
                         value={formData.mother_tongue || ""}
-                        onChange={(e) => handleChange("mother_tongue", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("mother_tongue", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -2706,8 +3237,8 @@ export default function ProfilePage() {
                   <div className="detail-label">Email</div>
                   <div className="detail-value flex flex-wrap items-center gap-2 justify-between">
                     <span>{profile?.email || "N/A"}</span>
-                    {profile?.email && (
-                      profile.email_verified ? (
+                    {profile?.email &&
+                      (profile.email_verified ? (
                         <span className="inline-flex items-center text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                           ✓ Verified
                         </span>
@@ -2718,19 +3249,20 @@ export default function ProfilePage() {
                         >
                           Verify Now
                         </button>
-                      )
-                    )}
+                      ))}
                   </div>
-                  {verifyingType === "email" && renderInlineVerification("email")}
+                  {verifyingType === "email" &&
+                    renderInlineVerification("email")}
                 </div>
                 <div className="detail-item relative">
                   <div className="detail-label">Phone Number</div>
                   <div className="detail-value flex flex-wrap items-center gap-2 justify-between">
                     <span>
-                      {profile?.phone_code || "+91"} {profile?.phone_number || "N/A"}
+                      {profile?.phone_code || "+91"}{" "}
+                      {profile?.phone_number || "N/A"}
                     </span>
-                    {profile?.phone_number && (
-                      profile.phone_verified ? (
+                    {profile?.phone_number &&
+                      (profile.phone_verified ? (
                         <span className="inline-flex items-center text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                           ✓ Verified
                         </span>
@@ -2741,10 +3273,10 @@ export default function ProfilePage() {
                         >
                           Verify Now
                         </button>
-                      )
-                    )}
+                      ))}
                   </div>
-                  {verifyingType === "phone" && renderInlineVerification("phone")}
+                  {verifyingType === "phone" &&
+                    renderInlineVerification("phone")}
                 </div>
                 <div className="detail-item">
                   <div className="detail-label">District</div>
@@ -2755,7 +3287,9 @@ export default function ProfilePage() {
                       <input
                         type="text"
                         value={formData.district || ""}
-                        onChange={(e) => handleChange("district", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("district", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -2770,7 +3304,9 @@ export default function ProfilePage() {
                       <input
                         type="text"
                         value={formData.taluk_town || ""}
-                        onChange={(e) => handleChange("taluk_town", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("taluk_town", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -2787,14 +3323,18 @@ export default function ProfilePage() {
                           type="text"
                           placeholder="State"
                           value={formData.state || ""}
-                          onChange={(e) => handleChange("state", e.target.value)}
+                          onChange={(e) =>
+                            handleChange("state", e.target.value)
+                          }
                           className="profile-edit-input font-medium w-2/3"
                         />
                         <input
                           type="text"
                           placeholder="Zipcode"
                           value={formData.zipcode || ""}
-                          onChange={(e) => handleChange("zipcode", e.target.value)}
+                          onChange={(e) =>
+                            handleChange("zipcode", e.target.value)
+                          }
                           className="profile-edit-input font-medium w-1/3"
                         />
                       </div>
@@ -2820,12 +3360,18 @@ export default function ProfilePage() {
                     ) : (
                       <select
                         value={formData.education || profile?.education || ""}
-                        onChange={(e) => handleChange("education", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("education", e.target.value)
+                        }
                         className="profile-edit-input font-semibold"
                       >
-                        <option value="">Select Highest Degree / Education</option>
+                        <option value="">
+                          Select Highest Degree / Education
+                        </option>
                         {EDUCATION_OPTIONS.map((eOpt) => (
-                          <option key={eOpt} value={eOpt}>{eOpt}</option>
+                          <option key={eOpt} value={eOpt}>
+                            {eOpt}
+                          </option>
                         ))}
                       </select>
                     )}
@@ -2839,12 +3385,16 @@ export default function ProfilePage() {
                     ) : (
                       <select
                         value={formData.profession || profile?.profession || ""}
-                        onChange={(e) => handleChange("profession", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("profession", e.target.value)
+                        }
                         className="profile-edit-input font-semibold"
                       >
                         <option value="">Select Occupation / Profession</option>
                         {PROFESSION_OPTIONS.map((p) => (
-                          <option key={p} value={p}>{p}</option>
+                          <option key={p} value={p}>
+                            {p}
+                          </option>
                         ))}
                       </select>
                     )}
@@ -2857,13 +3407,19 @@ export default function ProfilePage() {
                       profile?.annual_income || "N/A"
                     ) : (
                       <select
-                        value={formData.annual_income || profile?.annual_income || ""}
-                        onChange={(e) => handleChange("annual_income", e.target.value)}
+                        value={
+                          formData.annual_income || profile?.annual_income || ""
+                        }
+                        onChange={(e) =>
+                          handleChange("annual_income", e.target.value)
+                        }
                         className="profile-edit-input font-semibold"
                       >
                         <option value="">Select Annual Income</option>
                         {INCOME_OPTIONS.map((inc) => (
-                          <option key={inc} value={inc}>{inc}</option>
+                          <option key={inc} value={inc}>
+                            {inc}
+                          </option>
                         ))}
                       </select>
                     )}
@@ -2892,12 +3448,16 @@ export default function ProfilePage() {
                     ) : (
                       <select
                         value={formData.religion || profile?.religion || ""}
-                        onChange={(e) => handleChange("religion", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("religion", e.target.value)
+                        }
                         className="profile-edit-input font-semibold"
                       >
                         <option value="">Select Religion</option>
                         {RELIGION_OPTIONS.map((r) => (
-                          <option key={r} value={r}>{r}</option>
+                          <option key={r} value={r}>
+                            {r}
+                          </option>
                         ))}
                       </select>
                     )}
@@ -2916,7 +3476,9 @@ export default function ProfilePage() {
                       >
                         <option value="">Select Caste</option>
                         {CASTE_OPTIONS.map((c) => (
-                          <option key={c} value={c}>{c}</option>
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
                         ))}
                       </select>
                     )}
@@ -2929,13 +3491,19 @@ export default function ProfilePage() {
                       profile?.mother_tongue || "N/A"
                     ) : (
                       <select
-                        value={formData.mother_tongue || profile?.mother_tongue || ""}
-                        onChange={(e) => handleChange("mother_tongue", e.target.value)}
+                        value={
+                          formData.mother_tongue || profile?.mother_tongue || ""
+                        }
+                        onChange={(e) =>
+                          handleChange("mother_tongue", e.target.value)
+                        }
                         className="profile-edit-input font-semibold"
                       >
                         <option value="">Select Mother Tongue</option>
                         {MOTHER_TONGUE_OPTIONS.map((mt) => (
-                          <option key={mt} value={mt}>{mt}</option>
+                          <option key={mt} value={mt}>
+                            {mt}
+                          </option>
                         ))}
                       </select>
                     )}
@@ -2967,7 +3535,9 @@ export default function ProfilePage() {
                   <div className="detail-label">Diet</div>
                   <div className="detail-value">
                     {!isEditing ? (
-                      profile?.lifeStyle?.diet || profile?.diet || "Strict Vegetarian"
+                      profile?.lifeStyle?.diet ||
+                      profile?.diet ||
+                      "Strict Vegetarian"
                     ) : (
                       <input
                         type="text"
@@ -2982,12 +3552,16 @@ export default function ProfilePage() {
                   <div className="detail-label">Smoking</div>
                   <div className="detail-value">
                     {!isEditing ? (
-                      profile?.lifeStyle?.smoking || profile?.smoking || "Non-Smoker"
+                      profile?.lifeStyle?.smoking ||
+                      profile?.smoking ||
+                      "Non-Smoker"
                     ) : (
                       <input
                         type="text"
                         value={formData.smoking || ""}
-                        onChange={(e) => handleChange("smoking", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("smoking", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -2997,12 +3571,16 @@ export default function ProfilePage() {
                   <div className="detail-label">Drinking</div>
                   <div className="detail-value">
                     {!isEditing ? (
-                      profile?.lifeStyle?.drinking || profile?.drinking || "Non-Drinker"
+                      profile?.lifeStyle?.drinking ||
+                      profile?.drinking ||
+                      "Non-Drinker"
                     ) : (
                       <input
                         type="text"
                         value={formData.drinking || ""}
-                        onChange={(e) => handleChange("drinking", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("drinking", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -3012,12 +3590,16 @@ export default function ProfilePage() {
                   <div className="detail-label">Living With</div>
                   <div className="detail-value">
                     {!isEditing ? (
-                      profile?.lifeStyle?.living_with || profile?.living_with || "With Family"
+                      profile?.lifeStyle?.living_with ||
+                      profile?.living_with ||
+                      "With Family"
                     ) : (
                       <input
                         type="text"
                         value={formData.living_with || ""}
-                        onChange={(e) => handleChange("living_with", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("living_with", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -3027,12 +3609,16 @@ export default function ProfilePage() {
                   <div className="detail-label">Willing to Relocate</div>
                   <div className="detail-value">
                     {!isEditing ? (
-                      profile?.lifeStyle?.willing_to_relocate || profile?.willing_to_relocate || "Yes, TN preferred"
+                      profile?.lifeStyle?.willing_to_relocate ||
+                      profile?.willing_to_relocate ||
+                      "Yes, TN preferred"
                     ) : (
                       <input
                         type="text"
                         value={formData.willing_to_relocate || ""}
-                        onChange={(e) => handleChange("willing_to_relocate", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("willing_to_relocate", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -3042,12 +3628,16 @@ export default function ProfilePage() {
                   <div className="detail-label">Interests</div>
                   <div className="detail-value">
                     {!isEditing ? (
-                      profile?.lifeStyle?.interests || profile?.interests || "Yoga, Cooking, Trekking"
+                      profile?.lifeStyle?.interests ||
+                      profile?.interests ||
+                      "Yoga, Cooking, Trekking"
                     ) : (
                       <input
                         type="text"
                         value={formData.interests || ""}
-                        onChange={(e) => handleChange("interests", e.target.value)}
+                        onChange={(e) =>
+                          handleChange("interests", e.target.value)
+                        }
                         className="profile-edit-input font-medium"
                       />
                     )}
@@ -3063,44 +3653,111 @@ export default function ProfilePage() {
           >
             {(() => {
               const fam = profile?.familyBackground || {};
-              const fatherName = formData.father_name !== undefined ? formData.father_name : (fam.father_name || profile?.father_name || "");
-              const fatherOcc = formData.father_occupation !== undefined ? formData.father_occupation : (fam.father_occupation || profile?.father_occupation || "");
-              const motherName = formData.mother_name !== undefined ? formData.mother_name : (fam.mother_name || profile?.mother_name || "");
-              const motherOcc = formData.mother_occupation !== undefined ? formData.mother_occupation : (fam.mother_occupation || profile?.mother_occupation || "");
-              const siblings = formData.siblings !== undefined ? formData.siblings : (fam.siblings || profile?.siblings || "");
-              const siblingsDetails = formData.siblings_details !== undefined ? formData.siblings_details : (fam.siblings_details || profile?.siblings_details || "");
-              const famType = formData.family_type !== undefined ? formData.family_type : (fam.family_type || profile?.family_type || "");
-              const famTypeDetails = formData.family_type_details !== undefined ? formData.family_type_details : (fam.family_type_details || profile?.family_type_details || "");
-              const famStatus = formData.family_status !== undefined ? formData.family_status : (fam.family_status || profile?.family_status || "");
-              const famStatusDetails = formData.family_status_details !== undefined ? formData.family_status_details : (fam.family_status_details || fam.family_address || profile?.family_status_details || profile?.family_address || "");
-              const famValues = formData.family_values !== undefined ? formData.family_values : (fam.family_values || profile?.family_values || "");
-              const famValuesDetails = formData.family_values_details !== undefined ? formData.family_values_details : (fam.family_values_details || profile?.family_values_details || "");
+              const fatherName =
+                formData.father_name !== undefined
+                  ? formData.father_name
+                  : fam.father_name || profile?.father_name || "";
+              const fatherOcc =
+                formData.father_occupation !== undefined
+                  ? formData.father_occupation
+                  : fam.father_occupation || profile?.father_occupation || "";
+              const motherName =
+                formData.mother_name !== undefined
+                  ? formData.mother_name
+                  : fam.mother_name || profile?.mother_name || "";
+              const motherOcc =
+                formData.mother_occupation !== undefined
+                  ? formData.mother_occupation
+                  : fam.mother_occupation || profile?.mother_occupation || "";
+              const siblings =
+                formData.siblings !== undefined
+                  ? formData.siblings
+                  : fam.siblings || profile?.siblings || "";
+              const siblingsDetails =
+                formData.siblings_details !== undefined
+                  ? formData.siblings_details
+                  : fam.siblings_details || profile?.siblings_details || "";
+              const famType =
+                formData.family_type !== undefined
+                  ? formData.family_type
+                  : fam.family_type || profile?.family_type || "";
+              const famTypeDetails =
+                formData.family_type_details !== undefined
+                  ? formData.family_type_details
+                  : fam.family_type_details ||
+                    profile?.family_type_details ||
+                    "";
+              const famStatus =
+                formData.family_status !== undefined
+                  ? formData.family_status
+                  : fam.family_status || profile?.family_status || "";
+              const famStatusDetails =
+                formData.family_status_details !== undefined
+                  ? formData.family_status_details
+                  : fam.family_status_details ||
+                    fam.family_address ||
+                    profile?.family_status_details ||
+                    profile?.family_address ||
+                    "";
+              const famValues =
+                formData.family_values !== undefined
+                  ? formData.family_values
+                  : fam.family_values || profile?.family_values || "";
+              const famValuesDetails =
+                formData.family_values_details !== undefined
+                  ? formData.family_values_details
+                  : fam.family_values_details ||
+                    profile?.family_values_details ||
+                    "";
 
-              const nativePlace = formData.native_place !== undefined ? formData.native_place : (profile?.native_place || profile?.district || "");
-              const currentCity = formData.current_city !== undefined ? formData.current_city : (profile?.current_city || profile?.city || "");
-              const nativeTamil = formData.native_place_tamil !== undefined ? formData.native_place_tamil : (profile?.native_place_tamil || "");
-              const grewUpIn = formData.grew_up_in !== undefined ? formData.grew_up_in : (profile?.grew_up_in || "");
+              const nativePlace =
+                formData.native_place !== undefined
+                  ? formData.native_place
+                  : profile?.native_place || profile?.district || "";
+              const currentCity =
+                formData.current_city !== undefined
+                  ? formData.current_city
+                  : profile?.current_city || profile?.city || "";
+              const nativeTamil =
+                formData.native_place_tamil !== undefined
+                  ? formData.native_place_tamil
+                  : profile?.native_place_tamil || "";
+              const grewUpIn =
+                formData.grew_up_in !== undefined
+                  ? formData.grew_up_in
+                  : profile?.grew_up_in || "";
 
-              const aboutFamily = formData.about_family !== undefined ? formData.about_family : (fam.about_family || profile?.about_family || "");
-              const aboutFamilyTamil = formData.about_family_tamil !== undefined ? formData.about_family_tamil : (fam.about_family_tamil || profile?.about_family_tamil || "");
+              const aboutFamily =
+                formData.about_family !== undefined
+                  ? formData.about_family
+                  : fam.about_family || profile?.about_family || "";
+              const aboutFamilyTamil =
+                formData.about_family_tamil !== undefined
+                  ? formData.about_family_tamil
+                  : fam.about_family_tamil || profile?.about_family_tamil || "";
 
               // Multi-sibling helper state resolution
-              let rawSibList = formData.siblings_list !== undefined
-                ? formData.siblings_list
-                : (fam.siblings_list || profile?.siblings_list);
+              let rawSibList =
+                formData.siblings_list !== undefined
+                  ? formData.siblings_list
+                  : fam.siblings_list || profile?.siblings_list;
 
               if (!rawSibList && (siblings || siblingsDetails)) {
                 rawSibList = [
                   {
                     id: "1",
                     type: siblings || "Elder Brother",
-                    marital_status: siblingsDetails?.includes("Unmarried") ? "Unmarried" : "Married",
+                    marital_status: siblingsDetails?.includes("Unmarried")
+                      ? "Unmarried"
+                      : "Married",
                     occupation: siblingsDetails || "",
                   },
                 ];
               }
 
-              const currentSiblingsList: any[] = Array.isArray(rawSibList) ? rawSibList : [];
+              const currentSiblingsList: any[] = Array.isArray(rawSibList)
+                ? rawSibList
+                : [];
 
               const updateSiblingsState = (newList: any[]) => {
                 const formatSummary = (list: any[]) => {
@@ -3113,8 +3770,10 @@ export default function ProfilePage() {
                   return Object.entries(counts)
                     .map(([type, count]) => {
                       if (count === 1) return `1 ${type}`;
-                      if (type.includes("Brother")) return `${count} ${type.replace("Brother", "Brothers")}`;
-                      if (type.includes("Sister")) return `${count} ${type.replace("Sister", "Sisters")}`;
+                      if (type.includes("Brother"))
+                        return `${count} ${type.replace("Brother", "Brothers")}`;
+                      if (type.includes("Sister"))
+                        return `${count} ${type.replace("Sister", "Sisters")}`;
                       return `${count} ${type}s`;
                     })
                     .join(", ");
@@ -3151,9 +3810,13 @@ export default function ProfilePage() {
                 updateSiblingsState(newList);
               };
 
-              const handleUpdateSibling = (idx: number, field: string, value: string) => {
+              const handleUpdateSibling = (
+                idx: number,
+                field: string,
+                value: string,
+              ) => {
                 const newList = currentSiblingsList.map((sib, i) =>
-                  i === idx ? { ...sib, [field]: value } : sib
+                  i === idx ? { ...sib, [field]: value } : sib,
                 );
                 updateSiblingsState(newList);
               };
@@ -3177,8 +3840,12 @@ export default function ProfilePage() {
                         <div className="family-item-label">FATHER</div>
                         {!isEditing ? (
                           <>
-                            <div className="family-item-value">{fatherName || "-"}</div>
-                            {fatherOcc && <div className="family-item-sub">{fatherOcc}</div>}
+                            <div className="family-item-value">
+                              {fatherName || "-"}
+                            </div>
+                            {fatherOcc && (
+                              <div className="family-item-sub">{fatherOcc}</div>
+                            )}
                           </>
                         ) : (
                           <div className="flex flex-col gap-1.5 mt-1">
@@ -3186,14 +3853,21 @@ export default function ProfilePage() {
                               type="text"
                               placeholder="Father Name"
                               value={fatherName}
-                              onChange={(e) => handleChange("father_name", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("father_name", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             />
                             <input
                               type="text"
                               placeholder="Occupation / Status"
                               value={fatherOcc}
-                              onChange={(e) => handleChange("father_occupation", e.target.value)}
+                              onChange={(e) =>
+                                handleChange(
+                                  "father_occupation",
+                                  e.target.value,
+                                )
+                              }
                               className="profile-edit-input font-medium text-slate-600"
                             />
                           </div>
@@ -3206,8 +3880,12 @@ export default function ProfilePage() {
                         <div className="family-item-label">MOTHER</div>
                         {!isEditing ? (
                           <>
-                            <div className="family-item-value">{motherName || "-"}</div>
-                            {motherOcc && <div className="family-item-sub">{motherOcc}</div>}
+                            <div className="family-item-value">
+                              {motherName || "-"}
+                            </div>
+                            {motherOcc && (
+                              <div className="family-item-sub">{motherOcc}</div>
+                            )}
                           </>
                         ) : (
                           <div className="flex flex-col gap-1.5 mt-1">
@@ -3215,14 +3893,21 @@ export default function ProfilePage() {
                               type="text"
                               placeholder="Mother Name"
                               value={motherName}
-                              onChange={(e) => handleChange("mother_name", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("mother_name", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             />
                             <input
                               type="text"
                               placeholder="Occupation / Status"
                               value={motherOcc}
-                              onChange={(e) => handleChange("mother_occupation", e.target.value)}
+                              onChange={(e) =>
+                                handleChange(
+                                  "mother_occupation",
+                                  e.target.value,
+                                )
+                              }
                               className="profile-edit-input font-medium text-slate-600"
                             />
                           </div>
@@ -3244,32 +3929,40 @@ export default function ProfilePage() {
                           <>
                             {currentSiblingsList.length > 0 ? (
                               <div className="flex flex-col gap-1.5 mt-1">
-                                {currentSiblingsList.map((sib: any, idx: number) => (
-                                  <div
-                                    key={sib.id || idx}
-                                    className="bg-violet-50/70 border border-violet-200 p-1.5 rounded-lg text-xs flex items-center gap-2"
-                                  >
-                                    <span className="text-sm">
-                                      {sib.type?.includes("Sister") ? "👧" : "👦"}
-                                    </span>
-                                    <div>
-                                      <div className="font-semibold text-slate-800 text-[11px]">
-                                        {sib.type || "Sibling"}
-                                      </div>
-                                      <div className="text-[10px] text-slate-500 font-medium">
-                                        {[sib.marital_status, sib.occupation]
-                                          .filter(Boolean)
-                                          .join(" · ")}
+                                {currentSiblingsList.map(
+                                  (sib: any, idx: number) => (
+                                    <div
+                                      key={sib.id || idx}
+                                      className="bg-violet-50/70 border border-violet-200 p-1.5 rounded-lg text-xs flex items-center gap-2"
+                                    >
+                                      <span className="text-sm">
+                                        {sib.type?.includes("Sister")
+                                          ? "👧"
+                                          : "👦"}
+                                      </span>
+                                      <div>
+                                        <div className="font-semibold text-slate-800 text-[11px]">
+                                          {sib.type || "Sibling"}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 font-medium">
+                                          {[sib.marital_status, sib.occupation]
+                                            .filter(Boolean)
+                                            .join(" · ")}
+                                        </div>
                                       </div>
                                     </div>
-                                  </div>
-                                ))}
+                                  ),
+                                )}
                               </div>
                             ) : (
                               <>
-                                <div className="family-item-value">{siblings || "No Siblings"}</div>
+                                <div className="family-item-value">
+                                  {siblings || "No Siblings"}
+                                </div>
                                 {siblingsDetails && (
-                                  <div className="family-item-sub">{siblingsDetails}</div>
+                                  <div className="family-item-sub">
+                                    {siblingsDetails}
+                                  </div>
                                 )}
                               </>
                             )}
@@ -3281,59 +3974,87 @@ export default function ProfilePage() {
                                 No siblings added yet.
                               </div>
                             ) : (
-                              currentSiblingsList.map((sib: any, index: number) => (
-                                <div
-                                  key={sib.id || index}
-                                  className="p-2 bg-violet-50/90 border border-violet-200 rounded-lg flex flex-col gap-1.5 relative group"
-                                >
-                                  <div className="flex items-center justify-between gap-1">
-                                    <span className="text-[10px] font-bold text-violet-700 uppercase tracking-wider">
-                                      Sibling #{index + 1}
-                                    </span>
-                                    <button
-                                      type="button"
-                                      onClick={() => handleRemoveSibling(index)}
-                                      className="text-rose-600 hover:text-rose-800 text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 transition-colors"
-                                      title="Remove Sibling"
-                                    >
-                                      ✕ Delete
-                                    </button>
-                                  </div>
-                                  <div className="grid grid-cols-2 gap-1">
-                                    <select
-                                      value={sib.type || "Elder Brother"}
+                              currentSiblingsList.map(
+                                (sib: any, index: number) => (
+                                  <div
+                                    key={sib.id || index}
+                                    className="p-2 bg-violet-50/90 border border-violet-200 rounded-lg flex flex-col gap-1.5 relative group"
+                                  >
+                                    <div className="flex items-center justify-between gap-1">
+                                      <span className="text-[10px] font-bold text-violet-700 uppercase tracking-wider">
+                                        Sibling #{index + 1}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleRemoveSibling(index)
+                                        }
+                                        className="text-rose-600 hover:text-rose-800 text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 transition-colors"
+                                        title="Remove Sibling"
+                                      >
+                                        ✕ Delete
+                                      </button>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-1">
+                                      <select
+                                        value={sib.type || "Elder Brother"}
+                                        onChange={(e) =>
+                                          handleUpdateSibling(
+                                            index,
+                                            "type",
+                                            e.target.value,
+                                          )
+                                        }
+                                        className="profile-edit-input font-semibold !p-1 text-[11px]"
+                                      >
+                                        <option value="Elder Brother">
+                                          Elder Brother
+                                        </option>
+                                        <option value="Younger Brother">
+                                          Younger Brother
+                                        </option>
+                                        <option value="Elder Sister">
+                                          Elder Sister
+                                        </option>
+                                        <option value="Younger Sister">
+                                          Younger Sister
+                                        </option>
+                                      </select>
+                                      <select
+                                        value={
+                                          sib.marital_status || "Unmarried"
+                                        }
+                                        onChange={(e) =>
+                                          handleUpdateSibling(
+                                            index,
+                                            "marital_status",
+                                            e.target.value,
+                                          )
+                                        }
+                                        className="profile-edit-input font-semibold !p-1 text-[11px]"
+                                      >
+                                        <option value="Unmarried">
+                                          Unmarried
+                                        </option>
+                                        <option value="Married">Married</option>
+                                      </select>
+                                    </div>
+                                    <input
+                                      type="text"
+                                      placeholder="Occupation / Details"
+                                      value={sib.occupation || ""}
                                       onChange={(e) =>
-                                        handleUpdateSibling(index, "type", e.target.value)
+                                        handleUpdateSibling(
+                                          index,
+                                          "occupation",
+                                          e.target.value,
+                                        )
                                       }
-                                      className="profile-edit-input font-semibold !p-1 text-[11px]"
-                                    >
-                                      <option value="Elder Brother">Elder Brother</option>
-                                      <option value="Younger Brother">Younger Brother</option>
-                                      <option value="Elder Sister">Elder Sister</option>
-                                      <option value="Younger Sister">Younger Sister</option>
-                                    </select>
-                                    <select
-                                      value={sib.marital_status || "Unmarried"}
-                                      onChange={(e) =>
-                                        handleUpdateSibling(index, "marital_status", e.target.value)
-                                      }
-                                      className="profile-edit-input font-semibold !p-1 text-[11px]"
-                                    >
-                                      <option value="Unmarried">Unmarried</option>
-                                      <option value="Married">Married</option>
-                                    </select>
+                                      className="profile-edit-input font-medium !p-1 text-[11px]"
+                                    />
                                   </div>
-                                  <input
-                                    type="text"
-                                    placeholder="Occupation / Details"
-                                    value={sib.occupation || ""}
-                                    onChange={(e) =>
-                                      handleUpdateSibling(index, "occupation", e.target.value)
-                                    }
-                                    className="profile-edit-input font-medium !p-1 text-[11px]"
-                                  />
-                                </div>
-                              ))
+                                ),
+                              )
                             )}
                             <button
                               type="button"
@@ -3352,26 +4073,43 @@ export default function ProfilePage() {
                         <div className="family-item-label">FAMILY TYPE</div>
                         {!isEditing ? (
                           <>
-                            <div className="family-item-value">{famType || "-"}</div>
-                            {famTypeDetails && <div className="family-item-sub">{famTypeDetails}</div>}
+                            <div className="family-item-value">
+                              {famType || "-"}
+                            </div>
+                            {famTypeDetails && (
+                              <div className="family-item-sub">
+                                {famTypeDetails}
+                              </div>
+                            )}
                           </>
                         ) : (
                           <div className="flex flex-col gap-1.5 mt-1">
                             <select
                               value={famType}
-                              onChange={(e) => handleChange("family_type", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("family_type", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             >
                               <option value="">Select Family Type</option>
-                              <option value="Nuclear Family">Nuclear Family</option>
+                              <option value="Nuclear Family">
+                                Nuclear Family
+                              </option>
                               <option value="Joint Family">Joint Family</option>
-                              <option value="Extended Family">Extended Family</option>
+                              <option value="Extended Family">
+                                Extended Family
+                              </option>
                             </select>
                             <input
                               type="text"
                               placeholder="Family Type Details"
                               value={famTypeDetails}
-                              onChange={(e) => handleChange("family_type_details", e.target.value)}
+                              onChange={(e) =>
+                                handleChange(
+                                  "family_type_details",
+                                  e.target.value,
+                                )
+                              }
                               className="profile-edit-input font-medium text-slate-600"
                             />
                           </div>
@@ -3384,27 +4122,44 @@ export default function ProfilePage() {
                         <div className="family-item-label">FAMILY STATUS</div>
                         {!isEditing ? (
                           <>
-                            <div className="family-item-value">{famStatus || "-"}</div>
-                            {famStatusDetails && <div className="family-item-sub">{famStatusDetails}</div>}
+                            <div className="family-item-value">
+                              {famStatus || "-"}
+                            </div>
+                            {famStatusDetails && (
+                              <div className="family-item-sub">
+                                {famStatusDetails}
+                              </div>
+                            )}
                           </>
                         ) : (
                           <div className="flex flex-col gap-1.5 mt-1">
                             <select
                               value={famStatus}
-                              onChange={(e) => handleChange("family_status", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("family_status", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             >
                               <option value="">Select Family Status</option>
-                              <option value="Upper Middle Class">Upper Middle Class</option>
+                              <option value="Upper Middle Class">
+                                Upper Middle Class
+                              </option>
                               <option value="Middle Class">Middle Class</option>
-                              <option value="Upper Class / Wealthy">Upper Class / Wealthy</option>
+                              <option value="Upper Class / Wealthy">
+                                Upper Class / Wealthy
+                              </option>
                               <option value="Affluent">Affluent</option>
                             </select>
                             <input
                               type="text"
                               placeholder="Location / House Details"
                               value={famStatusDetails}
-                              onChange={(e) => handleChange("family_status_details", e.target.value)}
+                              onChange={(e) =>
+                                handleChange(
+                                  "family_status_details",
+                                  e.target.value,
+                                )
+                              }
                               className="profile-edit-input font-medium text-slate-600"
                             />
                           </div>
@@ -3417,14 +4172,22 @@ export default function ProfilePage() {
                         <div className="family-item-label">FAMILY VALUES</div>
                         {!isEditing ? (
                           <>
-                            <div className="family-item-value">{famValues || "-"}</div>
-                            {famValuesDetails && <div className="family-item-sub">{famValuesDetails}</div>}
+                            <div className="family-item-value">
+                              {famValues || "-"}
+                            </div>
+                            {famValuesDetails && (
+                              <div className="family-item-sub">
+                                {famValuesDetails}
+                              </div>
+                            )}
                           </>
                         ) : (
                           <div className="flex flex-col gap-1.5 mt-1">
                             <select
                               value={famValues}
-                              onChange={(e) => handleChange("family_values", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("family_values", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             >
                               <option value="">Select Family Values</option>
@@ -3437,7 +4200,12 @@ export default function ProfilePage() {
                               type="text"
                               placeholder="Family Values Details"
                               value={famValuesDetails}
-                              onChange={(e) => handleChange("family_values_details", e.target.value)}
+                              onChange={(e) =>
+                                handleChange(
+                                  "family_values_details",
+                                  e.target.value,
+                                )
+                              }
                               className="profile-edit-input font-medium text-slate-600"
                             />
                           </div>
@@ -3465,7 +4233,9 @@ export default function ProfilePage() {
                               type="text"
                               placeholder="Native Place"
                               value={nativePlace}
-                              onChange={(e) => handleChange("native_place", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("native_place", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             />
                           )}
@@ -3481,7 +4251,9 @@ export default function ProfilePage() {
                               type="text"
                               placeholder="Current City"
                               value={currentCity}
-                              onChange={(e) => handleChange("current_city", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("current_city", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             />
                           )}
@@ -3500,7 +4272,12 @@ export default function ProfilePage() {
                               type="text"
                               placeholder="Native Place (Tamil)"
                               value={nativeTamil}
-                              onChange={(e) => handleChange("native_place_tamil", e.target.value)}
+                              onChange={(e) =>
+                                handleChange(
+                                  "native_place_tamil",
+                                  e.target.value,
+                                )
+                              }
                               className="profile-edit-input font-semibold"
                               style={{ fontFamily: "var(--font-tamil)" }}
                             />
@@ -3517,7 +4294,9 @@ export default function ProfilePage() {
                               type="text"
                               placeholder="Grew Up In"
                               value={grewUpIn}
-                              onChange={(e) => handleChange("grew_up_in", e.target.value)}
+                              onChange={(e) =>
+                                handleChange("grew_up_in", e.target.value)
+                              }
                               className="profile-edit-input font-semibold"
                             />
                           )}
@@ -3536,12 +4315,16 @@ export default function ProfilePage() {
                     </div>
                     {!isEditing ? (
                       <>
-                        {aboutFamily && <p className="about-text">{aboutFamily}</p>}
+                        {aboutFamily && (
+                          <p className="about-text">{aboutFamily}</p>
+                        )}
                         {aboutFamilyTamil && (
                           <p className="about-text-tamil">{aboutFamilyTamil}</p>
                         )}
                         {!aboutFamily && !aboutFamilyTamil && (
-                          <p className="text-xs text-slate-400 font-medium">-</p>
+                          <p className="text-xs text-slate-400 font-medium">
+                            -
+                          </p>
                         )}
                       </>
                     ) : (
@@ -3554,7 +4337,9 @@ export default function ProfilePage() {
                             rows={3}
                             placeholder="Write about your family..."
                             value={aboutFamily}
-                            onChange={(e) => handleChange("about_family", e.target.value)}
+                            onChange={(e) =>
+                              handleChange("about_family", e.target.value)
+                            }
                             className="profile-edit-input font-medium"
                           />
                         </div>
@@ -3566,7 +4351,9 @@ export default function ProfilePage() {
                             rows={3}
                             placeholder="உங்கள் குடும்பத்தைப் பற்றி தமிழில் எழுதுங்கள்..."
                             value={aboutFamilyTamil}
-                            onChange={(e) => handleChange("about_family_tamil", e.target.value)}
+                            onChange={(e) =>
+                              handleChange("about_family_tamil", e.target.value)
+                            }
                             className="profile-edit-input font-medium"
                             style={{ fontFamily: "var(--font-tamil)" }}
                           />
@@ -3585,25 +4372,62 @@ export default function ProfilePage() {
           >
             {(() => {
               const pref = profile?.partnerPreferencesDetails || {};
-              const ageRange = pref.age_range || profile?.pref_age_range || "27 – 33 yrs";
-              const ageFlex = pref.age_flexible || profile?.pref_age_flexible || "flexible";
-              const height = pref.height || profile?.pref_height || "5'7\" and above";
-              const marital = pref.marital_status || profile?.pref_marital_status || "Never Married preferred";
+              const ageRange =
+                pref.age_range || profile?.pref_age_range || "27 – 33 yrs";
+              const ageFlex =
+                pref.age_flexible || profile?.pref_age_flexible || "flexible";
+              const height =
+                pref.height || profile?.pref_height || "5'7\" and above";
+              const marital =
+                pref.marital_status ||
+                profile?.pref_marital_status ||
+                "Never Married preferred";
               const diet = pref.diet || profile?.pref_diet || "Vegetarian only";
-              const smoking = pref.smoking || profile?.pref_smoking || "Non-Smoker";
-              const drinking = pref.drinking || profile?.pref_drinking || "Non-Drinker preferred";
-              const drinkingFlex = pref.drinking_flexible || profile?.pref_drinking_flexible || "flexible";
-              const edu = pref.education || profile?.pref_education || "Graduate & above";
-              const occ = pref.occupation || profile?.pref_occupation || "Any professional field";
-              const income = pref.income || profile?.pref_income || "₹8L+ per year";
-              const religion = pref.religion || profile?.pref_religion || "Hindu preferred";
-              const caste = pref.caste || profile?.pref_caste || "Tamil Brahmin preferred";
-              const casteOpen = pref.caste_open || profile?.pref_caste_open || "open";
-              const location = pref.location || profile?.pref_location || "Tamil Nadu or willing to relocate";
-              const livingSetup = pref.living_setup || profile?.pref_living_setup || "Open to joint or nuclear family";
-              const values = pref.values || profile?.pref_values || "Family-oriented, respectful, grounded";
-              const personality = pref.personality || profile?.pref_personality || "Honest, emotionally mature, ambitious";
-              const overview = pref.overview || profile?.partnerPreferencesDetails?.overview || profile?.partner_preference || "Like we mentioned before, your values often inform your dating preferences – someone religious isn't likely to want to date an atheist, for instance";
+              const smoking =
+                pref.smoking || profile?.pref_smoking || "Non-Smoker";
+              const drinking =
+                pref.drinking ||
+                profile?.pref_drinking ||
+                "Non-Drinker preferred";
+              const drinkingFlex =
+                pref.drinking_flexible ||
+                profile?.pref_drinking_flexible ||
+                "flexible";
+              const edu =
+                pref.education || profile?.pref_education || "Graduate & above";
+              const occ =
+                pref.occupation ||
+                profile?.pref_occupation ||
+                "Any professional field";
+              const income =
+                pref.income || profile?.pref_income || "₹8L+ per year";
+              const religion =
+                pref.religion || profile?.pref_religion || "Hindu preferred";
+              const caste =
+                pref.caste || profile?.pref_caste || "Tamil Brahmin preferred";
+              const casteOpen =
+                pref.caste_open || profile?.pref_caste_open || "open";
+              const location =
+                pref.location ||
+                profile?.pref_location ||
+                "Tamil Nadu or willing to relocate";
+              const livingSetup =
+                pref.living_setup ||
+                profile?.pref_living_setup ||
+                "Open to joint or nuclear family";
+              const values =
+                pref.values ||
+                profile?.pref_values ||
+                "Family-oriented, respectful, grounded";
+              const personality =
+                pref.personality ||
+                profile?.pref_personality ||
+                "Honest, emotionally mature, ambitious";
+              const overview =
+                pref.overview ||
+                profile?.partnerPreferencesDetails?.overview ||
+                profile?.partner_preference ||
+                "Like we mentioned before, your values often inform your dating preferences – someone religious isn't likely to want to date an atheist, for instance";
 
               return (
                 <>
@@ -3620,17 +4444,28 @@ export default function ProfilePage() {
                         {!isEditing ? (
                           <>
                             <span className="pref-pill">{ageRange}</span>
-                            {ageFlex && <span className="pref-flex">{ageFlex}</span>}
+                            {ageFlex && (
+                              <span className="pref-flex">{ageFlex}</span>
+                            )}
                           </>
                         ) : (
                           <select
-                            value={formData.pref_age_range || pref.age_range || profile?.pref_age_range || ""}
-                            onChange={(e) => handleChange("pref_age_range", e.target.value)}
+                            value={
+                              formData.pref_age_range ||
+                              pref.age_range ||
+                              profile?.pref_age_range ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_age_range", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Age Range</option>
                             {PREF_AGE_RANGE_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3644,13 +4479,22 @@ export default function ProfilePage() {
                           <span className="pref-pill">{height}</span>
                         ) : (
                           <select
-                            value={formData.pref_height || pref.height || profile?.pref_height || ""}
-                            onChange={(e) => handleChange("pref_height", e.target.value)}
+                            value={
+                              formData.pref_height ||
+                              pref.height ||
+                              profile?.pref_height ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_height", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Height Expectation</option>
                             {PREF_HEIGHT_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3664,13 +4508,25 @@ export default function ProfilePage() {
                           marital
                         ) : (
                           <select
-                            value={formData.pref_marital_status || pref.marital_status || profile?.pref_marital_status || ""}
-                            onChange={(e) => handleChange("pref_marital_status", e.target.value)}
+                            value={
+                              formData.pref_marital_status ||
+                              pref.marital_status ||
+                              profile?.pref_marital_status ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange(
+                                "pref_marital_status",
+                                e.target.value,
+                              )
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Marital Preference</option>
                             {PREF_MARITAL_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3684,13 +4540,22 @@ export default function ProfilePage() {
                           diet
                         ) : (
                           <select
-                            value={formData.pref_diet || pref.diet || profile?.pref_diet || ""}
-                            onChange={(e) => handleChange("pref_diet", e.target.value)}
+                            value={
+                              formData.pref_diet ||
+                              pref.diet ||
+                              profile?.pref_diet ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_diet", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Diet Preference</option>
                             {PREF_DIET_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3704,13 +4569,22 @@ export default function ProfilePage() {
                           smoking
                         ) : (
                           <select
-                            value={formData.pref_smoking || pref.smoking || profile?.pref_smoking || ""}
-                            onChange={(e) => handleChange("pref_smoking", e.target.value)}
+                            value={
+                              formData.pref_smoking ||
+                              pref.smoking ||
+                              profile?.pref_smoking ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_smoking", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Smoking Preference</option>
                             {PREF_SMOKING_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3723,17 +4597,28 @@ export default function ProfilePage() {
                         {!isEditing ? (
                           <>
                             {drinking}{" "}
-                            {drinkingFlex && <span className="pref-flex">{drinkingFlex}</span>}
+                            {drinkingFlex && (
+                              <span className="pref-flex">{drinkingFlex}</span>
+                            )}
                           </>
                         ) : (
                           <select
-                            value={formData.pref_drinking || pref.drinking || profile?.pref_drinking || ""}
-                            onChange={(e) => handleChange("pref_drinking", e.target.value)}
+                            value={
+                              formData.pref_drinking ||
+                              pref.drinking ||
+                              profile?.pref_drinking ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_drinking", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Drinking Preference</option>
                             {PREF_DRINKING_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3749,13 +4634,24 @@ export default function ProfilePage() {
                           edu
                         ) : (
                           <select
-                            value={formData.pref_education || pref.education || profile?.pref_education || ""}
-                            onChange={(e) => handleChange("pref_education", e.target.value)}
+                            value={
+                              formData.pref_education ||
+                              pref.education ||
+                              profile?.pref_education ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_education", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
-                            <option value="">Select Education Preference</option>
+                            <option value="">
+                              Select Education Preference
+                            </option>
                             {PREF_EDUCATION_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3769,13 +4665,24 @@ export default function ProfilePage() {
                           occ
                         ) : (
                           <select
-                            value={formData.pref_occupation || pref.occupation || profile?.pref_occupation || ""}
-                            onChange={(e) => handleChange("pref_occupation", e.target.value)}
+                            value={
+                              formData.pref_occupation ||
+                              pref.occupation ||
+                              profile?.pref_occupation ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_occupation", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
-                            <option value="">Select Occupation Preference</option>
+                            <option value="">
+                              Select Occupation Preference
+                            </option>
                             {PREF_OCCUPATION_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3789,20 +4696,31 @@ export default function ProfilePage() {
                           <span className="pref-pill">{income}</span>
                         ) : (
                           <select
-                            value={formData.pref_income || pref.income || profile?.pref_income || ""}
-                            onChange={(e) => handleChange("pref_income", e.target.value)}
+                            value={
+                              formData.pref_income ||
+                              pref.income ||
+                              profile?.pref_income ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_income", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Income Preference</option>
                             {PREF_INCOME_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
                       </div>
                     </div>
 
-                    <div className="pref-section-label">Religion & Community</div>
+                    <div className="pref-section-label">
+                      Religion & Community
+                    </div>
                     <div className="pref-row">
                       <div className="pref-icon">🛕</div>
                       <div className="pref-label">Religion</div>
@@ -3811,13 +4729,22 @@ export default function ProfilePage() {
                           religion
                         ) : (
                           <select
-                            value={formData.pref_religion || pref.religion || profile?.pref_religion || ""}
-                            onChange={(e) => handleChange("pref_religion", e.target.value)}
+                            value={
+                              formData.pref_religion ||
+                              pref.religion ||
+                              profile?.pref_religion ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_religion", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Religion Preference</option>
                             {PREF_RELIGION_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3830,17 +4757,28 @@ export default function ProfilePage() {
                         {!isEditing ? (
                           <>
                             {caste}{" "}
-                            {casteOpen && <span className="pref-flex">{casteOpen}</span>}
+                            {casteOpen && (
+                              <span className="pref-flex">{casteOpen}</span>
+                            )}
                           </>
                         ) : (
                           <select
-                            value={formData.pref_caste || pref.caste || profile?.pref_caste || ""}
-                            onChange={(e) => handleChange("pref_caste", e.target.value)}
+                            value={
+                              formData.pref_caste ||
+                              pref.caste ||
+                              profile?.pref_caste ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_caste", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Caste Preference</option>
                             {PREF_CASTE_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
@@ -3854,20 +4792,31 @@ export default function ProfilePage() {
                           location
                         ) : (
                           <select
-                            value={formData.pref_location || pref.location || profile?.pref_location || ""}
-                            onChange={(e) => handleChange("pref_location", e.target.value)}
+                            value={
+                              formData.pref_location ||
+                              pref.location ||
+                              profile?.pref_location ||
+                              ""
+                            }
+                            onChange={(e) =>
+                              handleChange("pref_location", e.target.value)
+                            }
                             className="profile-edit-input font-semibold"
                           >
                             <option value="">Select Location Preference</option>
                             {PREF_LOCATION_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>{opt}</option>
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
                             ))}
                           </select>
                         )}
                       </div>
                     </div>
 
-                    <div className="pref-section-label">Personality & Lifestyle</div>
+                    <div className="pref-section-label">
+                      Personality & Lifestyle
+                    </div>
                     <div className="pref-row">
                       <div className="pref-icon">🏠</div>
                       <div className="pref-label">Living Setup</div>
@@ -3878,7 +4827,9 @@ export default function ProfilePage() {
                           <input
                             type="text"
                             value={formData.pref_living_setup || ""}
-                            onChange={(e) => handleChange("pref_living_setup", e.target.value)}
+                            onChange={(e) =>
+                              handleChange("pref_living_setup", e.target.value)
+                            }
                             className="profile-edit-input font-medium"
                           />
                         )}
@@ -3894,7 +4845,9 @@ export default function ProfilePage() {
                           <input
                             type="text"
                             value={formData.pref_values || ""}
-                            onChange={(e) => handleChange("pref_values", e.target.value)}
+                            onChange={(e) =>
+                              handleChange("pref_values", e.target.value)
+                            }
                             className="profile-edit-input font-medium"
                           />
                         )}
@@ -3910,7 +4863,9 @@ export default function ProfilePage() {
                           <input
                             type="text"
                             value={formData.pref_personality || ""}
-                            onChange={(e) => handleChange("pref_personality", e.target.value)}
+                            onChange={(e) =>
+                              handleChange("pref_personality", e.target.value)
+                            }
                             className="profile-edit-input font-medium"
                           />
                         )}
@@ -3924,7 +4879,8 @@ export default function ProfilePage() {
                   >
                     <div className="content-card-title flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <div className="ctitle-icon">💬</div>Partner Preferences Overview
+                        <div className="ctitle-icon">💬</div>Partner Preferences
+                        Overview
                       </div>
                       {isCustomer && !isEditing && (
                         <button
@@ -3936,9 +4892,7 @@ export default function ProfilePage() {
                       )}
                     </div>
                     {!isEditing ? (
-                      <p className="about-text">
-                        "{overview}"
-                      </p>
+                      <p className="about-text">"{overview}"</p>
                     ) : (
                       <div className="mt-1">
                         <label className="block text-[11px] font-bold text-violet-600 uppercase tracking-wider mb-1.5">
@@ -3946,7 +4900,11 @@ export default function ProfilePage() {
                         </label>
                         <textarea
                           rows={4}
-                          value={formData.pref_overview !== undefined ? formData.pref_overview : overview}
+                          value={
+                            formData.pref_overview !== undefined
+                              ? formData.pref_overview
+                              : overview
+                          }
                           onChange={(e) => {
                             handleChange("pref_overview", e.target.value);
                             handleChange("partner_preference", e.target.value);
@@ -3972,7 +4930,9 @@ export default function ProfilePage() {
                   <div className="ctitle-icon">📷</div>Profile Photos
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-slate-400 font-medium">Max 3 photos</span>
+                  <span className="text-xs text-slate-400 font-medium">
+                    Max 3 photos
+                  </span>
                   <button
                     onClick={handleSaveInlineProfile}
                     className="px-4 py-1.5 bg-violet-600 hover:bg-violet-700 text-white font-semibold text-xs rounded-xl shadow-sm active:scale-95 transition flex items-center gap-1.5"
@@ -3993,7 +4953,10 @@ export default function ProfilePage() {
 
               <div className="photos-grid">
                 {casualPhotos.map((url, idx) => (
-                  <div key={idx} className="photo-slot relative group overflow-hidden border border-slate-200 shadow-sm rounded-xl">
+                  <div
+                    key={idx}
+                    className="photo-slot relative group overflow-hidden border border-slate-200 shadow-sm rounded-xl"
+                  >
                     <img
                       src={url}
                       alt={`Profile photo ${idx + 1}`}
@@ -4001,7 +4964,8 @@ export default function ProfilePage() {
                     />
                     {idx === 0 ? (
                       <span className="absolute top-2 left-2 text-[10px] bg-amber-500 text-white font-bold px-2 py-0.5 rounded shadow flex items-center gap-1">
-                        <Star className="h-3 w-3 fill-white text-white" /> Default
+                        <Star className="h-3 w-3 fill-white text-white" />{" "}
+                        Default
                       </span>
                     ) : (
                       <button
@@ -4022,7 +4986,10 @@ export default function ProfilePage() {
                         setCasualPhotos((prev) =>
                           prev.filter((_, i) => i !== idx),
                         );
-                        showToast("Photo removed. Click Save Photo Changes to apply.", "info");
+                        showToast(
+                          "Photo removed. Click Save Photo Changes to apply.",
+                          "info",
+                        );
                       }}
                       title="Delete Photo"
                     >
@@ -4038,7 +5005,9 @@ export default function ProfilePage() {
                     onClick={triggerPhotoUpload}
                   >
                     <div className="photo-av text-violet-600">＋</div>
-                    <div className="photo-label text-violet-700 font-semibold">Add Photo</div>
+                    <div className="photo-label text-violet-700 font-semibold">
+                      Add Photo
+                    </div>
                   </div>
                 )}
               </div>
@@ -4046,7 +5015,9 @@ export default function ProfilePage() {
               <div className="photos-note">
                 <div className="photos-note-icon">💡</div>
                 <p>
-                  You can upload up to 3 profile photos. High quality photos get 3× more connection requests. Click <strong>Save Photo Changes</strong> after uploading.
+                  You can upload up to 3 profile photos. High quality photos get
+                  3× more connection requests. Click{" "}
+                  <strong>Save Photo Changes</strong> after uploading.
                 </p>
               </div>
             </div>
@@ -4077,7 +5048,10 @@ export default function ProfilePage() {
               <div className="flex flex-wrap gap-4">
                 {/* Uploaded Family Photo */}
                 {familyPhotos.map((url, idx) => (
-                  <div key={idx} className="relative w-44 h-60 rounded-2xl border-2 border-slate-200 overflow-hidden group bg-slate-50 shadow-sm">
+                  <div
+                    key={idx}
+                    className="relative w-44 h-60 rounded-2xl border-2 border-slate-200 overflow-hidden group bg-slate-50 shadow-sm"
+                  >
                     <img
                       src={url}
                       alt={`Family photo ${idx + 1}`}
@@ -4150,7 +5124,13 @@ export default function ProfilePage() {
                     </>
                   ) : (
                     <select
-                      value={formData.star !== undefined ? formData.star : (profile?.horoscopeDetails?.star || profile?.star || "")}
+                      value={
+                        formData.star !== undefined
+                          ? formData.star
+                          : profile?.horoscopeDetails?.star ||
+                            profile?.star ||
+                            ""
+                      }
                       onChange={(e) => handleChange("star", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                     >
@@ -4178,7 +5158,13 @@ export default function ProfilePage() {
                     </>
                   ) : (
                     <select
-                      value={formData.rasi !== undefined ? formData.rasi : (profile?.horoscopeDetails?.rasi || profile?.rasi || "")}
+                      value={
+                        formData.rasi !== undefined
+                          ? formData.rasi
+                          : profile?.horoscopeDetails?.rasi ||
+                            profile?.rasi ||
+                            ""
+                      }
                       onChange={(e) => handleChange("rasi", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                     >
@@ -4198,15 +5184,25 @@ export default function ProfilePage() {
                       <div className="horo-value">
                         {getHoroVal(profile, formData, "lagnam") || "-"}
                       </div>
-                      {getRasiTamil(getHoroVal(profile, formData, "lagnam")) && (
+                      {getRasiTamil(
+                        getHoroVal(profile, formData, "lagnam"),
+                      ) && (
                         <div className="horo-value-tamil">
-                          {getRasiTamil(getHoroVal(profile, formData, "lagnam"))}
+                          {getRasiTamil(
+                            getHoroVal(profile, formData, "lagnam"),
+                          )}
                         </div>
                       )}
                     </>
                   ) : (
                     <select
-                      value={formData.lagnam !== undefined ? formData.lagnam : (profile?.horoscopeDetails?.lagnam || profile?.lagnam || "")}
+                      value={
+                        formData.lagnam !== undefined
+                          ? formData.lagnam
+                          : profile?.horoscopeDetails?.lagnam ||
+                            profile?.lagnam ||
+                            ""
+                      }
                       onChange={(e) => handleChange("lagnam", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                     >
@@ -4230,7 +5226,13 @@ export default function ProfilePage() {
                   ) : (
                     <input
                       type="text"
-                      value={formData.gothram !== undefined ? formData.gothram : (profile?.horoscopeDetails?.gothram || profile?.gothram || "")}
+                      value={
+                        formData.gothram !== undefined
+                          ? formData.gothram
+                          : profile?.horoscopeDetails?.gothram ||
+                            profile?.gothram ||
+                            ""
+                      }
                       onChange={(e) => handleChange("gothram", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                       placeholder="Gothram"
@@ -4246,7 +5248,11 @@ export default function ProfilePage() {
                   ) : (
                     <input
                       type="date"
-                      value={formData.dob !== undefined ? formData.dob : (profile?.horoscopeDetails?.dob || profile?.dob || "")}
+                      value={
+                        formData.dob !== undefined
+                          ? formData.dob
+                          : profile?.horoscopeDetails?.dob || profile?.dob || ""
+                      }
                       onChange={(e) => handleChange("dob", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                     />
@@ -4268,7 +5274,11 @@ export default function ProfilePage() {
                   ) : (
                     <input
                       type="text"
-                      value={formData.tob !== undefined ? formData.tob : (profile?.horoscopeDetails?.tob || profile?.tob || "")}
+                      value={
+                        formData.tob !== undefined
+                          ? formData.tob
+                          : profile?.horoscopeDetails?.tob || profile?.tob || ""
+                      }
                       onChange={(e) => handleChange("tob", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                       placeholder="e.g. 06:34 AM"
@@ -4291,7 +5301,11 @@ export default function ProfilePage() {
                   ) : (
                     <input
                       type="text"
-                      value={formData.pob !== undefined ? formData.pob : (profile?.horoscopeDetails?.pob || profile?.pob || "")}
+                      value={
+                        formData.pob !== undefined
+                          ? formData.pob
+                          : profile?.horoscopeDetails?.pob || profile?.pob || ""
+                      }
                       onChange={(e) => handleChange("pob", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                       placeholder="Place of Birth"
@@ -4302,21 +5316,35 @@ export default function ProfilePage() {
                   <div className="horo-label">Dosham</div>
                   {!isEditing ? (
                     <>
-                      <div className="horo-value" style={{ color: "var(--sage)" }}>
-                        {getHoroVal(profile, formData, "dosham", "No Dosham") || "No Dosham"}
+                      <div
+                        className="horo-value"
+                        style={{ color: "var(--sage)" }}
+                      >
+                        {getHoroVal(profile, formData, "dosham", "No Dosham") ||
+                          "No Dosham"}
                       </div>
-                      {getDoshamTamil(getHoroVal(profile, formData, "dosham")) && (
+                      {getDoshamTamil(
+                        getHoroVal(profile, formData, "dosham"),
+                      ) && (
                         <div
                           className="horo-value-tamil"
                           style={{ color: "var(--sage)" }}
                         >
-                          {getDoshamTamil(getHoroVal(profile, formData, "dosham"))}
+                          {getDoshamTamil(
+                            getHoroVal(profile, formData, "dosham"),
+                          )}
                         </div>
                       )}
                     </>
                   ) : (
                     <select
-                      value={formData.dosham !== undefined ? formData.dosham : (profile?.horoscopeDetails?.dosham || profile?.dosham || "")}
+                      value={
+                        formData.dosham !== undefined
+                          ? formData.dosham
+                          : profile?.horoscopeDetails?.dosham ||
+                            profile?.dosham ||
+                            ""
+                      }
                       onChange={(e) => handleChange("dosham", e.target.value)}
                       className="profile-edit-input font-semibold mt-1"
                     >
@@ -4335,21 +5363,30 @@ export default function ProfilePage() {
                     className="hb-dot"
                     style={{ background: "var(--sage)" }}
                   ></div>
-                  Manglik: {profile?.horoscopeDetails?.manglik || profile?.manglik || "No"}
+                  Manglik:{" "}
+                  {profile?.horoscopeDetails?.manglik ||
+                    profile?.manglik ||
+                    "No"}
                 </div>
                 <div className="horo-badge">
                   <div
                     className="hb-dot"
                     style={{ background: "var(--plum)" }}
                   ></div>
-                  Chevvai Dosham: {profile?.horoscopeDetails?.chevvai_dosham || profile?.chevvai_dosham || "No"}
+                  Chevvai Dosham:{" "}
+                  {profile?.horoscopeDetails?.chevvai_dosham ||
+                    profile?.chevvai_dosham ||
+                    "No"}
                 </div>
                 <div className="horo-badge">
                   <div
                     className="hb-dot"
                     style={{ background: "var(--rose)" }}
                   ></div>
-                  Rahu-Ketu: {profile?.horoscopeDetails?.rahu_ketu_dosham || profile?.rahu_ketu_dosham || "Neutral"}
+                  Rahu-Ketu:{" "}
+                  {profile?.horoscopeDetails?.rahu_ketu_dosham ||
+                    profile?.rahu_ketu_dosham ||
+                    "Neutral"}
                 </div>
               </div>
             </div>
@@ -4372,10 +5409,13 @@ export default function ProfilePage() {
               />
 
               {(() => {
-                const jathObj = profile?.horoscopeDetails?.jathagam || profile?.jathagam;
-                const rawJathUrl = typeof jathObj === "string" ? jathObj : jathObj?.url;
+                const jathObj =
+                  profile?.horoscopeDetails?.jathagam || profile?.jathagam;
+                const rawJathUrl =
+                  typeof jathObj === "string" ? jathObj : jathObj?.url;
                 const jathagamUrl = rawJathUrl
-                  ? rawJathUrl.startsWith("http") || rawJathUrl.startsWith("data:")
+                  ? rawJathUrl.startsWith("http") ||
+                    rawJathUrl.startsWith("data:")
                     ? rawJathUrl
                     : `${configUrls?.apiUrl || "http://localhost:3000"}/${rawJathUrl.replace(/^\//, "")}`
                   : null;
@@ -4427,8 +5467,8 @@ export default function ProfilePage() {
                         }}
                         onClick={triggerHoroUpload}
                       >
-                        <Upload className="h-4 w-4 mr-2" /> Upload Jathagam (PDF /
-                        Image)
+                        <Upload className="h-4 w-4 mr-2" /> Upload Jathagam (PDF
+                        / Image)
                       </button>
                     </div>
                   );
@@ -4452,7 +5492,12 @@ export default function ProfilePage() {
                           </h4>
                           <p className="text-xs text-slate-500 mt-0.5 font-medium flex items-center gap-1.5">
                             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                            File: {horoscopeFileName || (typeof jathObj === "object" ? jathObj?.name : null) || "jathagam_document.pdf"}
+                            File:{" "}
+                            {horoscopeFileName ||
+                              (typeof jathObj === "object"
+                                ? jathObj?.name
+                                : null) ||
+                              "jathagam_document.pdf"}
                           </p>
                         </div>
                       </div>

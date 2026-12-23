@@ -29,6 +29,7 @@ import {
 } from "../controllers/userController";
 import { handleSendEmail } from "../controllers/emailController";
 import {
+  handleCheckVerificationExists,
   handleSendOTP,
   handleVerifyOTP,
 } from "../controllers/verificationController";
@@ -62,6 +63,9 @@ import {
   handleGetUserInfo,
   handleGetUserSessions,
   handleRevokeUserSessions,
+  handleSendMobileForgotOTP,
+  handleVerifyMobileForgotOTP,
+  handleResetPasswordWithMobileOTP,
 } from "../controllers/authController";
 import authRoutes from "./authRoutes";
 import {
@@ -240,8 +244,17 @@ router.get("/public", (req, res) => {
 router.post("/send-email", handleSendEmail);
 
 // --- VERIFICATION ROUTES ---
+router.post(
+  "/verification/check-exists",
+  keycloak.protect(),
+  handleCheckVerificationExists,
+);
 router.post("/verification/send-otp", keycloak.protect(), handleSendOTP);
 router.post("/verification/verify-otp", keycloak.protect(), handleVerifyOTP);
+router.post(
+  "/public/verification/check-exists",
+  handleCheckVerificationExists,
+);
 router.post("/public/verification/send-otp", handleSendOTP);
 router.post("/public/verification/verify-otp", handleVerifyOTP);
 
@@ -292,6 +305,11 @@ router.post("/update-password", handleUpdatePassword);
 router.post("/public/update-password", handleUpdatePassword);
 router.post("/change-password", handleUpdatePassword);
 router.post("/public/change-password", handleUpdatePassword);
+
+// --- MOBILE-ONLY FORGOT PASSWORD MAIL OTP ROUTES ---
+router.post("/public/mobile/forgot-password/send-otp", handleSendMobileForgotOTP);
+router.post("/public/mobile/forgot-password/verify-otp", handleVerifyMobileForgotOTP);
+router.post("/public/mobile/forgot-password/reset", handleResetPasswordWithMobileOTP);
 
 // --- MEDIA UPLOAD ROUTES ---
 router.post("/media-upload", mediaUploadMiddleware, handleMediaUpload);

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
+import HomeLanding from "@/components/HomeLanding";
 import Hero from "@/components/Hero";
 import Districts from "@/components/Districts";
 import HowItWorks from "@/components/HowItWorks";
@@ -764,6 +765,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
+      <HomeLanding />
       <Hero />
       {/* <Districts
         selectedDistrict={selectedDistrict}

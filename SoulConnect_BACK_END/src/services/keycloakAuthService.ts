@@ -156,6 +156,14 @@ export async function loginWithKeycloak(params: {
   payload?: DecodedJwtPayload | null;
   error?: string;
   error_description?: string;
+  rawErrorDescription?: string;
+  requiresPasswordUpdate?: boolean;
+  requiredActions?: string[];
+  userHint?: {
+    keycloakId?: string;
+    username?: string;
+    email?: string;
+  };
 }> {
   const config = getKeycloakConfig();
   const endpoints = getKeycloakEndpoints();
@@ -194,6 +202,7 @@ export async function loginWithKeycloak(params: {
     });
 
     let data = (await response.json().catch(() => ({}))) as any;
+    let matchedKcUser: any = null;
 
     // Smart fallback: If username was given as email or vice-versa and direct grant failed,
     // attempt resolution via Keycloak Admin Client
@@ -205,21 +214,27 @@ export async function loginWithKeycloak(params: {
 
         if (searchVal.includes("@")) {
           kcUsers = await kcAdmin.users.find({ email: searchVal.toLowerCase(), exact: true });
-        } else {
+        }
+        if (!kcUsers || kcUsers.length === 0) {
           kcUsers = await kcAdmin.users.find({ username: searchVal, exact: true });
         }
 
         if (kcUsers && kcUsers.length > 0) {
-          const alternateUsername = kcUsers[0].username || kcUsers[0].email;
+          matchedKcUser = kcUsers[0];
+          const alternateUsername = matchedKcUser.username || matchedKcUser.email;
           if (alternateUsername && alternateUsername !== searchVal) {
             const retryResp = await fetch(endpoints.tokenUrl, {
               method: "POST",
               headers: { "Content-Type": "application/x-www-form-urlencoded" },
               body: buildBody(alternateUsername).toString(),
             });
+            const retryData = (await retryResp.json().catch(() => ({}))) as any;
             if (retryResp.ok) {
               response = retryResp;
-              data = await retryResp.json();
+              data = retryData;
+            } else if (retryData && Object.keys(retryData).length > 0) {
+              response = retryResp;
+              data = retryData;
             }
           }
         }
@@ -230,17 +245,34 @@ export async function loginWithKeycloak(params: {
     }
 
     if (!response.ok) {
-      const error = data?.error || "login_failed";
-      let error_description =
+      let error = data?.error || "login_failed";
+      const rawErrorDescription =
         data?.error_description ||
         data?.errorMessage ||
         data?.message ||
         "Authentication failed";
+      let error_description = rawErrorDescription;
+
+      const requiredActions: string[] = Array.isArray(matchedKcUser?.requiredActions)
+        ? matchedKcUser.requiredActions.map(String)
+        : [];
+      const isActionRequiredError =
+        error === "invalid_grant" && /not fully set up|action/i.test(rawErrorDescription);
+      const requiresPasswordUpdate =
+        isActionRequiredError &&
+        (requiredActions.length === 0 || requiredActions.includes("UPDATE_PASSWORD"));
+
+      let statusCode = response.status;
 
       if (error === "invalid_grant") {
-        if (/disabled/i.test(error_description)) {
+        if (/disabled/i.test(rawErrorDescription)) {
           error_description = "Your account has been disabled. Please contact support.";
-        } else if (/not fully set up|action/i.test(error_description)) {
+        } else if (requiresPasswordUpdate) {
+          error = "update_password_required";
+          statusCode = 403;
+          error_description =
+            "Your account uses a temporary password. Please set a new password to continue.";
+        } else if (/not fully set up|action/i.test(rawErrorDescription)) {
           error_description = "Account requires setup or verification. Please check your email.";
         } else {
           error_description = "Invalid username/email or password. Please try again.";
@@ -249,9 +281,19 @@ export async function loginWithKeycloak(params: {
 
       return {
         success: false,
-        status: response.status,
+        status: statusCode,
         error,
         error_description,
+        rawErrorDescription,
+        requiresPasswordUpdate,
+        requiredActions: requiredActions.length > 0 ? requiredActions : undefined,
+        userHint: matchedKcUser
+          ? {
+              keycloakId: matchedKcUser.id,
+              username: matchedKcUser.username,
+              email: matchedKcUser.email,
+            }
+          : undefined,
       };
     }
 
@@ -290,6 +332,14 @@ export async function refreshKeycloakToken(params: {
   payload?: DecodedJwtPayload | null;
   error?: string;
   error_description?: string;
+  rawErrorDescription?: string;
+  requiresPasswordUpdate?: boolean;
+  requiredActions?: string[];
+  userHint?: {
+    keycloakId?: string;
+    username?: string;
+    email?: string;
+  };
 }> {
   const config = getKeycloakConfig();
   const endpoints = getKeycloakEndpoints();
@@ -487,19 +537,47 @@ export async function updateKeycloakUserPassword(
       temporary,
     },
   });
+
+  if (!temporary) {
+    try {
+      const kcUser = await kcAdmin.users.findOne({ id: userId });
+      if (kcUser && Array.isArray(kcUser.requiredActions) && kcUser.requiredActions.includes("UPDATE_PASSWORD")) {
+        await kcAdmin.users.update(
+          { id: userId },
+          { requiredActions: kcUser.requiredActions.filter((action) => action !== "UPDATE_PASSWORD") },
+        );
+      }
+    } catch (actionErr: any) {
+      console.warn("Clear UPDATE_PASSWORD action notice:", actionErr?.message || actionErr);
+    }
+  }
   return true;
 }
 
 /**
- * Verify user's current credentials against Keycloak token endpoint
+ * Verify user's current credentials against Keycloak token endpoint.
+ * When `allowTemporaryPasswordAction` is true, Keycloak's "Account is not fully set up"
+ * response (returned only after validating the temporary credential when UPDATE_PASSWORD
+ * required action is pending) counts as valid.
  */
 export async function verifyUserCredentials(
   usernameOrEmail: string,
   password: string,
+  allowTemporaryPasswordAction: boolean = false,
 ): Promise<boolean> {
   const result = await loginWithKeycloak({
     username: usernameOrEmail,
     password,
   });
-  return result.success;
+  if (result.success) {
+    return true;
+  }
+  if (
+    allowTemporaryPasswordAction &&
+    result.requiresPasswordUpdate &&
+    /not fully set up|action/i.test(result.rawErrorDescription || "")
+  ) {
+    return true;
+  }
+  return false;
 }

@@ -2,7 +2,7 @@
 
 export default function HowItWorks() {
   return (
-    <section id="how">
+    <section id="how" aria-hidden="true" style={{ display: "none" }}>
       <div className="eyebrow">How it works</div>
       <h2 className="section-title">Four steps to finding your person</h2>
       <p className="section-sub">

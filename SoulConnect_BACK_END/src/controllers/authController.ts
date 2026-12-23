@@ -510,6 +510,46 @@ export async function handleResetKCPassword(req: Request, res: Response) {
  * ==========================================================================
  */
 
+async function buildLoginUserProfile(payload: any, fallbackIdentifier: string) {
+  const keycloakId = payload?.sub;
+  const email =
+    payload?.email ||
+    (fallbackIdentifier.includes("@") ? fallbackIdentifier.trim().toLowerCase() : undefined);
+  const { roles, primaryRole } = extractUserRoles(payload);
+
+  let customerDoc: any = null;
+  try {
+    if (mongoose.connection.readyState === 1) {
+      if (keycloakId) {
+        customerDoc = await Customers.findOne({ keycloakId }).lean();
+      }
+      if (!customerDoc && email) {
+        customerDoc = await Customers.findOne({
+          email: { $regex: `^${email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, $options: "i" },
+        }).lean();
+      }
+      if (!customerDoc && keycloakId) {
+        customerDoc = await UserInfo.findOne({ keycloakId }).lean();
+      }
+    }
+  } catch (dbErr: any) {
+    console.warn("MongoDB customer lookup notice during login:", dbErr?.message || dbErr);
+  }
+
+  return {
+    keycloakId,
+    username: payload?.preferred_username || fallbackIdentifier.trim(),
+    email: payload?.email || email,
+    firstName: payload?.given_name || customerDoc?.firstName || customerDoc?.first_name || "",
+    lastName: payload?.family_name || customerDoc?.lastName || customerDoc?.last_name || "",
+    name: payload?.name || customerDoc?.name || "",
+    roles,
+    primaryRole: customerDoc?.role || primaryRole,
+    customerId: customerDoc?.customer_id || customerDoc?._id,
+    customer: customerDoc || null,
+  };
+}
+
 /**
  * 1. KEYCLOAK LOGIN API
  */
@@ -549,49 +589,18 @@ export async function handleKeycloakLogin(req: Request, res: Response) {
       return res.status(result.status || 401).json({
         success: false,
         error: result.error || "invalid_grant",
+        code: result.requiresPasswordUpdate ? "UPDATE_PASSWORD_REQUIRED" : undefined,
+        requiresPasswordUpdate: Boolean(result.requiresPasswordUpdate),
+        requiredActions: result.requiredActions,
+        userHint: result.userHint,
         message: result.error_description || "Invalid username/email or password.",
       });
     }
 
-    const payload = result.payload;
-    const keycloakId = payload?.sub;
-    const email = payload?.email || (username.includes("@") ? username.trim().toLowerCase() : undefined);
-    const { roles, primaryRole } = extractUserRoles(payload);
-
-    let customerDoc: any = null;
-    try {
-      if (mongoose.connection.readyState === 1) {
-        if (keycloakId) {
-          customerDoc = await Customers.findOne({ keycloakId }).lean();
-        }
-        if (!customerDoc && email) {
-          customerDoc = await Customers.findOne({
-            email: { $regex: `^${email}$`, $options: "i" },
-          }).lean();
-        }
-        if (!customerDoc && keycloakId) {
-          customerDoc = await UserInfo.findOne({ keycloakId }).lean();
-        }
-      }
-    } catch (dbErr: any) {
-      console.warn("MongoDB customer lookup notice during login:", dbErr?.message || dbErr);
-    }
-
-    const userProfile = {
-      keycloakId,
-      username: payload?.preferred_username || username.trim(),
-      email: payload?.email || email,
-      firstName: payload?.given_name || customerDoc?.firstName || customerDoc?.first_name || "",
-      lastName: payload?.family_name || customerDoc?.lastName || customerDoc?.last_name || "",
-      name: payload?.name || customerDoc?.name || "",
-      roles,
-      primaryRole: customerDoc?.role || primaryRole,
-      customerId: customerDoc?.customer_id || customerDoc?._id,
-      customer: customerDoc || null,
-    };
+    const userProfile = await buildLoginUserProfile(result.payload, username);
 
     console.log(
-      `✅ [Keycloak Login] User authenticated successfully: ${userProfile.username} (ID: ${keycloakId})`,
+      `✅ [Keycloak Login] User authenticated successfully: ${userProfile.username} (ID: ${userProfile.keycloakId})`,
     );
 
     return res.status(200).json({
@@ -676,9 +685,9 @@ export async function handleUpdatePassword(req: Request, res: Response) {
   }
 
   let targetUserId =
+    tokenClaims?.sub ||
     req.body.keycloakId ||
-    req.body.userId ||
-    tokenClaims?.sub;
+    req.body.userId;
 
   let targetUsername =
     req.body.username ||
@@ -687,15 +696,26 @@ export async function handleUpdatePassword(req: Request, res: Response) {
     tokenClaims?.email;
 
   const kcAdmin = await getMasterAdminClient();
+  let kcUser: any = null;
 
-  if (!targetUserId && targetUsername) {
+  if (targetUserId) {
     try {
-      let users = await kcAdmin.users.find({ email: targetUsername, exact: true });
+      kcUser = await kcAdmin.users.findOne({ id: targetUserId });
+    } catch (findErr: any) {
+      console.warn("Keycloak user findOne notice:", findErr?.message || findErr);
+    }
+  }
+
+  if (!kcUser && targetUsername) {
+    try {
+      const cleanLookup = String(targetUsername).trim();
+      let users = await kcAdmin.users.find({ email: cleanLookup.toLowerCase(), exact: true });
       if (!users || users.length === 0) {
-        users = await kcAdmin.users.find({ username: targetUsername, exact: true });
+        users = await kcAdmin.users.find({ username: cleanLookup, exact: true });
       }
       if (users && users.length > 0) {
-        targetUserId = users[0].id;
+        kcUser = users[0];
+        targetUserId = kcUser.id;
       }
     } catch (findErr: any) {
       console.warn("Keycloak user find notice:", findErr?.message || findErr);
@@ -710,10 +730,15 @@ export async function handleUpdatePassword(req: Request, res: Response) {
     });
   }
 
-  if (effectiveCurrentPassword && targetUsername) {
+  const effectiveUsername = kcUser?.username || targetUsername || kcUser?.email;
+  const hasPendingUpdatePassword =
+    Array.isArray(kcUser?.requiredActions) && kcUser.requiredActions.includes("UPDATE_PASSWORD");
+
+  if (effectiveCurrentPassword && effectiveUsername) {
     const isOldPasswordValid = await verifyUserCredentials(
-      targetUsername,
+      effectiveUsername,
       effectiveCurrentPassword,
+      hasPendingUpdatePassword,
     );
     if (!isOldPasswordValid) {
       return res.status(400).json({
@@ -737,9 +762,25 @@ export async function handleUpdatePassword(req: Request, res: Response) {
       }
     }
 
+    let freshTokens: any = undefined;
+    if (!temporary && effectiveCurrentPassword && effectiveUsername) {
+      try {
+        const loginRes = await loginWithKeycloak({
+          username: effectiveUsername,
+          password: newPassword,
+        });
+        if (loginRes.success && loginRes.tokens) {
+          freshTokens = loginRes.tokens;
+        }
+      } catch (reloginErr: any) {
+        console.warn("Post-update session refresh notice:", reloginErr?.message || reloginErr);
+      }
+    }
+
     return res.status(200).json({
       success: true,
       message: "Password updated successfully! You can now sign in with your new password.",
+      ...(freshTokens ? { tokens: freshTokens, data: { tokens: freshTokens } } : {}),
     });
   } catch (error: any) {
     console.error("❌ [Update Password] Keycloak password update error:", error.message || error);
@@ -1046,6 +1087,300 @@ export async function handleRevokeUserSessions(req: Request, res: Response) {
       success: false,
       message: "Failed to revoke user sessions.",
       details: error.message,
+    });
+  }
+}
+
+/**
+ * ==========================================================================
+ * 5. MOBILE-ONLY FORGOT PASSWORD MAIL OTP FLOW (SEPARATE FROM WEB RESET LINK)
+ * ==========================================================================
+ */
+
+interface MobileForgotOtpEntry {
+  otpHash: string;
+  expiresAt: number;
+  userId: string;
+  email: string;
+  attempts: number;
+}
+
+const mobileForgotOtpStore = new Map<string, MobileForgotOtpEntry>();
+const MOBILE_FORGOT_OTP_TTL_MS = 10 * 60 * 1000;
+const MOBILE_FORGOT_MAX_ATTEMPTS = 5;
+
+function hashMobileForgotOtp(email: string, otp: string): string {
+  return crypto.createHmac("sha256", TOKEN_SECRET).update(`${email}:${otp}`).digest("hex");
+}
+
+async function findKeycloakUserForEmail(cleanEmail: string) {
+  const kcAdminClient = await getMasterAdminClient();
+  let users = await kcAdminClient.users.find({ email: cleanEmail, exact: true });
+
+  if (!users || users.length === 0) {
+    users = await kcAdminClient.users.find({ email: cleanEmail });
+  }
+  if (!users || users.length === 0) {
+    users = await kcAdminClient.users.find({ username: cleanEmail });
+  }
+  if ((!users || users.length === 0) && mongoose.connection.readyState === 1) {
+    const customer = await Customers.findOne({
+      email: { $regex: `^${cleanEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, $options: "i" },
+    }).lean();
+    if (customer?.keycloakId) {
+      const found = await kcAdminClient.users.findOne({ id: customer.keycloakId }).catch(() => null);
+      if (found) {
+        users = [found];
+      }
+    }
+  }
+  return users && users.length > 0 ? users[0] : null;
+}
+
+/**
+ * 5a. MOBILE FORGOT PASSWORD - SEND MAIL OTP
+ * POST /api/auth/mobile/forgot-password/send-otp
+ */
+export async function handleSendMobileForgotOTP(req: Request, res: Response) {
+  const { email } = req.body || {};
+
+  if (!email || typeof email !== "string" || !email.trim()) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide a valid email address.",
+    });
+  }
+
+  const cleanEmail = email.trim().toLowerCase();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(cleanEmail)) {
+    return res.status(400).json({
+      success: false,
+      message: "Please enter a valid email address format (e.g. name@example.com).",
+    });
+  }
+
+  try {
+    const targetUser = await findKeycloakUserForEmail(cleanEmail);
+    if (!targetUser || !targetUser.id) {
+      return res.status(404).json({
+        success: false,
+        message: "No account found with this email address. Please check and try again.",
+      });
+    }
+
+    if (targetUser.enabled === false) {
+      return res.status(403).json({
+        success: false,
+        message: "This account has been disabled. Please contact customer support.",
+      });
+    }
+
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    mobileForgotOtpStore.set(cleanEmail, {
+      otpHash: hashMobileForgotOtp(cleanEmail, otp),
+      expiresAt: Date.now() + MOBILE_FORGOT_OTP_TTL_MS,
+      userId: String(targetUser.id),
+      email: cleanEmail,
+      attempts: 0,
+    });
+
+    const userName = targetUser.firstName
+      ? `${targetUser.firstName} ${targetUser.lastName || ""}`.trim()
+      : targetUser.username || "Member";
+
+    const htmlContent = `
+      <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #f0f0f0; border-radius: 12px; background: #ffffff;">
+        <div style="background: linear-gradient(135deg, #F2688C, #7C3AED); padding: 24px; text-align: center; border-radius: 8px 8px 0 0;">
+          <img src="https://api.soulconect.com/public/company_logo.png" alt="Soul Connect Logo" width="150" style="max-width:160px; height:auto; display:inline-block; margin-bottom:8px;" />
+          <h2 style="margin: 0; color: #ffffff; font-size: 22px; font-weight: 700;">Soul Connect</h2>
+          <p style="margin: 4px 0 0 0; color: rgba(255,255,255,0.85); font-size: 13px;">Mobile Password Reset OTP</p>
+        </div>
+        <div style="padding: 28px 20px; color: #333333; line-height: 1.6; text-align: center;">
+          <p style="font-size: 15px; font-weight: 600; margin-top: 0;">Hello ${userName},</p>
+          <p style="font-size: 14px; color: #4b4468;">Use the 6-digit OTP below in the Soul Connect mobile app to reset your password.</p>
+          <div style="display:inline-block; margin: 22px auto; padding: 14px 32px; font-size: 28px; font-weight: 800; letter-spacing: 6px; color: #7C3AED; background: #f3e8ff; border-radius: 10px; border: 1px dashed #7C3AED;">
+            ${otp}
+          </div>
+          <p style="font-size: 12px; color: #666666;">This OTP is valid for 10 minutes. Do not share this code with anyone.</p>
+        </div>
+        <div style="text-align: center; font-size: 11px; color: #aaaaaa; border-top: 1px solid #eee; padding-top: 14px;">
+          &copy; ${new Date().getFullYear()} Soul Connect. All rights reserved.
+        </div>
+      </div>
+    `;
+
+    try {
+      await sendGridEmail({
+        to: cleanEmail,
+        subject: "Your Password Reset OTP - Soul Connect",
+        text: `Hello ${userName},\n\nYour Soul Connect mobile password reset OTP is: ${otp}\n\nThis code is valid for 10 minutes.`,
+        html: htmlContent,
+      });
+    } catch (mailErr: any) {
+      mobileForgotOtpStore.delete(cleanEmail);
+      console.error("❌ [Mobile Forgot OTP] Email delivery failed:", mailErr?.message || mailErr);
+      return res.status(502).json({
+        success: false,
+        message: "Could not send OTP to your email right now. Please try again later.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: `A 6-digit OTP has been sent to ${cleanEmail}.`,
+      email: cleanEmail,
+    });
+  } catch (error: any) {
+    console.error("❌ [Mobile Forgot OTP] Error:", error?.message || error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to send password reset OTP right now. Please try again later.",
+    });
+  }
+}
+
+/**
+ * 5b. MOBILE FORGOT PASSWORD - VERIFY MAIL OTP
+ * POST /api/auth/mobile/forgot-password/verify-otp
+ */
+export async function handleVerifyMobileForgotOTP(req: Request, res: Response) {
+  const { email, otp } = req.body || {};
+
+  if (!email || typeof email !== "string" || !email.trim()) {
+    return res.status(400).json({
+      success: false,
+      message: "Email address is required.",
+    });
+  }
+
+  const cleanOtp = String(otp || "").trim();
+  if (!/^\d{6}$/.test(cleanOtp)) {
+    return res.status(400).json({
+      success: false,
+      message: "Please enter the 6-digit OTP sent to your email.",
+    });
+  }
+
+  const cleanEmail = email.trim().toLowerCase();
+  const entry = mobileForgotOtpStore.get(cleanEmail);
+
+  if (!entry) {
+    return res.status(400).json({
+      success: false,
+      message: "No active OTP found for this email. Please request a new OTP.",
+    });
+  }
+
+  if (Date.now() > entry.expiresAt) {
+    mobileForgotOtpStore.delete(cleanEmail);
+    return res.status(400).json({
+      success: false,
+      message: "Your OTP has expired. Please request a new OTP.",
+    });
+  }
+
+  if (entry.attempts >= MOBILE_FORGOT_MAX_ATTEMPTS) {
+    mobileForgotOtpStore.delete(cleanEmail);
+    return res.status(429).json({
+      success: false,
+      message: "Too many failed OTP attempts. Please request a new OTP.",
+    });
+  }
+
+  const candidateHash = hashMobileForgotOtp(cleanEmail, cleanOtp);
+  const matches = crypto.timingSafeEqual(
+    Buffer.from(candidateHash, "hex"),
+    Buffer.from(entry.otpHash, "hex"),
+  );
+
+  if (!matches) {
+    entry.attempts += 1;
+    if (entry.attempts >= MOBILE_FORGOT_MAX_ATTEMPTS) {
+      mobileForgotOtpStore.delete(cleanEmail);
+      return res.status(429).json({
+        success: false,
+        message: "Too many failed OTP attempts. Please request a new OTP.",
+      });
+    }
+    return res.status(400).json({
+      success: false,
+      message: "Invalid OTP. Please check your email and try again.",
+    });
+  }
+
+  mobileForgotOtpStore.delete(cleanEmail);
+  const { token: resetToken } = generateResetToken(entry.userId, cleanEmail);
+
+  return res.status(200).json({
+    success: true,
+    valid: true,
+    resetToken,
+    email: cleanEmail,
+    message: "OTP verified successfully.",
+  });
+}
+
+/**
+ * 5c. MOBILE FORGOT PASSWORD - UPDATE PASSWORD & SIGN IN
+ * POST /api/auth/mobile/forgot-password/reset
+ */
+export async function handleResetPasswordWithMobileOTP(req: Request, res: Response) {
+  const { resetToken, token, newPassword } = req.body || {};
+  const effectiveToken = typeof resetToken === "string" ? resetToken : token;
+
+  if (!effectiveToken || typeof effectiveToken !== "string") {
+    return res.status(400).json({
+      success: false,
+      message: "Missing verification token. Please verify your OTP again.",
+    });
+  }
+
+  if (!newPassword || typeof newPassword !== "string" || newPassword.length < 6) {
+    return res.status(400).json({
+      success: false,
+      message: "Password must be at least 6 characters long.",
+    });
+  }
+
+  const tokenData = verifyResetToken(effectiveToken);
+  if (!tokenData.valid || !tokenData.userId) {
+    return res.status(400).json({
+      success: false,
+      message: tokenData.reason || "Verification expired. Please request a new OTP.",
+    });
+  }
+
+  try {
+    await updateKeycloakUserPassword(tokenData.userId, newPassword, false);
+
+    const kcAdmin = await getMasterAdminClient();
+    const kcUser = await kcAdmin.users.findOne({ id: tokenData.userId }).catch(() => null);
+    const loginIdentifier = kcUser?.username || tokenData.email || "";
+
+    let tokens: any = undefined;
+    let userProfile: any = undefined;
+    if (loginIdentifier) {
+      const loginRes = await loginWithKeycloak({
+        username: loginIdentifier,
+        password: newPassword,
+      });
+      if (loginRes.success && loginRes.tokens) {
+        tokens = loginRes.tokens;
+        userProfile = await buildLoginUserProfile(loginRes.payload, loginIdentifier);
+      }
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Password updated successfully!",
+      ...(tokens ? { tokens, user: userProfile, data: { tokens, user: userProfile } } : {}),
+    });
+  } catch (error: any) {
+    console.error("❌ [Mobile Reset Password] Error:", error?.message || error);
+    return res.status(500).json({
+      success: false,
+      message: "Could not update password. Please try again.",
     });
   }
 }

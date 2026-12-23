@@ -140,6 +140,16 @@ function CardPage() {
                 {profile.public_verify_command_helper}
               </p>
             )}
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => router.push("/portal/profile")}
+                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-600 hover:to-purple-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+              >
+                <span>Update Profile</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Verification Timeline/Steps */}

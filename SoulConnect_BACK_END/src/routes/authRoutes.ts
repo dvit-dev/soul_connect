@@ -11,6 +11,9 @@ import {
   handleGetUserInfo,
   handleGetUserSessions,
   handleRevokeUserSessions,
+  handleSendMobileForgotOTP,
+  handleVerifyMobileForgotOTP,
+  handleResetPasswordWithMobileOTP,
 } from "../controllers/authController";
 
 const router = Router();
@@ -74,5 +77,14 @@ router.get("/me", handleGetSession);
 router.get("/userinfo", handleGetUserInfo);
 router.get("/sessions", handleGetUserSessions);
 router.post("/sessions/revoke", handleRevokeUserSessions);
+
+/**
+ * --------------------------------------------------------------------------
+ * 5. Mobile-only Forgot Password Mail OTP APIs
+ * --------------------------------------------------------------------------
+ */
+router.post("/mobile/forgot-password/send-otp", handleSendMobileForgotOTP);
+router.post("/mobile/forgot-password/verify-otp", handleVerifyMobileForgotOTP);
+router.post("/mobile/forgot-password/reset", handleResetPasswordWithMobileOTP);
 
 export default router;
