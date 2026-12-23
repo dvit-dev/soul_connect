@@ -30,3 +30,4 @@ dist-ssr
 *.sln
 *.sw?
 SoulConnect_BACK_END/src/index.ts
+SoulConnect_MOBILE/android/app/.cxx/Debug/t4d434w1/armeabi-v7a/CMakeCache.txt
